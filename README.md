@@ -8,7 +8,7 @@
 [![GitHub Pages](https://img.shields.io/badge/hosted_on-GitHub_Pages-222222?style=for-the-badge&logo=github)](https://apoorvrusia.github.io/pocket-retro/)
 [![No tracking](https://img.shields.io/badge/tracking-none-2ed573?style=for-the-badge)](#privacy-by-design)
 
-![Pocket Retro homage heroes](docs/assets/homage-heroes.webp)
+![Pocket Retro arcade lobby](docs/assets/backgrounds/lobby.webp)
 
 </div>
 
@@ -49,6 +49,7 @@ and it plays. Full per-game credits, licenses, and sources are in
 | | |
 |---|---|
 | 🚪 **Arcade lobby** | One door per console; each room has its own skin, shelf, and drop bar |
+| 🎨 **Era backgrounds** | Every room wears its era — animated original pixel-art hero lineups (8-bit, 16-bit, handheld, neon), static frame if you prefer reduced motion, only the current room's art loads |
 | 🎮 **Universal drop bar** | Drop any supported cartridge in the lobby — console auto-detected, routed to the right room, game loaded |
 | 🧩 **In-browser patcher** | Drop a ROM plus a fan patch (`.ips` / `.bps` / `.ups`) in any order — applied locally in the tab with checksum verification, then played. No patches or ROMs are hosted; both files come from you, and the patched game is play-only (no download) |
 | 🖼️ **Preview shelves** | Every card shows the game at a glance — real screenshots for playable games |
@@ -81,8 +82,9 @@ browser storage. Close the tab and everything is gone.
   run the SNES, GBA, and Genesis rooms, compiled to WebAssembly and bundled
   locally in `docs/vendor/` with license texts. Details in
   [CREDITS.md](CREDITS.md).
-- The background is original pixel art — a crowd of homage heroes drawn for
-  this arcade. No franchise characters, no borrowed art.
+- The backgrounds are original generated pixel art created for this arcade
+  — an era-themed hero lineup per room. No franchise characters, no
+  borrowed art.
 - System fonts only, `prefers-reduced-motion` respected.
 - Pocket Retro is a fan-made player, not affiliated with Nintendo, Sega, or
   any console maker. Console names only say which cartridges each room plays.
