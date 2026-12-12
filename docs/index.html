@@ -12,19 +12,27 @@
 body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);
  min-height:100vh;overflow-x:hidden;background:#070b2a}
 .bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
-.bg.pixel,.hero-banner.pixel{image-rendering:pixelated}
+.bg.pixel{image-rendering:pixelated}
 .veil{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,6,28,.9) 0%,rgba(4,6,28,.56) 34%,rgba(4,6,28,.38) 62%,rgba(4,6,28,.84) 100%)}
-/* Phones: the fixed cover art hides behind content and the hero lineup
-   crops below the fold, so the era art gets a proper banner up top and
-   the fixed layer becomes a darkened backdrop for cohesion. */
-.hero-banner{display:none}
+.art-window{display:none}
+/* Phones get dedicated portrait era art (composed top-to-bottom for a
+   tall screen) as the fixed background. The veil stays light so the
+   characters read around the content; panels carry their own backing. */
 @media(max-width:640px){
  main{padding:14px 12px 48px}
- header{padding:10px 0 2px}
- .veil{background:linear-gradient(180deg,rgba(4,6,28,.93) 0%,rgba(4,6,28,.88) 40%,rgba(4,6,28,.92) 100%)}
- .hero-banner{display:block;width:calc(100% + 24px);margin:14px -12px 4px;aspect-ratio:16/9;
-  object-fit:cover;object-position:center;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);
-  box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ header{padding:22px 0 6px;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+ .bg{object-position:center center}
+ .veil{background:linear-gradient(180deg,rgba(4,6,28,.62) 0%,rgba(4,6,28,.34) 30%,rgba(4,6,28,.3) 58%,rgba(4,6,28,.66) 100%)}
+ .panel,.credits{background:rgba(8,10,34,.84)}
+ .door{box-shadow:0 14px 34px rgba(0,0,0,.5)}
+ .door.nes{background:linear-gradient(160deg,rgba(230,0,18,.86),rgba(90,0,10,.9))}
+ .door.snes{background:linear-gradient(160deg,rgba(75,123,236,.86),rgba(24,38,110,.9))}
+ .door.gba{background:linear-gradient(160deg,rgba(145,71,255,.86),rgba(62,22,130,.9))}
+ .door.genesis{background:linear-gradient(160deg,rgba(0,150,70,.86),rgba(2,40,24,.92))}
+ .status,.coming,.credits-short,footer{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+ /* Transparent window so the portrait lineup itself is seen in the
+    first viewport, not just peeking around panels. */
+ .art-window{display:block;height:clamp(150px,24vh,220px)}
  /* Touch pad must shrink on phones (Genesis 6-button pad overflowed) */
  .touch{gap:6px}
  .touch .dpad{grid-template-columns:44px 44px 44px;grid-template-rows:44px 44px 44px}
@@ -189,8 +197,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     <h1 id="siteTitle">POCKET <span class="accent">RETRO</span></h1>
     <p class="tag" id="siteTag">An arcade lobby of retro console rooms. Real homebrew, playable in your browser.<br>No downloads, no installs, nothing uploaded.</p>
   </header>
-  <img class="hero-banner" id="heroBanner" alt="" aria-hidden="true">
-
+  <div class="art-window" aria-hidden="true"></div>
   <section id="lobbyView">
     <div class="lobby-drop">
       <div class="drop" id="lobbyDrop" tabindex="0" role="button" aria-label="Load your own cartridge file">

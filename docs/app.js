@@ -16,29 +16,28 @@ const btnPause = $('btnPause'), btnReset = $('btnReset'), btnMute = $('btnMute')
 const btnSave = $('btnSave'), btnLoad = $('btnLoad');
 
 /* Era backgrounds: only the current room's art loads, animated unless the
-   visitor prefers reduced motion (then the static frame). Same-origin. */
-const bgImg = $('bgImg'), heroBanner = $('heroBanner');
+   visitor prefers reduced motion (then the static frame). Phones get the
+   dedicated portrait composition, wider screens the landscape one — never
+   both. Same-origin. */
+const bgImg = $('bgImg');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const phoneScreen = window.matchMedia('(max-width: 640px)');
 let bgRoom = null;
 function setBackground(room) {
   const anim = !reducedMotion.matches;
-  const key = room + (anim ? '-anim' : '');
+  const key = room + (phoneScreen.matches ? '-phone' : '') + (anim ? '-anim' : '');
   if (bgRoom === key) return;
   bgRoom = key;
   bgImg.classList.toggle('pixel', anim);
   bgImg.src = 'assets/backgrounds/' + key + '.webp';
-  /* Same file as the fixed background: on phones it also shows as a
-     full-width hero banner (CSS), so the lineup is visible up top
-     without downloading anything extra. */
-  heroBanner.classList.toggle('pixel', anim);
-  heroBanner.src = bgImg.src;
 }
-if (reducedMotion.addEventListener) {
-  reducedMotion.addEventListener('change', () => {
-    const room = routeFromHash() || 'lobby';
-    bgRoom = null;
-    setBackground(room);
-  });
+for (const mq of [reducedMotion, phoneScreen]) {
+  if (mq.addEventListener) {
+    mq.addEventListener('change', () => {
+      bgRoom = null;
+      setBackground(routeFromHash() || 'lobby');
+    });
+  }
 }
 
 const NES_GAMES = [
