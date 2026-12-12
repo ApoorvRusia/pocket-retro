@@ -17,7 +17,7 @@ const btnSave = $('btnSave'), btnLoad = $('btnLoad');
 
 /* Era backgrounds: only the current room's art loads, animated unless the
    visitor prefers reduced motion (then the static frame). Same-origin. */
-const bgImg = $('bgImg');
+const bgImg = $('bgImg'), heroBanner = $('heroBanner');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let bgRoom = null;
 function setBackground(room) {
@@ -27,6 +27,11 @@ function setBackground(room) {
   bgRoom = key;
   bgImg.classList.toggle('pixel', anim);
   bgImg.src = 'assets/backgrounds/' + key + '.webp';
+  /* Same file as the fixed background: on phones it also shows as a
+     full-width hero banner (CSS), so the lineup is visible up top
+     without downloading anything extra. */
+  heroBanner.classList.toggle('pixel', anim);
+  heroBanner.src = bgImg.src;
 }
 if (reducedMotion.addEventListener) {
   reducedMotion.addEventListener('change', () => {
