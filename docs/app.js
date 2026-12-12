@@ -15,6 +15,27 @@ const led = $('led'), screenEl = $('screen'), mountEl = $('screenMount');
 const btnPause = $('btnPause'), btnReset = $('btnReset'), btnMute = $('btnMute');
 const btnSave = $('btnSave'), btnLoad = $('btnLoad');
 
+/* Era backgrounds: only the current room's art loads, animated unless the
+   visitor prefers reduced motion (then the static frame). Same-origin. */
+const bgImg = $('bgImg');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let bgRoom = null;
+function setBackground(room) {
+  const anim = !reducedMotion.matches;
+  const key = room + (anim ? '-anim' : '');
+  if (bgRoom === key) return;
+  bgRoom = key;
+  bgImg.classList.toggle('pixel', anim);
+  bgImg.src = 'assets/backgrounds/' + key + '.webp';
+}
+if (reducedMotion.addEventListener) {
+  reducedMotion.addEventListener('change', () => {
+    const room = routeFromHash() || 'lobby';
+    bgRoom = null;
+    setBackground(room);
+  });
+}
+
 const NES_GAMES = [
   { type:'play', title:'Super Tilt Bro', img:'assets/previews/super-tilt-bro.png', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
     meta:'Versus platform fighter · 1–2P · by sgadrat', url:'https://sgadrat.itch.io/super-tilt-bro',
@@ -800,6 +821,7 @@ async function render() {
   if (!consoleId) {
     if (currentConsole) await destroyCurrent();
     currentConsole = null;
+    setBackground('lobby');
     roomView.hidden = true;
     lobbyView.hidden = false;
     document.documentElement.style.setProperty('--accent', '#e60012');
@@ -811,6 +833,7 @@ async function render() {
   if (changed && currentConsole) await destroyCurrent();
   currentConsole = consoleId;
   const cfg = CONSOLES[consoleId];
+  setBackground(consoleId);
   lobbyView.hidden = true;
   roomView.hidden = false;
   document.documentElement.style.setProperty('--accent', cfg.accent);

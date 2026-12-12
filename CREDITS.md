@@ -356,9 +356,11 @@ Breakout, and Pong.
   - `blastem.sdk.js` gains a `setMuted()` method (a WebAudio gain node in
     SDL2's audio graph), because upstream exposes no volume/mute option.
     Marked in the file header; same GPL-3.0-or-later license.
-- Background art (`docs/assets/homage-heroes.webp`) is original pixel art
-  created for this arcade — generic 8-bit hero archetypes, no franchise
-  characters.
+- Background art (`docs/assets/backgrounds/`) is original generated pixel
+  art created for this arcade — an era-themed lineup of generic hero
+  archetypes per room (lobby, NES, SNES, Genesis, GBA), no franchise
+  characters. Animated WebP with a static frame for reduced-motion
+  visitors; only the current room's background is loaded.
 - Shelf preview images (`docs/assets/previews/`):
   - Playable games: real gameplay screenshots captured by running the
     bundled ROMs in their emulators — same licenses as the games.
