@@ -187,9 +187,20 @@ footer a{color:#8ec5ff}
 body.theater .stage{grid-template-columns:1fr}
 body.theater .tv{max-width:980px;margin:0 auto}
 body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
+/* Fullscreen art: the fullscreen element carries the current room's era
+   artwork itself (the fixed page background sits outside it and is not
+   shown in fullscreen), under a readability veil. --room-bg is set by
+   app.js to the exact asset already loaded for the page background —
+   portrait on phones, landscape on wider screens, static frame under
+   reduced motion — so fullscreen costs no extra download. */
 #playCol:fullscreen,#playCol:-webkit-full-screen,.maximized{
- background:#04061c;display:flex;flex-direction:column;align-items:center;
+ background:linear-gradient(180deg,rgba(4,6,28,.72) 0%,rgba(4,6,28,.42) 34%,rgba(4,6,28,.38) 62%,rgba(4,6,28,.74) 100%),
+  var(--room-bg,none) center/cover no-repeat,#04061c;
+ display:flex;flex-direction:column;align-items:center;
  justify-content:center;padding:14px;overflow:auto}
+#playCol:fullscreen .status,#playCol:-webkit-full-screen .status,.maximized .status{
+ background:rgba(4,6,28,.62);padding:6px 14px;border-radius:10px;
+ text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #playCol:fullscreen .tv,#playCol:-webkit-full-screen .tv,.maximized .tv{
  width:min(100%,calc((100dvh - 300px)*4/3));min-width:min(100%,320px)}
 .maximized{position:fixed;inset:0;z-index:60}
@@ -337,6 +348,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

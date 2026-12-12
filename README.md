@@ -57,7 +57,7 @@ and it plays. Full per-game credits, licenses, and sources are in
 | 🖼️ **Preview shelves** | Every card shows the game at a glance — real screenshots for playable games |
 | ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), Genesis 6-button pad on A/S/D + Q/W/E, Arcade coin/start on `5`/`1` with buttons on Z/X/C/V, `P` pauses anywhere |
 | 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console (Genesis gets the full 6-button layout, Arcade gets COIN/START and four buttons) |
-| ⛶ **Big screen** | Full-screen and theater modes, touch pad stays reachable |
+| ⛶ **Big screen** | Full-screen and theater modes — the room's era artwork stays behind the TV in full screen, touch pad stays reachable |
 | 🔊 **Sound** | Original chip audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — memory only, gone when you close it |
 | ⏸️ **Pause & reset** | From the TV bar, like a real console |
