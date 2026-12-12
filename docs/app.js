@@ -1,7 +1,7 @@
 'use strict';
 /* Pocket Retro — arcade lobby + console rooms.
    Engines are bundled same-origin and loaded on demand:
-   NES = JSNES, SNES = Snes9x WASM, GBA/GB = mGBA WASM, Genesis = BlastEm WASM.
+   NES = JSNES, SNES = Snes9x WASM, Game Boy/GBA = mGBA WASM, Genesis = BlastEm WASM.
    No external requests. Dropped files live only in tab memory;
    emulator persistence is disabled (persist: null, settings store patched off).
    Fan patches (.ips/.bps/.ups) are applied locally by patcher.js. */
@@ -128,16 +128,6 @@ const GBA_GAMES = [
   { type:'play', title:'Attack on Voxelburg', img:'assets/previews/attack-on-voxelburg.png', rom:'roms/attack-on-voxelburg.gba', color:'#ff6b81',
     meta:'Voxel-terrain 3D action · 1P · by John Tsiombikas', url:'https://nuclear.itch.io/attack-on-voxelburg',
     credit:'by John Tsiombikas (nuclear). GPL-3.0-or-later — hosted unmodified under that license; source: github.com/MutantStargoat/voxelburg, license text in roms/licenses/attack-on-voxelburg-LICENSE.txt. Author’s own jam release build.' },
-  { type:'play', title:'Little Green Blob', img:'assets/previews/little-green-blob.png', rom:'roms/little-green-blob.gbc', color:'#7bed9f',
-    meta:'Game Boy Color platformer, 20 levels · 1P · by MilanFIN', url:'https://milanfin.itch.io/little-green-blob',
-    credit:'by MilanFIN. MIT license — redistribution permitted with the notice in roms/licenses/little-green-blob-LICENSE.txt. Author’s own release build (v1.1).' },
-  { type:'play', title:'Libbet and the Magic Floor', img:'assets/previews/libbet.png', rom:'roms/libbet.gb', color:'#eccc68',
-    meta:'Game Boy floor-covering puzzle · 1P · Damian Yerrick', url:'https://github.com/pinobatch/libbet',
-    credit:'by Damian Yerrick, based on Magic Floor by Martin Korth. zlib license — redistribution permitted; license text in roms/licenses/libbet-LICENSE.txt. Author’s own release build (v0.08).' },
-  { type:'link', title:'Tobu Tobu Girl Deluxe', tile:'TOBU TOBU\nGIRL DELUXE', color:'#ff9f43',
-    meta:'Game Boy Color vertical climber · 1P · Tangram Games — free from the maker, then drop it in',
-    url:'https://tangramgames.itch.io/tobu-tobu-girl-deluxe',
-    credit:'by Tangram Games (Simon Larsen), music by potato-tan. Source is MIT and assets CC BY 4.0, but the ROM is distributed by the maker, so it is not re-hosted here — grab the free .gb there and drop it in above.' },
   { type:'link', title:'Varooom 3D', tile:'VAROOOM\n3D', color:'#ff9f43',
     meta:'60fps 3D racer · 1P · GValiente — free from the maker, then drop it in',
     url:'https://gvaliente.itch.io/varooom-3d',
@@ -150,6 +140,43 @@ const GBA_GAMES = [
     meta:'Exploration platformer demo · 1P · Goodboy Galaxy — free demo from the maker',
     url:'https://goodboygalaxy.itch.io/goodboy-galaxy-demo',
     credit:'by Goodboy Galaxy (exelotl and team). The demo is free from the maker and the full game is commercial; neither is re-hosted here — drop the demo .gba in and it plays.' },
+];
+
+const GAMEBOY_GAMES = [
+  { type:'play', title:'Tobu Tobu Girl Deluxe', img:'assets/previews/tobu-tobu-girl-deluxe.png', rom:'roms/tobu-tobu-girl-deluxe.gb', color:'#9bbc0f',
+    meta:'Vertical climber, GB + Color · 1P · Tangram Games', url:'https://tangramgames.itch.io/tobu-tobu-girl-deluxe',
+    credit:'by Tangram Games (Simon Larsen), music by potato-tan. Code MIT, all assets (images, text, sound, music) CC BY 4.0 — redistribution permitted with attribution; license summary in roms/licenses/tobu-tobu-girl-deluxe-LICENSE.txt. Maker\u2019s own free ROM build (tobudx.gb).' },
+  { type:'play', title:'\u00b5City', img:'assets/previews/ucity.png', rom:'roms/ucity.gbc', color:'#306230',
+    meta:'City builder, Game Boy Color · 1P · Antonio Ni\u00f1o D\u00edaz', url:'https://github.com/AntonioND/ucity',
+    credit:'by Antonio Ni\u00f1o D\u00edaz (AntonioND). GPL-3.0-or-later code (GBT Player BSD-2-Clause), graphics and music CC BY-SA 4.0 — hosted unmodified; source: github.com/AntonioND/ucity, license summary in roms/licenses/ucity-LICENSE.txt. Author\u2019s own release build (v1.3). Battery saves live only in the tab here.' },
+  { type:'play', title:'Little Green Blob', img:'assets/previews/little-green-blob.png', rom:'roms/little-green-blob.gbc', color:'#8bac0f',
+    meta:'Game Boy Color platformer, 20 levels · 1P · by MilanFIN', url:'https://milanfin.itch.io/little-green-blob',
+    credit:'by MilanFIN. MIT license — redistribution permitted with the notice in roms/licenses/little-green-blob-LICENSE.txt. Author’s own release build (v1.1).' },
+  { type:'play', title:'Libbet and the Magic Floor', img:'assets/previews/libbet.png', rom:'roms/libbet.gb', color:'#9bbc0f',
+    meta:'Game Boy floor-covering puzzle · 1P · Damian Yerrick', url:'https://github.com/pinobatch/libbet',
+    credit:'by Damian Yerrick, based on Magic Floor by Martin Korth. zlib license — redistribution permitted; license text in roms/licenses/libbet-LICENSE.txt. Author’s own release build (v0.08).' },
+  { type:'play', title:'Geometrix', img:'assets/previews/geometrix.png', rom:'roms/geometrix.gbc', color:'#8bac0f',
+    meta:'Match-3 puzzler, GB + Color · 1P · Antonio Ni\u00f1o D\u00edaz', url:'https://github.com/AntonioND/geometrix',
+    credit:'by Antonio Ni\u00f1o D\u00edaz (AntonioND). GPL-3.0-or-later — hosted unmodified under that license; source: github.com/AntonioND/geometrix, license text in roms/licenses/geometrix-LICENSE.txt. Author\u2019s own ROM from the source repo.' },
+  { type:'play', title:'Big2Small', img:'assets/previews/big2small.png', rom:'roms/big2small.gb', color:'#0f380f',
+    meta:'Size-shifting puzzle, GB + Color · 1P · Matthew D. Steele', url:'https://mdsteele.games/big2small/',
+    credit:'by Matthew D. Steele (mdsteele). GPL-3.0-or-later — hosted unmodified under that license; source: github.com/mdsteele/big2small, license text in roms/licenses/big2small-LICENSE.txt. Author\u2019s own release build (v1.0.0).' },
+  { type:'link', title:'Deadeus', tile:'DEADEUS', color:'#306230',
+    meta:'Horror adventure, 11 endings · 1P · -IZMA- — pay-what-you-want from the maker, then drop it in',
+    url:'https://izma.itch.io/deadeus',
+    credit:'by -IZMA-, music by Stuart Busby. Pay-what-you-want from the maker; no redistribution license stated, so not hosted here — drop the .gb in above and it plays.' },
+  { type:'link', title:'Dangan GB', tile:'DANGAN\nGB', color:'#9bbc0f',
+    meta:'Boss-rush bullet-hell shooter · 1P · snorpung — free from the maker, then drop it in',
+    url:'https://snorpung.itch.io/dangan-gb',
+    credit:'by snorpung and nordloef. Free from the maker; no redistribution license stated, so not hosted here — drop the .gb in above and it plays.' },
+  { type:'link', title:'Sheep It Up!', tile:'SHEEP\nIT UP!', color:'#8bac0f',
+    meta:'Velcro-climbing arcade · 1P · Dr. Ludos — free from the maker, then drop it in',
+    url:'https://drludos.itch.io/sheep-it-up',
+    credit:'by Dr. Ludos. Free ROM from the maker; not re-hosted here — drop the .gb in above and it plays.' },
+  { type:'link', title:'Soul Void', tile:'SOUL\nVOID', color:'#0f380f',
+    meta:'Dark narrative exploration · 1P · Kadabura — free from the maker, then drop it in',
+    url:'https://kadabura.itch.io/soul-void',
+    credit:'by Kadabura. Free from the maker; no redistribution license stated, so not hosted here — drop the .gb in above and it plays.' },
 ];
 
 const GENESIS_GAMES = [
@@ -210,13 +237,21 @@ const CONSOLES = {
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z / X</b> Y / B</span><span><b>A / S</b> X / A</span><span><b>Q / W</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Drop in your own .sfc cartridge, or get a homebrew game from its maker below.',
   },
+  gameboy: {
+    name:'GAME BOY', title:'GAME BOY ROOM', accent:'#9bbc0f', exts:['gb','gbc'], accept:'.gb,.gbc',
+    dropTitle:'🎮 Got your own cartridge? Drop your .gb / .gbc here',
+    shelfSub:'Six games play right here — four shades of green, plus Game Boy Color titles in full color. Games marked GET IT come from their makers — grab the file there, then drop it in above.',
+    games:GAMEBOY_GAMES, channel:'HANDHELD · 10:9 · LCD',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    ready:'Pick a game from the shelf, or drop in your own .gb / .gbc file.',
+  },
   gba: {
-    name:'GBA', title:'GBA ROOM', accent:'#9147ff', exts:['gba','gb','gbc'], accept:'.gba,.gb,.gbc',
+    name:'GBA', title:'GBA ROOM', accent:'#9147ff', exts:['gba'], accept:'.gba',
     dropTitle:'🎮 Got your own cartridge? Drop your .gba here',
-    shelfSub:'Six games play right here, Game Boy and Game Boy Color titles included. Games marked GET IT come from their makers — grab the file there, then drop it in above. Game Boy (.gb) and Game Boy Color (.gbc) cartridges play in this room too.',
+    shelfSub:'Four games play right here. Games marked GET IT come from their makers — grab the file there, then drop it in above. Game Boy (.gb) and Game Boy Color (.gbc) cartridges have their own room now.',
     games:GBA_GAMES, channel:'HANDHELD · 3:2 · LCD',
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>A / S</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
-    ready:'Pick a game from the shelf, or drop in your own .gba / .gb / .gbc file.',
+    ready:'Pick a game from the shelf, or drop in your own .gba file.',
   },
   genesis: {
     name:'GENESIS', title:'GENESIS ROOM', accent:'#00c853', exts:['md','gen','smd','bin'], accept:'.md,.gen,.smd,.bin',
@@ -227,7 +262,7 @@ const CONSOLES = {
     ready:'Pick a game from the shelf, or drop in your own .md / .gen / .smd / .bin cartridge.',
   },
 };
-const EXT_TO_CONSOLE = { nes:'nes', sfc:'snes', smc:'snes', gba:'gba', gb:'gba', gbc:'gba',
+const EXT_TO_CONSOLE = { nes:'nes', sfc:'snes', smc:'snes', gba:'gba', gb:'gameboy', gbc:'gameboy',
   md:'genesis', gen:'genesis', smd:'genesis' };
 /* .bin is used by many systems, so it never auto-routes from the lobby. */
 
@@ -372,6 +407,7 @@ async function loadWasm(consoleId, bytes, title) {
   } else {
     const options = { volume: muted ? 0 : 1 };
     if (consoleId === 'snes') options.escMenu = false;
+    if (consoleId === 'gameboy') { options.system = 'gb'; options.gbModel = 'auto'; }
     builder.options(options);
   }
   const play = await builder
@@ -428,6 +464,7 @@ async function loadBytes(consoleId, bytes, title, note) {
   const hints = {
     nes: 'Arrows = D-pad, Z = B, X = A, Enter = Start. P2: WASD + F/G.',
     snes: 'Arrows = D-pad, Z/X = Y/B, A/S = X/A, Q/W = L/R, Enter = Start.',
+    gameboy: 'Arrows = D-pad, Z = B, X = A, Enter = Start, Shift = Select.',
     gba: 'Arrows = D-pad, Z = B, X = A, A/S = L/R, Enter = Start.',
     genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, Enter = Start.',
   };
@@ -626,7 +663,7 @@ function renderCredits() {
   });
   $('engineCredits').innerHTML =
     'Emulation: <b>JSNES</b> (NES, Apache-2.0), <b>Snes9x</b> (SNES, its own non-commercial license — ' +
-    'this arcade is free and carries no ads or sales), <b>mGBA</b> (GBA/GB, MPL-2.0), and ' +
+    'this arcade is free and carries no ads or sales), <b>mGBA</b> (Game Boy / Game Boy Color / GBA, MPL-2.0), and ' +
     '<b>BlastEm</b> (Genesis/Mega Drive, GPL-3.0-or-later — source: ' +
     '<a href="https://www.retrodev.com/blastem/" target="_blank" rel="noopener">retrodev.com/blastem</a> and ' +
     '<a href="https://github.com/wasm-gaming/blastem-wasm" target="_blank" rel="noopener">wasm-gaming/blastem-wasm</a>), ' +
@@ -638,6 +675,7 @@ function renderCredits() {
 const TOUCH = {
   nes:  { shoulders: [], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   snes: { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['X', ''], ['A', ''], ['Y', ''], ['B', '']] },
+  gameboy: { shoulders: [], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   gba:  { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   genesis: { shoulders: [], sys: ['MODE', 'START'], faceClass: 'face6',
     face: [['X', ''], ['Y', ''], ['Z', ''], ['A', ''], ['B', ''], ['C', '']] },
@@ -645,6 +683,8 @@ const TOUCH = {
 const TOUCH_CODES = {
   snes: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
           Y:'KeyZ', B:'KeyX', X:'KeyA', A:'KeyS', L:'KeyQ', R:'KeyW', START:'Enter', SELECT:'ShiftRight' },
+  gameboy: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
+          B:'KeyZ', A:'KeyX', START:'Enter', SELECT:'ShiftRight' },
   gba:  { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
           B:'KeyZ', A:'KeyX', L:'KeyA', R:'KeyS', START:'Enter', SELECT:'ShiftRight' },
   genesis: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
@@ -817,7 +857,7 @@ btnTheater.addEventListener('click', () => {
 
 /* ---------- routing ---------- */
 function routeFromHash() {
-  const m = location.hash.match(/^#\/(nes|snes|gba|genesis)\/?$/);
+  const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis)\/?$/);
   return m ? m[1] : null;
 }
 async function render() {
@@ -850,7 +890,7 @@ async function render() {
   $('shelfTitle').textContent = '★ THE ' + cfg.name + ' SHELF — FREE HOMEBREW';
   $('shelfSub').textContent = cfg.shelfSub;
   $('controlsHelp').innerHTML = cfg.help;
-  screenEl.className = 'screen' + (consoleId === 'gba' ? ' gba' : '');
+  screenEl.className = 'screen' + (consoleId === 'gba' ? ' gba' : consoleId === 'gameboy' ? ' gameboy' : '');
   if (changed || !$('shelf').children.length) {
     renderShelf(consoleId);
     renderTouch(consoleId);
@@ -865,9 +905,6 @@ async function render() {
     const pf = pendingFile;
     pendingFile = null;
     const ext = pf.title; /* title already stripped */
-    if (consoleId === 'gba') {
-      screenEl.className = 'screen gba';
-    }
     await loadBytes(consoleId, pf.bytes, pf.title, pf.note);
     screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
