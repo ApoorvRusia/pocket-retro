@@ -3,7 +3,9 @@
    Engines are bundled same-origin and loaded on demand:
    NES = JSNES, SNES = Snes9x WASM, GBA/GB = mGBA WASM, Genesis = BlastEm WASM.
    No external requests. Dropped files live only in tab memory;
-   emulator persistence is disabled (persist: null, settings store patched off). */
+   emulator persistence is disabled (persist: null, settings store patched off).
+   Fan patches (.ips/.bps/.ups) are applied locally by patcher.js. */
+import { applyPatch, detectPatchFormat } from './patcher.js';
 
 const $ = (id) => document.getElementById(id);
 const lobbyView = $('lobbyView'), roomView = $('roomView');
@@ -163,7 +165,8 @@ let currentTitle = null;
 let paused = false, muted = false, hasSave = false;
 let wasmPlay = null;         /* Snes9x / mGBA session */
 let nes = null, nesRaf = null, nesRunning = false, nesRomString = null, nesSavedState = null;
-let pendingFile = null;      /* {consoleId, bytes, title} from the lobby drop */
+let pendingFile = null;      /* {consoleId, bytes, title, note} from the lobby drop */
+let pendingPatch = null;     /* {name, bytes, format} waiting for its base ROM */
 
 function setStatus(msg, isError) {
   statusEl.textContent = msg;
@@ -326,7 +329,7 @@ function stopWithError(msg) {
   pressEl.textContent = 'PICK ANOTHER CARTRIDGE';
   setStatus(msg, true);
 }
-async function loadBytes(consoleId, bytes, title) {
+async function loadBytes(consoleId, bytes, title, note) {
   await destroyCurrent();
   splash.hidden = false;
   gameNameEl.textContent = title.toUpperCase();
@@ -339,6 +342,9 @@ async function loadBytes(consoleId, bytes, title) {
     setStatus('Could not load "' + title + '": ' + (e && e.message ? e.message : e), true);
   }
   if (!ok) {
+    if (note && consoleId === 'nes') {
+      setStatus(statusEl.textContent + ' Note: many NES patches expect the ROM with its 16-byte iNES header (some expect it without) — if the patch applied but the game will not boot, a header mismatch is the usual cause.', true);
+    }
     pressEl.textContent = 'PICK A CARTRIDGE';
     gameNameEl.textContent = 'PICK A CARTRIDGE';
     updateButtons();
@@ -354,11 +360,12 @@ async function loadBytes(consoleId, bytes, title) {
     gba: 'Arrows = D-pad, Z = B, X = A, A/S = L/R, Enter = Start.',
     genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, Enter = Start.',
   };
-  setStatus('Now playing: ' + title + '  ·  ' + hints[consoleId]);
+  setStatus('Now playing: ' + title + (note ? '  ·  ' + note : '') + '  ·  ' + hints[consoleId]);
   updateButtons();
   return true;
 }
 async function loadShelfGame(consoleId, game, card) {
+  pendingPatch = null;
   setStatus('Loading ' + game.title + '…');
   try {
     const r = await fetch(game.rom);
@@ -379,29 +386,88 @@ function consoleForFile(name) {
   const ext = (name.split('.').pop() || '').toLowerCase();
   return EXT_TO_CONSOLE[ext] || null;
 }
-async function handleFile(file) {
-  if (!file) return;
-  const ext = (file.name.split('.').pop() || '').toLowerCase();
-  let consoleId = consoleForFile(file.name);
-  if (!consoleId && ext === 'bin' && currentConsole === 'genesis') consoleId = 'genesis';
-  if (!consoleId) {
-    const msg = ext === 'bin'
-      ? '".bin" files are used by many consoles, so I can’t tell which room this belongs in. If it’s a Genesis / Mega Drive cartridge, enter the Genesis room first and drop it there.'
-      : '"' + file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd (unzip it first if needed).';
-    if (currentConsole) setStatus(msg, true); else setLobbyStatus(msg, true);
+function say(msg, isError) {
+  if (currentConsole) setStatus(msg, isError); else setLobbyStatus(msg, isError);
+}
+const PATCH_EXTS = ['ips', 'bps', 'ups'];
+async function handleFiles(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  if (files.length > 2) {
+    say('Drop one cartridge, or a cartridge plus one fan patch (.ips / .bps / .ups) — ' +
+      files.length + ' files is too many.', true);
     return;
   }
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const title = file.name.replace(/\.[^.]+$/, '');
+  const items = [];
+  for (const file of files) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const format = detectPatchFormat(bytes);
+    items.push({ file, bytes, ext, format,
+      isPatch: !!format || PATCH_EXTS.includes(ext) });
+  }
+  const patches = items.filter((i) => i.isPatch);
+  const roms = items.filter((i) => !i.isPatch);
+  if (patches.length > 1) {
+    say('That is two patches — drop one patch plus its base ROM.', true);
+    return;
+  }
+  if (roms.length > 1) {
+    say('That is two cartridges — drop one cartridge, or a cartridge plus one fan patch.', true);
+    return;
+  }
+  let patch = patches[0] || null;
+  if (patch && !patch.format) {
+    say('"' + patch.file.name + '" is not a valid IPS, BPS, or UPS patch (its header does not match). ' +
+      'If it came in a .zip, unzip it first.', true);
+    return;
+  }
+  if (!roms.length) { /* patch alone: keep it ready for the base ROM */
+    pendingPatch = { name: patch.file.name, bytes: patch.bytes, format: patch.format };
+    say('🧩 Patch ready: ' + patch.file.name + ' (' + patch.format.toUpperCase() +
+      '). Now drop the base ROM it was made for — the patch is applied locally in your browser, nothing is uploaded.');
+    return;
+  }
+  const rom = roms[0];
+  if (!patch && pendingPatch) {
+    patch = { file: { name: pendingPatch.name }, bytes: pendingPatch.bytes, format: pendingPatch.format };
+  }
+  let consoleId = consoleForFile(rom.file.name);
+  if (!consoleId && rom.ext === 'bin' && currentConsole === 'genesis') consoleId = 'genesis';
+  if (!consoleId) {
+    if (patch) pendingPatch = { name: patch.file.name, bytes: patch.bytes, format: patch.format };
+    const kept = patch ? ' The patch is kept ready — drop the base ROM and it will be applied.' : '';
+    const msg = rom.ext === 'bin'
+      ? '".bin" files are used by many consoles, so I can’t tell which room this belongs in. If it’s a Genesis / Mega Drive cartridge, enter the Genesis room first and drop it there.' + kept
+      : '"' + rom.file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd (unzip it first if needed).' + kept;
+    say(msg, true);
+    return;
+  }
+  let bytes = rom.bytes;
+  let title = rom.file.name.replace(/\.[^.]+$/, '');
+  let note = null;
+  if (patch) {
+    try {
+      const result = applyPatch(rom.bytes, patch.bytes);
+      bytes = result.bytes;
+      title += ' (patched)';
+      note = '🧩 Patch applied: ' + patch.file.name + ' (' + result.format.toUpperCase() +
+        '), applied locally in your browser.';
+      pendingPatch = null;
+    } catch (e) {
+      pendingPatch = { name: patch.file.name, bytes: patch.bytes, format: patch.format };
+      say(e.message + ' The patch is kept ready — drop the correct base ROM and it will be applied.', true);
+      return;
+    }
+  }
   if (currentConsole === consoleId) {
-    if (await loadBytes(consoleId, bytes, title)) {
+    if (await loadBytes(consoleId, bytes, title, note)) {
       document.querySelectorAll('.card.active').forEach((c) => c.classList.remove('active'));
       screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   } else {
-    pendingFile = { consoleId, bytes, title };
+    pendingFile = { consoleId, bytes, title, note };
     location.hash = '#/' + consoleId;
-    if (currentConsole === consoleId) { /* hashchange may not fire if same */ }
     render();
   }
 }
@@ -410,7 +476,7 @@ function wireDrop(dropEl, inputEl) {
   dropEl.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputEl.click(); }
   });
-  inputEl.addEventListener('change', () => { handleFile(inputEl.files[0]); inputEl.value = ''; });
+  inputEl.addEventListener('change', () => { handleFiles(inputEl.files); inputEl.value = ''; });
 }
 wireDrop($('lobbyDrop'), $('lobbyFile'));
 wireDrop($('roomDrop'), $('roomFile'));
@@ -423,7 +489,7 @@ wireDrop($('roomDrop'), $('roomFile'));
   document.querySelectorAll('.drop').forEach((d) => d.classList.remove('over'));
 }));
 document.addEventListener('drop', (e) => {
-  if (e.dataTransfer && e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
 });
 
 /* ---------- shelf + credits ---------- */
@@ -707,7 +773,7 @@ async function render() {
   $('roomTitle').textContent = cfg.title;
   $('tvChannel').textContent = cfg.channel;
   $('roomDropTitle').textContent = cfg.dropTitle;
-  $('roomFile').accept = cfg.accept;
+  $('roomFile').accept = cfg.accept + ',.ips,.bps,.ups';
   $('shelfTitle').textContent = '★ THE ' + cfg.name + ' SHELF — FREE HOMEBREW';
   $('shelfSub').textContent = cfg.shelfSub;
   $('controlsHelp').innerHTML = cfg.help;
@@ -729,7 +795,7 @@ async function render() {
     if (consoleId === 'gba') {
       screenEl.className = 'screen gba';
     }
-    await loadBytes(consoleId, pf.bytes, pf.title);
+    await loadBytes(consoleId, pf.bytes, pf.title, pf.note);
     screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }

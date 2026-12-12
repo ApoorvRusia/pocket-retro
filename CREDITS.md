@@ -233,6 +233,13 @@ Breakout, and Pong.
   - SNES/GBA/Genesis link cards: typographic tiles created for this arcade.
     Not screenshots, not makers' art.
 
+- The in-browser patcher (`docs/patcher.js`) is an original implementation
+  written for this arcade (IPS including RLE and truncation, BPS and UPS
+  with CRC32 verification of base ROM, result, and patch file). No patches
+  are hosted here: the player supplies both the base ROM and the patch,
+  patching happens locally in the tab, and the patched game is played
+  in-tab only — it is not stored or offered as a download.
+
 Pocket Retro is a fan-made player and is not affiliated with Nintendo,
 Sega, or any console maker. Console names are used only to say which
 cartridges each room plays.
