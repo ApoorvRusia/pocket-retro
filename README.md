@@ -49,7 +49,7 @@ and it plays. Full per-game credits, licenses, and sources are in
 | | |
 |---|---|
 | 🚪 **Arcade lobby** | One door per console; each room has its own skin, shelf, and drop bar |
-| 🎨 **Era backgrounds** | Every room wears its era — animated original pixel-art hero lineups (8-bit, 16-bit, handheld, neon), static frame if you prefer reduced motion, only the current room's art loads |
+| 🎨 **Era backgrounds** | Every room wears its era — animated original pixel-art hero lineups (8-bit, 16-bit, handheld, neon), full-width hero banner on phones, static frame if you prefer reduced motion, only the current room's art loads |
 | 🎮 **Universal drop bar** | Drop any supported cartridge in the lobby — console auto-detected, routed to the right room, game loaded |
 | 🧩 **In-browser patcher** | Drop a ROM plus a fan patch (`.ips` / `.bps` / `.ups`) in any order — applied locally in the tab with checksum verification, then played. No patches or ROMs are hosted; both files come from you, and the patched game is play-only (no download) |
 | 🖼️ **Preview shelves** | Every card shows the game at a glance — real screenshots for playable games |
