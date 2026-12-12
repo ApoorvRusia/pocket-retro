@@ -26,10 +26,10 @@ tab, checksums and all, then plays it. It never leaves your browser.
 
 | Room | Cartridges | On the shelf |
 |---|---|---|
-| 🔴 **NES** (1983 · 8-bit) | `.nes` | 6 homebrew games play in-page (Super Tilt Bro, Lan Master, Zooming Secretary, Lawn Mower, Chase, Concentration Room) + 5 maker-link cards |
+| 🔴 **NES** (1983 · 8-bit) | `.nes` | 11 homebrew games play in-page (Super Tilt Bro, Annalog, Double Action Blaster Guys, Thwaite, GunTneR, Ghosts and Graves, Lan Master, Zooming Secretary, Lawn Mower, Chase, Concentration Room) + 5 maker-link cards |
 | 🔵 **SNES** (1990 · 16-bit) | `.sfc` · `.smc` | Bring-your-own room with maker-link homebrew (Space Rescue Squad, Keeping SNES Alive!, The Last Super, Yo-Yo Shuriken); enhancement chips emulated |
-| 🟣 **GBA** (2001 · handheld) | `.gba` · `.gb` · `.gbc` | Skyland plays in-page + maker-link cards (Varooom 3D, Butano Fighter, Goodboy Galaxy demo); Game Boy & Color cartridges play here too |
-| 🟢 **Genesis** (1988 · 16-bit) | `.md` · `.gen` · `.smd` · `.bin`* | 6 open-source games play in-page (Tank Battle, Space Shooter, Battle 4Tris, Snake Arena, Breakout, Pong) + 2 maker-link cards; Mega Drive cartridges from any region, 6-button pad emulated |
+| 🟣 **GBA** (2001 · handheld) | `.gba` · `.gb` · `.gbc` | 6 games play in-page (Skyland, Blob Goes 3D, Nonogram Advance, Attack on Voxelburg, Little Green Blob, Libbet and the Magic Floor) + maker-link cards (Tobu Tobu Girl Deluxe, Varooom 3D, Butano Fighter, Goodboy Galaxy demo); Game Boy & Color cartridges play here too |
+| 🟢 **Genesis** (1988 · 16-bit) | `.md` · `.gen` · `.smd` · `.bin`* | 10 open-source games play in-page (Miniplanets REMIX, Alex vs Bus, KłełeAtoms MD, GENBand, Tank Battle, Space Shooter, Battle 4Tris, Snake Arena, Breakout, Pong) + 2 maker-link cards; Mega Drive cartridges from any region, 6-button pad emulated |
 
 \* `.bin` is used by many consoles, so it doesn't auto-route from the lobby —
 enter the Genesis room and drop it there.

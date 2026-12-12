@@ -63,11 +63,55 @@ your browser. Nothing a visitor drops in is uploaded or stored anywhere.
 - File: `docs/roms/concentration-room.nes` (mapper 0)
   sha256 `2ce17df1ad66a8a0533c0a8739f5b5ebe275c264924bbe350c42c5ac0394f20e`
 
+### Annalog — Matthew D. Steele (mdsteele)
+- License: GNU GPL v3 or later — "you can redistribute it and/or modify it
+  under the terms of the GNU General Public License" (repo README). Hosted
+  here unmodified; corresponding source at
+  https://github.com/mdsteele/annalog (release v1.0.0), license text in
+  `docs/roms/licenses/annalog-LICENSE.txt`.
+- Maker's page: https://mdsteele.itch.io/annalog
+- File: `docs/roms/annalog.nes` (mapper 4 / MMC3, battery SRAM)
+  sha256 `4f485e6583b3543ec6976c618c0bcfccd2a164ed7018cf92ff8c0f27b507061d`
+
+### Double Action Blaster Guys — NovaSquirrel
+- License: zlib — "Permission is granted to anyone to use this software for
+  any purpose… and to alter it and redistribute it freely" (LICENSE.txt in
+  the author's repo; relicensed from GPL by the author in 2021). License
+  text in `docs/roms/licenses/double-action-blaster-guys-LICENSE.txt`.
+- Source: https://github.com/NovaSquirrel/DABG (release v2)
+- File: `docs/roms/double-action-blaster-guys.nes` (mapper 0)
+  sha256 `eca79b9d0b546e96c1bc73099e239539fb9c7773ff10a431bb3a9cd6763208ca`
+
+### Thwaite — Damian Yerrick
+- License: GPL-3.0-or-later — "you can redistribute it and/or modify it
+  under the terms of the GNU General Public License" (repo README). Hosted
+  unmodified; source at https://github.com/pinobatch/thwaite-nes
+  (release v0.04), license text in `docs/roms/licenses/thwaite-LICENSE.txt`.
+- File: `docs/roms/thwaite.nes` (mapper 0)
+  sha256 `a2df24d9c9f72e56c2fdc4c703becc47a5700ad0158da8208247635ebeb3779c`
+
+### GunTneR — LoBlast (langel)
+- License: CC BY-SA 4.0 covering the whole project (LICENSE in the author's
+  repo). Hosted unchanged with attribution to LoBlast; license text in
+  `docs/roms/licenses/guntner-LICENSE.txt`.
+- Source: https://github.com/langel/guntner (release v1.3)
+- File: `docs/roms/guntner.nes` (mapper 0)
+  sha256 `cc9341a2362096b3df77ff5d4c651e92cdd4b328f55920124ef008c402719cdc`
+
+### Ghosts and Graves — Anthony Bongers
+- License: Unlicense (public domain) — "Anyone is free to copy, modify,
+  publish, use, compile, sell, or distribute this software" (LICENSE in the
+  author's repo). License text in
+  `docs/roms/licenses/ghosts-and-graves-LICENSE.txt`.
+- Source: https://github.com/AnthonyBongers/GhostsAndGraves (release 1.0.3)
+- File: `docs/roms/ghosts-and-graves.nes` (mapper 3 / CNROM, battery SRAM)
+  sha256 `3073ba7e0a80538a9260d7f41741dd338b8583d8f4207d62316f7684c1096619`
+
 ## NES room — link cards (not hosted here)
 
 ### Blade Buster — High Level Challenge
-- Free download from the maker; no redistribution license is stated on the
-  official page, so the ROM is not hosted here.
+- Free download from the maker, whose readme explicitly asks visitors not
+  to repost the file, so the ROM is not hosted here.
 - Maker's page: http://hlc6502.web.fc2.com/Bbuster.htm
 - Mapper 4 (MMC3) — drop the `.nes` in and it plays here.
 
@@ -129,15 +173,69 @@ redistribution of the ROM file, so each card links to the maker. Drop the
 - File: `docs/roms/skyland.gba`
   sha256 `516f185f206366f9d44ed2df0d8afb2bc0e2f7d3adc2a2ed6e686c6c3eb4ac90`
 
+### Blob Goes 3D — MilanFIN
+- License: MIT, © 2023 MilanFIN (root LICENSE in the author's repo, no
+  asset carve-outs). License text in
+  `docs/roms/licenses/blob-goes-3d-LICENSE.txt`.
+- Source: https://github.com/MilanFIN/blob-goes-3d (release v1.1)
+- Maker's page: https://milanfin.itch.io/blob-goes-3d
+- File: `docs/roms/blob-goes-3d.gba`
+  sha256 `313cbb23444ef35497b4de23a459311f732c885d392f5e465ebe1861a26746f4`
+
+### Nonogram Advance — Emma Britton
+- License: MIT, © 2025 Emma Britton (root LICENSE in the author's repo).
+  License text in `docs/roms/licenses/nonogram-advance-LICENSE.txt`.
+- Source: https://github.com/emmabritton/gba_nonogram_advance (release
+  v0.9.5, the author's SRAM build intended for emulators)
+- Maker's page: https://emmatothemax.itch.io/nonogram-advance
+- File: `docs/roms/nonogram-advance.gba`
+  sha256 `e9947cf38f5b537f694ee3bd76dcc21dd6f4ed1b96bf33ae36940b9d20e1164b`
+
+### Attack on Voxelburg — John Tsiombikas (nuclear)
+- License: GPL-3.0-or-later — "Feel free to use, modify, and/or
+  redistribute it under the terms of the GNU General Public License v3"
+  (author's README). Hosted unmodified; source at
+  https://github.com/MutantStargoat/voxelburg (jam release, which includes
+  source and assets), license text in
+  `docs/roms/licenses/attack-on-voxelburg-LICENSE.txt`.
+- Maker's page: https://nuclear.itch.io/attack-on-voxelburg
+- File: `docs/roms/attack-on-voxelburg.gba`
+  sha256 `9522f3e7a89640616c5397cf259785a85839692df9099a6caf73cc8a422a80ec`
+
+### Little Green Blob — MilanFIN (Game Boy Color)
+- License: MIT, © 2022 MilanFIN (root LICENSE, no asset carve-outs).
+  License text in `docs/roms/licenses/little-green-blob-LICENSE.txt`.
+- Source: https://github.com/MilanFIN/little-green-blob (release v1.1)
+- Maker's page: https://milanfin.itch.io/little-green-blob
+- File: `docs/roms/little-green-blob.gbc`
+  sha256 `f09a451929bdb761c846b81641dfae586c2f875ae0a8e5cb6b71e25c60c5eee4`
+
+### Libbet and the Magic Floor — Damian Yerrick (Game Boy)
+- License: zlib — "Permission is granted to anyone to use this software for
+  any purpose, including commercial applications, and to alter it and
+  redistribute it freely." Based on Magic Floor by Martin Korth. License
+  text in `docs/roms/licenses/libbet-LICENSE.txt`.
+- Source: https://github.com/pinobatch/libbet (release v0.08)
+- File: `docs/roms/libbet.gb`
+  sha256 `3607412031c8287cf878299ce96e581e85b852dde703806343b95576fa3ff1a9`
+
 ## GBA room — link cards (not hosted here)
 
+### Tobu Tobu Girl Deluxe — Tangram Games (Simon Larsen)
+- Source code is MIT and assets are CC BY 4.0 (author's README), but the
+  ROM itself is distributed by the maker, so it is not re-hosted here.
+- Maker's page: https://tangramgames.itch.io/tobu-tobu-girl-deluxe
+- Drop the free `.gb` in and it plays here.
+
 ### Varooom 3D — GValiente, Kaappis and tempest
-- Source and assets are open (zlib / Creative Commons) in the Butano repo,
-  but the ROM is distributed by the maker, so it is not re-hosted here.
+- Engine code is zlib in the Butano repo, but the game's assets are largely
+  CC BY-NC-SA (and some voice samples have no redistribution grant), so the
+  ROM is not re-hosted here.
 - Maker's page: https://gvaliente.itch.io/varooom-3d
 
 ### Butano Fighter — GValiente
-- Open-source showcase for the Butano engine; ROM from the maker.
+- Open-source showcase for the Butano engine (zlib code), but several music
+  tracks are NonCommercial-licensed, so the ROM is not re-hosted here.
 - Maker's page: https://gvaliente.itch.io/butano-fighter
 
 ### Goodboy Galaxy DEMO — Goodboy Galaxy
@@ -171,11 +269,47 @@ Breakout, and Pong.
   - `docs/roms/pong.bin`
     sha256 `4f077c764972b23c6f2ea6056ebc3b8bf1da972d95f400259de676f787f1061d`
 
+### Miniplanets REMIX — Javier Degirolmo (Sik)
+- License: zlib — "Permission is granted to anyone to use this software for
+  any purpose, including commercial applications, and to alter it and
+  redistribute it freely" (LICENSE.txt in the author's repo, © 2016, 2022
+  Javier Degirolmo; no separate asset carve-out). License text in
+  `docs/roms/licenses/miniplanets-remix-LICENSE.txt`.
+- Source: https://github.com/sikthehedgehog/miniplanets (REV04 build)
+- Maker's page: https://sik.itch.io/miniplanets
+- File: `docs/roms/miniplanets-remix.bin` (region JUE)
+  sha256 `e8aee1b9fedca87b638a7624709d7f6e1a2aff8a5222083346d1cd63963acbe7`
+
+### Alex vs Bus: The Race — Alexandre Almeida (M374LX)
+- License: code GPL-3.0-or-later, assets CC BY-SA 4.0 (LICENSE.txt in the
+  author's repo and release zip). Hosted unmodified; source at
+  https://github.com/M374LX/alexvsbus-md (pre3 build), license summary in
+  `docs/roms/licenses/alex-vs-bus-LICENSE.txt`.
+- File: `docs/roms/alex-vs-bus.md` (region JUE)
+  sha256 `1b05f681125445cfedf4cdc0819a79c9d372d5dc198cc36afbd61d6876161be1`
+
+### KłełeAtoms MD — Nightwolf-47
+- License: MIT, © 2022 Nightwolf-47 (root LICENSE; title/menu art by
+  GreffMASTER, credited in the author's README). License text in
+  `docs/roms/licenses/kleleatoms-md-LICENSE.txt`.
+- Source: https://github.com/Nightwolf-47/KleleAtoms-MD (release v1.2.1)
+- File: `docs/roms/kleleatoms-md.bin` (region JUE)
+  sha256 `d0660df5af9d39696272b0c6774f25f296ee38e86eacf8b52645eab3ea8b003a`
+
+### GENBand — Xalcker
+- License: GPL-2.0-or-later, songs included (author's README; letter font
+  CC0, SGDK MIT). Hosted unmodified; source at
+  https://github.com/Xalcker/GENBand (release v0.5.0), license text in
+  `docs/roms/licenses/genband-LICENSE.txt`. Menus are in Spanish.
+- File: `docs/roms/genband.bin` (region JU)
+  sha256 `c5d33cff82f2cea4b14120f18dad8add6afac7e76e3f1139e71c87bf4768e6b4`
+
 ## Genesis room — link cards (not hosted here)
 
 ### Old Towers — RetroSouls (Denis Grachev)
-- Free (name-your-price) ROM from the maker; no redistribution license is
-  stated on the maker's page, so the ROM is not hosted here.
+- Free (name-your-price) ROM from the maker under CC BY-NC-SA 4.0 (per the
+  maker's own statement). This arcade does not bundle NonCommercial games,
+  so the ROM is not hosted here.
 - Maker's page: https://retrosouls.itch.io/old-towers
 - Drop the `.md` / `.bin` in and it plays here.
 
