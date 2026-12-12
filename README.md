@@ -31,11 +31,12 @@ tab, checksums and all, then plays it. It never leaves your browser.
 | 🔵 **SNES** (1990 · 16-bit) | `.sfc` · `.smc` | Bring-your-own room with maker-link homebrew (Space Rescue Squad, Keeping SNES Alive!, The Last Super, Yo-Yo Shuriken); enhancement chips emulated |
 | 🟣 **GBA** (2001 · handheld) | `.gba` | 4 games play in-page (Skyland, Blob Goes 3D, Nonogram Advance, Attack on Voxelburg) + maker-link cards (Varooom 3D, Butano Fighter, Goodboy Galaxy demo) |
 | 🟢 **Genesis** (1988 · 16-bit) | `.md` · `.gen` · `.smd` · `.bin`* | 10 open-source games play in-page (Miniplanets REMIX, Alex vs Bus, KłełeAtoms MD, GENBand, Tank Battle, Space Shooter, Battle 4Tris, Snake Arena, Breakout, Pong) + 2 maker-link cards; Mega Drive cartridges from any region, 6-button pad emulated |
+| 🩷 **Arcade** (neon · coin-op) | `.zip` · `.7z` sets | Bring-your-own coin-op room — no arcade ROMs or BIOS files hosted. 8 classics their makers released for free, non-commercial use (Robby Roto, Gridlee, Alien Arena, Circus, Targ, Spectar, Hard Hat, Side Trak) link to MAMEdev; download there, keep the set's original filename, drop it in and coin up (`5` = coin, `1` = start). Neo Geo sets need your own `neogeo.zip` BIOS dropped in with the game |
 
 \* `.bin` is used by many consoles, so it doesn't auto-route from the lobby —
 enter the Genesis room and drop it there.
 
-More doors are coming — Arcade, TurboGrafx, Atari — one
+More doors are coming — TurboGrafx, Atari — one
 room at a time, so the lobby never feels crowded: you only ever see one
 console at a time.
 
@@ -54,8 +55,8 @@ and it plays. Full per-game credits, licenses, and sources are in
 | 🎮 **Universal drop bar** | Drop any supported cartridge in the lobby — console auto-detected, routed to the right room, game loaded |
 | 🧩 **In-browser patcher** | Drop a ROM plus a fan patch (`.ips` / `.bps` / `.ups`) in any order — applied locally in the tab with checksum verification, then played. No patches or ROMs are hosted; both files come from you, and the patched game is play-only (no download) |
 | 🖼️ **Preview shelves** | Every card shows the game at a glance — real screenshots for playable games |
-| ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), Genesis 6-button pad on A/S/D + Q/W/E, `P` pauses anywhere |
-| 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console (Genesis gets the full 6-button layout) |
+| ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), Genesis 6-button pad on A/S/D + Q/W/E, Arcade coin/start on `5`/`1` with buttons on Z/X/C/V, `P` pauses anywhere |
+| 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console (Genesis gets the full 6-button layout, Arcade gets COIN/START and four buttons) |
 | ⛶ **Big screen** | Full-screen and theater modes, touch pad stays reachable |
 | 🔊 **Sound** | Original chip audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — memory only, gone when you close it |
@@ -79,16 +80,19 @@ browser storage. Close the tab and everything is gone.
   **[mGBA](https://github.com/mgba-emu/mgba)** (MPL-2.0), and
   **[BlastEm](https://www.retrodev.com/blastem/)** (GPL-3.0-or-later; source
   at retrodev.com and
-  [wasm-gaming/blastem-wasm](https://github.com/wasm-gaming/blastem-wasm))
-  run the SNES, Game Boy, GBA, and Genesis rooms, compiled to WebAssembly and bundled
+  [wasm-gaming/blastem-wasm](https://github.com/wasm-gaming/blastem-wasm)), and
+  **[FBNeo](https://github.com/finalburnneo/FBNeo)** (its own non-commercial
+  license — no profit, no donations; this arcade is free, with no ads, sales,
+  or donations, and ships no ROMs or BIOS files)
+  run the SNES, Game Boy, GBA, Genesis, and Arcade rooms, compiled to WebAssembly and bundled
   locally in `docs/vendor/` with license texts. Details in
   [CREDITS.md](CREDITS.md).
 - The backgrounds are original generated pixel art created for this arcade
   — an era-themed hero lineup per room. No franchise characters, no
   borrowed art.
 - System fonts only, `prefers-reduced-motion` respected.
-- Pocket Retro is a fan-made player, not affiliated with Nintendo, Sega, or
-  any console maker. Console names only say which cartridges each room plays.
+- Pocket Retro is a fan-made player, not affiliated with Nintendo, Sega, SNK, or
+  any console or arcade maker. Console names only say which cartridges each room plays.
 
 ## Roadmap
 
@@ -99,7 +103,7 @@ Later, in no fixed order — each lands through its own PR:
   Anochecer* is a candidate (CC BY-NC-ND, share-the-whole-package), parked
   for now: bundling a non-commercial-licensed game would constrain any
   future monetization, so it needs a deliberate decision first.
-- **More rooms** — Arcade next; then the heavier
+- **More rooms** — TurboGrafx and Atari next; then the heavier
   systems (PlayStation, Nintendo 64) as desktop-first rooms.
 - **Two-player netplay** — play with someone on a different machine, with a
   phone-as-controller option.

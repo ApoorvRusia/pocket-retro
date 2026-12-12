@@ -1,7 +1,8 @@
 'use strict';
 /* Pocket Retro — arcade lobby + console rooms.
    Engines are bundled same-origin and loaded on demand:
-   NES = JSNES, SNES = Snes9x WASM, Game Boy/GBA = mGBA WASM, Genesis = BlastEm WASM.
+   NES = JSNES, SNES = Snes9x WASM, Game Boy/GBA = mGBA WASM, Genesis = BlastEm WASM,
+   Arcade = FBNeo WASM (bring-your-own .zip sets; no ROMs or BIOS hosted).
    No external requests. Dropped files live only in tab memory;
    emulator persistence is disabled (persist: null, settings store patched off).
    Fan patches (.ips/.bps/.ups) are applied locally by patcher.js. */
@@ -220,6 +221,46 @@ const GENESIS_GAMES = [
     credit:'by RetroSouls. Free (name-your-price) ROM from the maker; no redistribution license stated, so not hosted here — drop the file in above and it plays.' },
 ];
 
+/* Arcade shelf: no arcade ROM is hosted here. These classics were released
+   by their makers for free, non-commercial use through MAMEdev, whose terms
+   approve distribution on mamedev.org only — so each card links there.
+   Download the .zip, keep its original filename (the emulator boots a set
+   by that name, e.g. robby.zip), and drop it in above. */
+const ARCADE_GAMES = [
+  { type:'link', title:'Robby Roto', tile:'ROBBY\nROTO', color:'#ff0080',
+    meta:'Maze chase · 1981 · Jamie Fenton / Bally Midway — free from MAMEdev, keep the name robby.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/robby/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Jamie Fenton (Bally/Midway, 1981), who acquired the rights and made the ROM images available for free, non-commercial use through MAMEdev. MAMEdev approves distribution on mamedev.org only, so the set is not hosted here — download robby.zip there and drop it in above.' },
+  { type:'link', title:'Gridlee', tile:'GRIDLEE', color:'#00e5ff',
+    meta:'Grid-chase prototype · Videa — free from MAMEdev, keep the name gridlee.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Videa, an unreleased prototype whose makers made the ROM images from the only existing machine available for free, non-commercial use through MAMEdev. Distribution is approved on mamedev.org only, so the set is not hosted here — download gridlee.zip there and drop it in above.' },
+  { type:'link', title:'Alien Arena', tile:'ALIEN\nARENA', color:'#7bed9f',
+    meta:'Capture-the-flag arena · 1985 · Duncan Brown — free from MAMEdev, keep the name alienar.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Duncan Brown (1985). Released for free, non-commercial use through MAMEdev; distribution is approved on mamedev.org only, so the set is not hosted here — download alienar.zip there and drop it in above.' },
+  { type:'link', title:'Circus', tile:'CIRCUS', color:'#ffd32a',
+    meta:'Seesaw-and-balloons classic · 1977 · Exidy — free from MAMEdev, keep the name circus.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Exidy (1977). One of the Exidy sets released for free, non-commercial use through MAMEdev; distribution is approved on mamedev.org only, so the set is not hosted here — download circus.zip there and drop it in above.' },
+  { type:'link', title:'Targ', tile:'TARG', color:'#ff6b81',
+    meta:'Crystal-collecting maze chase · 1980 · Exidy — free from MAMEdev, keep the name targ.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Exidy (1980). Released for free, non-commercial use through MAMEdev; distribution is approved on mamedev.org only, so the set is not hosted here — download targ.zip there and drop it in above.' },
+  { type:'link', title:'Spectar', tile:'SPECTAR', color:'#a55eea',
+    meta:'Maze shooter, Targ sequel · 1980 · Exidy — free from MAMEdev, keep the name spectar.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Exidy (1980). Released for free, non-commercial use through MAMEdev; distribution is approved on mamedev.org only, so the set is not hosted here — download spectar.zip there and drop it in above.' },
+  { type:'link', title:'Hard Hat', tile:'HARD\nHAT', color:'#ff9f43',
+    meta:'Construction-site platformer · 1982 · Exidy — free from MAMEdev, keep the name hardhat.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Exidy (1982). Released for free, non-commercial use through MAMEdev; distribution is approved on mamedev.org only, so the set is not hosted here — download hardhat.zip there and drop it in above.' },
+  { type:'link', title:'Side Trak', tile:'SIDE\nTRAK', color:'#4b7bec',
+    meta:'Railway switching puzzler · 1979 · Exidy — free from MAMEdev, keep the name sidetrac.zip, then drop it in',
+    url:'https://www.mamedev.org/roms/', linkLabel:'Free from MAMEdev ↗',
+    credit:'by Exidy (1979). Released for free, non-commercial use through MAMEdev; distribution is approved on mamedev.org only, so the set is not hosted here — download sidetrac.zip there and drop it in above.' },
+];
+
 const CONSOLES = {
   nes: {
     name:'NES', title:'NES ROOM', accent:'#e60012', exts:['nes'], accept:'.nes',
@@ -261,6 +302,17 @@ const CONSOLES = {
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>A / S / D</b> A / B / C</span><span><b>Q / W / E</b> X / Y / Z</span><span><b>F</b> MODE</span><span><b>ENTER</b> START</span><span><b>P</b> PAUSE</span><span><b>P2:</b> GAMEPAD</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .md / .gen / .smd / .bin cartridge.',
   },
+  arcade: {
+    name:'ARCADE', title:'ARCADE ROOM', accent:'#ff0080', exts:['zip','7z'], accept:'.zip,.7z',
+    dropTitle:'🕹️ Got your own arcade set? Drop the .zip here',
+    dropSub:'keep the set’s original filename (e.g. robby.zip) — that name tells the cabinet which game it is. Neo Geo sets also need your own neogeo.zip BIOS: drop both together. Nothing is uploaded or stored',
+    shelfTitle:'★ THE ARCADE SHELF — FREE FROM MAMEDEV',
+    shelfSub:'This room is bring-your-own: no arcade ROMs or BIOS files are hosted here. The classics below were released by their makers for free, non-commercial use — grab the .zip from MAMEdev, keep its original filename, then drop it in above and coin up. Your own sets from boards you own work the same way.',
+    games:ARCADE_GAMES, channel:'CABINET · COIN-OP · CRT',
+    help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>Z X C V</b> BUTTONS 1–4</span><span><b>5</b> COIN</span><span><b>1</b> START</span><span><b>P</b> PAUSE</span><span><b>GAMEPAD</b> P1 IF CONNECTED AT START</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    ready:'Drop in your own arcade set (.zip, original filename kept) — or grab a free classic from the shelf below. Neo Geo sets: drop your neogeo.zip BIOS in with the game.',
+    pickText:'INSERT COIN',
+  },
 };
 const EXT_TO_CONSOLE = { nes:'nes', sfc:'snes', smc:'snes', gba:'gba', gb:'gameboy', gbc:'gameboy',
   md:'genesis', gen:'genesis', smd:'genesis' };
@@ -273,6 +325,42 @@ let wasmPlay = null;         /* Snes9x / mGBA session */
 let nes = null, nesRaf = null, nesRunning = false, nesRomString = null, nesSavedState = null;
 let pendingFile = null;      /* {consoleId, bytes, title, note} from the lobby drop */
 let pendingPatch = null;     /* {name, bytes, format} waiting for its base ROM */
+let pendingBios = null;      /* {name, bytes} arcade BIOS zip, tab memory only */
+let loadGen = 0;             /* stale loads (a slow bad set) must not clobber the next game */
+/* Arcade touch: FBNeo reads SDL keyboard events, which synthetic key events
+   from an on-screen pad never reach. So on touch devices the pad is exposed
+   as a gamepad before the game starts (FBNeo then makes it player 1: coin =
+   Select, start = Start, buttons 1-4 = A/B/X/Y) and the touch buttons drive
+   that pad directly. Removed again when the game stops, so other rooms and
+   desktop keyboard play are untouched. */
+let arcadePad = null, arcadePadRestore = null;
+function installArcadePad() {
+  if (arcadePad || !navigator.getGamepads) return;
+  const pad = {
+    id: 'Pocket Retro touch pad', index: 0, connected: true, mapping: 'standard',
+    timestamp: performance.now(), axes: [0, 0, 0, 0],
+    buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })),
+  };
+  const original = navigator.getGamepads.bind(navigator);
+  navigator.getGamepads = () => [pad, ...Array.from(original() || []).filter(Boolean)];
+  arcadePad = pad;
+  arcadePadRestore = () => { navigator.getGamepads = original; };
+  const ev = new Event('gamepadconnected');
+  Object.defineProperty(ev, 'gamepad', { value: pad });
+  window.dispatchEvent(ev);
+}
+function uninstallArcadePad() {
+  if (!arcadePad) return;
+  const pad = arcadePad;
+  arcadePad = null;
+  if (arcadePadRestore) arcadePadRestore();
+  arcadePadRestore = null;
+  pad.connected = false;
+  const ev = new Event('gamepaddisconnected');
+  Object.defineProperty(ev, 'gamepad', { value: pad });
+  window.dispatchEvent(ev);
+}
+const ARCADE_PAD_BUTTONS = { A:0, B:1, C:2, D:3, COIN:8, START:9, UP:12, DOWN:13, LEFT:14, RIGHT:15 };
 
 function setStatus(msg, isError) {
   statusEl.textContent = msg;
@@ -388,7 +476,7 @@ function nesPress(btn, down, player) {
 }
 
 /* ---------- WASM engines (Snes9x / mGBA), loaded on demand ---------- */
-async function loadWasm(consoleId, bytes, title) {
+async function loadWasm(consoleId, bytes, title, opts, gen) {
   mountEl.innerHTML = '';
   const stage = document.createElement('div');
   stage.style.cssText = 'position:absolute;inset:0';
@@ -398,11 +486,17 @@ async function loadWasm(consoleId, bytes, title) {
     SDK = (await import('./vendor/snes9x/snes9x.sdk.js')).default;
   } else if (consoleId === 'genesis') {
     SDK = (await import('./vendor/blastem/blastem.sdk.js')).default;
+  } else if (consoleId === 'arcade') {
+    SDK = (await import('./vendor/fbneo/fbneo.sdk.js')).default;
   } else {
     SDK = (await import('./vendor/mgba/mgba.sdk.js')).default;
   }
   const builder = new SDK();
-  if (consoleId === 'genesis') {
+  if (consoleId === 'arcade') {
+    if (window.matchMedia('(pointer: coarse)').matches) installArcadePad();
+    builder.config({ renderFilter: 'pixelated' });
+    builder.options({ driver: (opts && opts.driver) || '', romFileName: (opts && opts.fileName) || '' });
+  } else if (consoleId === 'genesis') {
     builder.config({ region: 'auto', renderFilter: 'pixelated' });
   } else {
     const options = { volume: muted ? 0 : 1 };
@@ -410,11 +504,17 @@ async function loadWasm(consoleId, bytes, title) {
     if (consoleId === 'gameboy') { options.system = 'gb'; options.gbModel = 'auto'; }
     builder.options(options);
   }
+  const assets = { rom: bytes.slice().buffer };
+  if (consoleId === 'arcade' && opts && opts.biosBytes) assets.bios = opts.biosBytes.slice().buffer;
   const play = await builder
-    .assets({ rom: bytes.slice().buffer })
+    .assets(assets)
     .storage({ namespace: 'pocket-retro', persist: null })
     .mount(stage)
     .start();
+  if (gen !== undefined && gen !== loadGen) {
+    try { await play.destroy(); } catch (e) { /* already gone */ }
+    return false;
+  }
   wasmPlay = play;
   if (play.setMuted) play.setMuted(muted);
   return true;
@@ -422,10 +522,12 @@ async function loadWasm(consoleId, bytes, title) {
 
 /* ---------- shared player ---------- */
 async function destroyCurrent() {
+  loadGen++;
   nesRunning = false;
   if (nesRaf) cancelAnimationFrame(nesRaf);
   nes = null; nesRomString = null; nesSavedState = null;
   if (wasmPlay) { const p = wasmPlay; wasmPlay = null; try { await p.destroy(); } catch (e) { /* already gone */ } }
+  uninstallArcadePad();
   currentTitle = null; paused = false; hasSave = false;
   led.className = 'led';
   updateButtons();
@@ -436,24 +538,35 @@ function stopWithError(msg) {
   pressEl.textContent = 'PICK ANOTHER CARTRIDGE';
   setStatus(msg, true);
 }
-async function loadBytes(consoleId, bytes, title, note) {
+async function loadBytes(consoleId, bytes, title, note, opts) {
   await destroyCurrent();
+  const gen = ++loadGen;
   splash.hidden = false;
   gameNameEl.textContent = title.toUpperCase();
   pressEl.textContent = 'LOADING…';
-  setStatus('Loading ' + title + '…');
+  setStatus(consoleId === 'arcade'
+    ? 'Loading ' + title + '… the first coin can take a little while (the cabinet engine is a big download, then it stays cached by your browser).'
+    : 'Loading ' + title + '…');
   let ok = false;
   try {
-    ok = consoleId === 'nes' ? loadNes(bytes, title) : await loadWasm(consoleId, bytes, title);
+    ok = consoleId === 'nes' ? loadNes(bytes, title) : await loadWasm(consoleId, bytes, title, opts, gen);
   } catch (e) {
-    setStatus('Could not load "' + title + '": ' + (e && e.message ? e.message : e), true);
+    if (gen !== loadGen) return false; /* a newer game owns the screen now */
+    let msg = 'Could not load "' + title + '": ' + (e && e.message ? e.message : e);
+    if (consoleId === 'arcade') {
+      msg += ' Check the set keeps its original filename (the cabinet boots it by that name), ' +
+        'that it is a complete set for this emulator, and — for Neo Geo games — that you dropped ' +
+        'your own neogeo.zip BIOS in together with the game. No BIOS is hosted here.';
+    }
+    setStatus(msg, true);
   }
   if (!ok) {
+    if (gen !== loadGen) return false;
     if (note && consoleId === 'nes') {
       setStatus(statusEl.textContent + ' Note: many NES patches expect the ROM with its 16-byte iNES header (some expect it without) — if the patch applied but the game will not boot, a header mismatch is the usual cause.', true);
     }
     pressEl.textContent = 'PICK A CARTRIDGE';
-    gameNameEl.textContent = 'PICK A CARTRIDGE';
+    gameNameEl.textContent = (CONSOLES[consoleId] && CONSOLES[consoleId].pickText) || 'PICK A CARTRIDGE';
     updateButtons();
     return false;
   }
@@ -467,6 +580,9 @@ async function loadBytes(consoleId, bytes, title, note) {
     gameboy: 'Arrows = D-pad, Z = B, X = A, Enter = Start, Shift = Select.',
     gba: 'Arrows = D-pad, Z = B, X = A, A/S = L/R, Enter = Start.',
     genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, Enter = Start.',
+    arcade: window.matchMedia('(pointer: coarse)').matches
+      ? 'Tap COIN, then START. D-pad = joystick, A B C D = buttons 1–4.'
+      : 'Press 5 for coin, 1 for start. Arrows = joystick, Z X C V = buttons 1–4.',
   };
   setStatus('Now playing: ' + title + (note ? '  ·  ' + note : '') + '  ·  ' + hints[consoleId]);
   updateButtons();
@@ -502,8 +618,8 @@ async function handleFiles(fileList) {
   const files = Array.from(fileList || []);
   if (!files.length) return;
   if (files.length > 2) {
-    say('Drop one cartridge, or a cartridge plus one fan patch (.ips / .bps / .ups) — ' +
-      files.length + ' files is too many.', true);
+    say('Drop one cartridge, a cartridge plus one fan patch (.ips / .bps / .ups), or — in the Arcade room — ' +
+      'an arcade set plus its BIOS zip. ' + files.length + ' files is too many.', true);
     return;
   }
   const items = [];
@@ -514,6 +630,8 @@ async function handleFiles(fileList) {
     items.push({ file, bytes, ext, format,
       isPatch: !!format || PATCH_EXTS.includes(ext) });
   }
+  const arcadeSets = items.filter((i) => i.ext === 'zip' || i.ext === '7z');
+  if (arcadeSets.length) { await handleArcadeFiles(items, arcadeSets); return; }
   const patches = items.filter((i) => i.isPatch);
   const roms = items.filter((i) => !i.isPatch);
   if (patches.length > 1) {
@@ -547,7 +665,7 @@ async function handleFiles(fileList) {
     const kept = patch ? ' The patch is kept ready — drop the base ROM and it will be applied.' : '';
     const msg = rom.ext === 'bin'
       ? '".bin" files are used by many consoles, so I can’t tell which room this belongs in. If it’s a Genesis / Mega Drive cartridge, enter the Genesis room first and drop it there.' + kept
-      : '"' + rom.file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd (unzip it first if needed).' + kept;
+      : '"' + rom.file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd — and arcade .zip sets in the Arcade room.' + kept;
     say(msg, true);
     return;
   }
@@ -577,6 +695,76 @@ async function handleFiles(fileList) {
     pendingFile = { consoleId, bytes, title, note };
     location.hash = '#/' + consoleId;
     render();
+  }
+}
+/* Arcade sets: .zip/.7z only boot inside the Arcade room — a zip could be
+   anything, so the lobby never auto-routes one. The set's filename is its
+   identity (robby.zip boots the robby driver), and a BIOS zip
+   (neogeo.zip) dropped with the game — or just before it — is handed to
+   the emulator alongside. Everything stays in tab memory. */
+function arcadeDriver(fileName) {
+  return fileName.replace(/\.(zip|7z)$/i, '')
+    .replace(/\s*\(\d+\)\s*$/, '').replace(/\s*-\s*copy\s*$/i, '')
+    .trim().toLowerCase();
+}
+function isBiosSet(item) {
+  const driver = arcadeDriver(item.file.name);
+  return driver === 'neogeo' || /(^|[-_])bios$/.test(driver);
+}
+async function handleArcadeFiles(items, sets) {
+  if (currentConsole !== 'arcade') {
+    say('That looks like an arcade set — enter the Arcade room first, then drop the .zip there. ' +
+      'A .zip could hold anything, so the lobby does not route it for you.', true);
+    return;
+  }
+  if (items.length !== sets.length) {
+    say('Fan patches do not apply to arcade sets here — drop the game .zip on its own, ' +
+      'or together with its BIOS zip (neogeo.zip for Neo Geo).', true);
+    return;
+  }
+  for (const item of sets) {
+    const b = item.bytes;
+    const isZip = b.length > 4 && b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04;
+    const is7z = b.length > 6 && b[0] === 0x37 && b[1] === 0x7a && b[2] === 0xbc && b[3] === 0xaf;
+    if ((item.ext === 'zip' && !isZip) || (item.ext === '7z' && !is7z)) {
+      say('"' + item.file.name + '" is not really a .' + item.ext + ' archive (its header does not match). ' +
+        'Drop the arcade set exactly as it came, zipped, with its original filename.', true);
+      return;
+    }
+  }
+  const biosSets = sets.filter(isBiosSet);
+  const games = sets.filter((i) => !isBiosSet(i));
+  if (biosSets.length > 1) {
+    say('That is two BIOS zips — drop one game set plus at most one BIOS zip (neogeo.zip).', true);
+    return;
+  }
+  if (!games.length) {
+    pendingBios = { name: biosSets[0].file.name, bytes: biosSets[0].bytes };
+    say('🧩 BIOS ready: ' + biosSets[0].file.name + ' (kept in this tab only, never uploaded). ' +
+      'Now drop the game set it belongs to and both will load together.');
+    return;
+  }
+  if (games.length > 1) {
+    say('That is two arcade sets — drop one game at a time, plus its BIOS zip if it needs one.', true);
+    return;
+  }
+  const game = games[0];
+  const driver = arcadeDriver(game.file.name);
+  if (!/^[a-z0-9][a-z0-9_-]*$/.test(driver)) {
+    say('"' + game.file.name + '" does not look like an arcade set name. Keep the set’s original ' +
+      'filename (for example robby.zip or mslug.zip) — that name tells the cabinet which game it is.', true);
+    return;
+  }
+  let bios = biosSets[0]
+    ? { name: biosSets[0].file.name, bytes: biosSets[0].bytes }
+    : pendingBios;
+  if (biosSets[0]) pendingBios = bios;
+  const title = game.file.name.replace(/\.(zip|7z)$/i, '');
+  const note = bios ? 'BIOS supplied by you: ' + bios.name + '.' : null;
+  if (await loadBytes('arcade', game.bytes, title, note,
+      { driver, fileName: game.file.name, biosBytes: bios ? bios.bytes : null })) {
+    document.querySelectorAll('.card.active').forEach((c) => c.classList.remove('active'));
+    screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
 function wireDrop(dropEl, inputEl) {
@@ -655,7 +843,7 @@ function renderCredits() {
       li.appendChild(document.createTextNode(' — ' + g.credit + ' '));
       const a = document.createElement('a');
       a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = g.type === 'play' ? 'Maker’s page ↗' : 'Get it from the maker ↗';
+      a.textContent = g.linkLabel || (g.type === 'play' ? 'Maker’s page ↗' : 'Get it from the maker ↗');
       li.appendChild(a);
       ul.appendChild(li);
     });
@@ -664,6 +852,10 @@ function renderCredits() {
   $('engineCredits').innerHTML =
     'Emulation: <b>JSNES</b> (NES, Apache-2.0), <b>Snes9x</b> (SNES, its own non-commercial license — ' +
     'this arcade is free and carries no ads or sales), <b>mGBA</b> (Game Boy / Game Boy Color / GBA, MPL-2.0), and ' +
+    '<b>FBNeo</b> (Arcade, its own non-commercial license — no profit, no donations; this arcade is ' +
+    'free and carries no ads, sales, or donations, and ships no ROMs or BIOS files — source: ' +
+    '<a href="https://github.com/finalburnneo/FBNeo" target="_blank" rel="noopener">finalburnneo/FBNeo</a> and ' +
+    '<a href="https://github.com/wasm-gaming/fbneo-wasm" target="_blank" rel="noopener">wasm-gaming/fbneo-wasm</a>), and ' +
     '<b>BlastEm</b> (Genesis/Mega Drive, GPL-3.0-or-later — source: ' +
     '<a href="https://www.retrodev.com/blastem/" target="_blank" rel="noopener">retrodev.com/blastem</a> and ' +
     '<a href="https://github.com/wasm-gaming/blastem-wasm" target="_blank" rel="noopener">wasm-gaming/blastem-wasm</a>), ' +
@@ -679,6 +871,8 @@ const TOUCH = {
   gba:  { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   genesis: { shoulders: [], sys: ['MODE', 'START'], faceClass: 'face6',
     face: [['X', ''], ['Y', ''], ['Z', ''], ['A', ''], ['B', ''], ['C', '']] },
+  arcade: { shoulders: [], sys: ['COIN', 'START'],
+    face: [['A', ''], ['B', ''], ['C', ''], ['D', '']] },
 };
 const TOUCH_CODES = {
   snes: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
@@ -689,9 +883,18 @@ const TOUCH_CODES = {
           B:'KeyZ', A:'KeyX', L:'KeyA', R:'KeyS', START:'Enter', SELECT:'ShiftRight' },
   genesis: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
           A:'KeyA', B:'KeyS', C:'KeyD', X:'KeyQ', Y:'KeyW', Z:'KeyE', MODE:'KeyF', START:'Enter' },
+  arcade: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
+          A:'KeyZ', B:'KeyX', C:'KeyC', D:'KeyV', COIN:'Digit5', START:'Digit1' },
 };
 function touchPress(btn, down) {
   if (currentConsole === 'nes') { ensureAudio(); nesPress(btn, down, 1); return; }
+  if (currentConsole === 'arcade' && arcadePad) {
+    const i = ARCADE_PAD_BUTTONS[btn];
+    if (i === undefined) return;
+    arcadePad.buttons[i] = { pressed: down, touched: down, value: down ? 1 : 0 };
+    arcadePad.timestamp = performance.now();
+    return;
+  }
   const code = (TOUCH_CODES[currentConsole] || {})[btn];
   if (!code) return;
   window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup',
@@ -857,7 +1060,7 @@ btnTheater.addEventListener('click', () => {
 
 /* ---------- routing ---------- */
 function routeFromHash() {
-  const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis)\/?$/);
+  const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis|arcade)\/?$/);
   return m ? m[1] : null;
 }
 async function render() {
@@ -886,17 +1089,19 @@ async function render() {
   $('roomTitle').textContent = cfg.title;
   $('tvChannel').textContent = cfg.channel;
   $('roomDropTitle').textContent = cfg.dropTitle;
-  $('roomFile').accept = cfg.accept + ',.ips,.bps,.ups';
-  $('shelfTitle').textContent = '★ THE ' + cfg.name + ' SHELF — FREE HOMEBREW';
+  if (cfg.dropSub) $('roomDropSub').textContent = cfg.dropSub;
+  else $('roomDropSub').textContent = 'or tap to browse — add a fan patch (.ips · .bps · .ups) with it and we patch locally. It never leaves your browser';
+  $('roomFile').accept = cfg.accept + (consoleId === 'arcade' ? '' : ',.ips,.bps,.ups');
+  $('shelfTitle').textContent = cfg.shelfTitle || ('★ THE ' + cfg.name + ' SHELF — FREE HOMEBREW');
   $('shelfSub').textContent = cfg.shelfSub;
   $('controlsHelp').innerHTML = cfg.help;
-  screenEl.className = 'screen' + (consoleId === 'gba' ? ' gba' : consoleId === 'gameboy' ? ' gameboy' : '');
+  screenEl.className = 'screen' + (consoleId === 'gba' ? ' gba' : consoleId === 'gameboy' ? ' gameboy' : consoleId === 'arcade' ? ' arcade' : '');
   if (changed || !$('shelf').children.length) {
     renderShelf(consoleId);
     renderTouch(consoleId);
     splash.hidden = false;
-    gameNameEl.textContent = 'PICK A CARTRIDGE';
-    pressEl.textContent = '▶ PRESS START';
+    gameNameEl.textContent = cfg.pickText || 'PICK A CARTRIDGE';
+    pressEl.textContent = consoleId === 'arcade' ? '🪙 COIN UP' : '▶ PRESS START';
     $('splashNow').textContent = cfg.name + ' ROOM';
     setStatus(cfg.ready);
     updateButtons();
