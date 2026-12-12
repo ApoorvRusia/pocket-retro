@@ -118,13 +118,23 @@ h1 .accent{color:var(--gold)}
 .shoulder{display:none;gap:8px;justify-content:space-between;max-width:680px;margin:14px auto 0}
 @media(pointer:coarse){.shoulder{display:flex}}
 .shoulder button{padding:9px 26px;font-size:12px;letter-spacing:3px;border-radius:12px}
-.credits{margin-top:40px;background:rgba(8,10,34,.88);border:3px solid rgba(255,255,255,.25);padding:20px}
-.credits h2{font-size:15px;letter-spacing:4px;color:var(--gold);margin-bottom:12px}
+.credits{margin-top:40px;background:rgba(8,10,34,.88);border:3px solid rgba(255,255,255,.25)}
+.credits summary{cursor:pointer;padding:16px 20px;font-size:15px;letter-spacing:4px;
+ color:var(--gold);font-weight:700;list-style:none}
+.credits summary::-webkit-details-marker{display:none}
+.credits summary .hint{float:right;font-size:11px;letter-spacing:2px;color:var(--dim);font-weight:400}
+.credits summary .hint::after{content:"TAP TO EXPAND ▾"}
+.credits details[open] summary .hint::after{content:"TAP TO COLLAPSE ▴"}
+.credits-body{padding:0 20px 20px}
+.credits h3{font-size:13px;letter-spacing:3px;color:var(--gold);margin:16px 0 4px}
 .credits p{color:var(--dim);font-size:13px;line-height:1.75;margin-bottom:10px}
 .credits ul{list-style:none}
 .credits li{color:var(--dim);font-size:13px;line-height:1.7;padding:7px 0;border-top:1px solid rgba(255,255,255,.14)}
 .credits b{color:#fff}
 .credits a{color:#8ec5ff}
+.credits-short{margin-top:14px;text-align:center;color:var(--dim);font-size:12.5px;line-height:1.7}
+.credits-short b{color:#fff}
+.credits-short a{color:#8ec5ff}
 footer{text-align:center;color:var(--dim);font-size:12px;margin-top:30px;letter-spacing:1px;line-height:1.8}
 footer a{color:#8ec5ff}
 body.theater .stage{grid-template-columns:1fr}
@@ -230,13 +240,15 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </section>
 
   <section class="credits">
-    <h2>★ CREDITS &amp; LICENSES</h2>
+   <details>
+    <summary>★ CREDITS &amp; LICENSES <span class="hint"></span></summary>
+    <div class="credits-body">
     <p>Every game on these shelves is homebrew — made by indie developers for classic
     consoles decades after their commercial life. I only host a ROM file here where the
     maker's license clearly allows redistribution; everything else links to the maker's
     own page, and you drop the file in yourself. If you're a maker and want your game
     added, changed, or removed, open an issue on the repo.</p>
-    <ul id="creditList"></ul>
+    <div id="creditList"></div>
     <p id="engineCredits"></p>
     <p>Background art is original pixel-art homage heroes, drawn for this arcade; no
     franchise characters. Shelf previews for games that play here are real screenshots
@@ -249,7 +261,12 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     requests: the emulators, art, and games are bundled in this repo and served from
     the same origin. A cartridge you drop in lives only in your browser's memory for
     the session; save states stay in the tab too. Close the tab and everything is gone.</p>
+    </div>
+   </details>
   </section>
+  <p class="credits-short"><b>Privacy:</b> this page stores nothing — no accounts, no tracking,
+  zero external requests. Fan-made player, not affiliated with any console maker.
+  Full credits in <a href="https://github.com/ApoorvRusia/pocket-retro/blob/main/CREDITS.md">CREDITS.md</a>.</p>
 
   <footer>
     Built by Apoorv Rusia · <a href="https://github.com/ApoorvRusia/pocket-retro">Source on GitHub</a><br>

@@ -36,7 +36,7 @@ I only host a ROM file here when the maker's license clearly allows
 redistribution. Free-to-download is not the same as free-to-rehost, so the
 rest link to the maker's own page — grab the game there, drop the file in,
 and it plays. Full per-game credits, licenses, and sources are in
-[CREDITS.md](CREDITS.md) and on the page itself.
+[CREDITS.md](CREDITS.md) and in the page's expandable Credits &amp; Licenses section.
 
 ## Features
 

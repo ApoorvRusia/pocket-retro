@@ -417,18 +417,23 @@ function renderCredits() {
   const list = $('creditList');
   list.innerHTML = '';
   Object.values(CONSOLES).forEach((cfg) => {
+    const h = document.createElement('h3');
+    h.textContent = cfg.name;
+    list.appendChild(h);
+    const ul = document.createElement('ul');
     cfg.games.forEach((g) => {
       const li = document.createElement('li');
       const b = document.createElement('b');
-      b.textContent = cfg.name + ' · ' + g.title;
+      b.textContent = g.title;
       li.appendChild(b);
       li.appendChild(document.createTextNode(' — ' + g.credit + ' '));
       const a = document.createElement('a');
       a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
       a.textContent = g.type === 'play' ? 'Maker’s page ↗' : 'Get it from the maker ↗';
       li.appendChild(a);
-      list.appendChild(li);
+      ul.appendChild(li);
     });
+    list.appendChild(ul);
   });
   $('engineCredits').innerHTML =
     'Emulation: <b>JSNES</b> (NES, MIT), <b>Snes9x</b> (SNES, its own non-commercial license — ' +
