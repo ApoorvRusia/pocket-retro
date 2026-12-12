@@ -27,8 +27,12 @@ browser.
 | 🔴 **NES** (1983 · 8-bit) | `.nes` | 6 homebrew games play in-page (Super Tilt Bro, Lan Master, Zooming Secretary, Lawn Mower, Chase, Concentration Room) + 5 maker-link cards |
 | 🔵 **SNES** (1990 · 16-bit) | `.sfc` · `.smc` | Bring-your-own room with maker-link homebrew (Space Rescue Squad, Keeping SNES Alive!, The Last Super, Yo-Yo Shuriken); enhancement chips emulated |
 | 🟣 **GBA** (2001 · handheld) | `.gba` · `.gb` · `.gbc` | Skyland plays in-page + maker-link cards (Varooom 3D, Butano Fighter, Goodboy Galaxy demo); Game Boy & Color cartridges play here too |
+| 🟢 **Genesis** (1988 · 16-bit) | `.md` · `.gen` · `.smd` · `.bin`* | 6 open-source games play in-page (Tank Battle, Space Shooter, Battle 4Tris, Snake Arena, Breakout, Pong) + 2 maker-link cards; Mega Drive cartridges from any region, 6-button pad emulated |
 
-More doors are coming — Genesis, Arcade, Game Boy, TurboGrafx, Atari — one
+\* `.bin` is used by many consoles, so it doesn't auto-route from the lobby —
+enter the Genesis room and drop it there.
+
+More doors are coming — Arcade, Game Boy, TurboGrafx, Atari — one
 room at a time, so the lobby never feels crowded: you only ever see one
 console at a time.
 
@@ -45,8 +49,8 @@ and it plays. Full per-game credits, licenses, and sources are in
 | 🚪 **Arcade lobby** | One door per console; each room has its own skin, shelf, and drop bar |
 | 🎮 **Universal drop bar** | Drop any supported cartridge in the lobby — console auto-detected, routed to the right room, game loaded |
 | 🖼️ **Preview shelves** | Every card shows the game at a glance — real screenshots for playable games |
-| ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), `P` pauses anywhere |
-| 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console |
+| ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), Genesis 6-button pad on A/S/D + Q/W/E, `P` pauses anywhere |
+| 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console (Genesis gets the full 6-button layout) |
 | ⛶ **Big screen** | Full-screen and theater modes, touch pad stays reachable |
 | 🔊 **Sound** | Original chip audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — memory only, gone when you close it |
@@ -66,10 +70,14 @@ browser storage. Close the tab and everything is gone.
 
 - **[JSNES](https://github.com/bfirsh/jsnes)** (Apache-2.0) runs the NES room;
   **[Snes9x](https://github.com/snes9xgit/snes9x)** (its own non-commercial
-  license — this arcade is free, no ads, no sales) and
-  **[mGBA](https://github.com/mgba-emu/mgba)** (MPL-2.0) run the SNES and GBA
-  rooms, compiled to WebAssembly and bundled locally in `docs/vendor/` with
-  license texts. Details in [CREDITS.md](CREDITS.md).
+  license — this arcade is free, no ads, no sales),
+  **[mGBA](https://github.com/mgba-emu/mgba)** (MPL-2.0), and
+  **[BlastEm](https://www.retrodev.com/blastem/)** (GPL-3.0-or-later; source
+  at retrodev.com and
+  [wasm-gaming/blastem-wasm](https://github.com/wasm-gaming/blastem-wasm))
+  run the SNES, GBA, and Genesis rooms, compiled to WebAssembly and bundled
+  locally in `docs/vendor/` with license texts. Details in
+  [CREDITS.md](CREDITS.md).
 - The background is original pixel art — a crowd of homage heroes drawn for
   this arcade. No franchise characters, no borrowed art.
 - System fonts only, `prefers-reduced-motion` respected.
@@ -88,7 +96,7 @@ Later, in no fixed order — each lands through its own PR:
   Anochecer* is a candidate (CC BY-NC-ND, share-the-whole-package), parked
   for now: bundling a non-commercial-licensed game would constrain any
   future monetization, so it needs a deliberate decision first.
-- **More rooms** — Genesis, Game Boy, and Arcade next; then the heavier
+- **More rooms** — Game Boy and Arcade next; then the heavier
   systems (PlayStation, Nintendo 64) as desktop-first rooms.
 - **Two-player netplay** — play with someone on a different machine, with a
   phone-as-controller option.

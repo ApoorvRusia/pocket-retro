@@ -1,7 +1,7 @@
 'use strict';
 /* Pocket Retro — arcade lobby + console rooms.
    Engines are bundled same-origin and loaded on demand:
-   NES = JSNES, SNES = Snes9x WASM, GBA/GB = mGBA WASM.
+   NES = JSNES, SNES = Snes9x WASM, GBA/GB = mGBA WASM, Genesis = BlastEm WASM.
    No external requests. Dropped files live only in tab memory;
    emulator persistence is disabled (persist: null, settings store patched off). */
 
@@ -91,6 +91,35 @@ const GBA_GAMES = [
     credit:'by Goodboy Galaxy (exelotl and team). The demo is free from the maker and the full game is commercial; neither is re-hosted here — drop the demo .gba in and it plays.' },
 ];
 
+const GENESIS_GAMES = [
+  { type:'play', title:'Tank Battle', img:'assets/previews/tank-battle.png', rom:'roms/tank-battle.bin', color:'#2ed573',
+    meta:'Top-down tank combat arena · 1–2P · by Luis Montes', url:'https://github.com/monteslu/retro-homebrew-games',
+    credit:'by Luis Montes (retro-homebrew-games). MIT license — redistribution permitted with the license notice, which ships in roms/RETRO-HOMEBREW-GAMES-LICENSE.txt. ROM is the author’s own release build (build-26).' },
+  { type:'play', title:'Space Shooter', img:'assets/previews/space-shooter.png', rom:'roms/space-shooter.bin', color:'#4b7bec',
+    meta:'Vertical shooter with co-op · 1–2P · by Luis Montes', url:'https://github.com/monteslu/retro-homebrew-games',
+    credit:'by Luis Montes (retro-homebrew-games). MIT license; author’s own release build (build-26), license notice in roms/.' },
+  { type:'play', title:'Battle 4Tris', img:'assets/previews/battle-4tris.png', rom:'roms/battle-4tris.bin', color:'#a55eea',
+    meta:'Competitive falling blocks, garbage lines · 1–2P · by Luis Montes', url:'https://github.com/monteslu/retro-homebrew-games',
+    credit:'by Luis Montes (retro-homebrew-games). MIT license; author’s own release build (build-26), license notice in roms/.' },
+  { type:'play', title:'Snake Arena', img:'assets/previews/snake.png', rom:'roms/snake.bin', color:'#7bed9f',
+    meta:'Classic snake, competitive mode · 1–2P · by Luis Montes', url:'https://github.com/monteslu/retro-homebrew-games',
+    credit:'by Luis Montes (retro-homebrew-games). MIT license; author’s own release build (build-26), license notice in roms/.' },
+  { type:'play', title:'Breakout', img:'assets/previews/breakout.png', rom:'roms/breakout.bin', color:'#ff9f43',
+    meta:'Brick-breaking action · 1–2P · by Luis Montes', url:'https://github.com/monteslu/retro-homebrew-games',
+    credit:'by Luis Montes (retro-homebrew-games). MIT license; author’s own release build (build-26), license notice in roms/.' },
+  { type:'play', title:'Pong', img:'assets/previews/pong.png', rom:'roms/pong.bin', color:'#eccc68',
+    meta:'Classic paddle game · 1–2P · by Luis Montes', url:'https://github.com/monteslu/retro-homebrew-games',
+    credit:'by Luis Montes (retro-homebrew-games). MIT license; author’s own release build (build-26), license notice in roms/.' },
+  { type:'link', title:'Old Towers', tile:'OLD\nTOWERS', color:'#2ed573',
+    meta:'Trap-filled tower explorer · 1P · RetroSouls — free from the maker, then drop it in',
+    url:'https://retrosouls.itch.io/old-towers',
+    credit:'by RetroSouls (Denis Grachev). Free (name-your-price) ROM from the maker; no redistribution license stated, so not hosted here — drop the file in above and it plays.' },
+  { type:'link', title:'Yazzie', tile:'YAZZIE', color:'#ffd32a',
+    meta:'Gold-seeker platformer · 1P · RetroSouls — free from the maker, then drop it in',
+    url:'https://retrosouls.itch.io/yazzie16bit',
+    credit:'by RetroSouls. Free (name-your-price) ROM from the maker; no redistribution license stated, so not hosted here — drop the file in above and it plays.' },
+];
+
 const CONSOLES = {
   nes: {
     name:'NES', title:'NES ROOM', accent:'#e60012', exts:['nes'], accept:'.nes',
@@ -116,8 +145,18 @@ const CONSOLES = {
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>A / S</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Play Skyland from the shelf, or drop in your own .gba / .gb / .gbc file.',
   },
+  genesis: {
+    name:'GENESIS', title:'GENESIS ROOM', accent:'#00c853', exts:['md','gen','smd','bin'], accept:'.md,.gen,.smd,.bin',
+    dropTitle:'🎮 Got your own cartridge? Drop your .md here',
+    shelfSub:'Six open-source games play right here. Games marked GET IT are free from their makers but can’t be re-hosted here — grab the ROM there, then drop it in above. Mega Drive cartridges from any region play; the 6-button pad is emulated.',
+    games:GENESIS_GAMES, channel:'CH 3 · 4:3 · 16-BIT',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>A / S / D</b> A / B / C</span><span><b>Q / W / E</b> X / Y / Z</span><span><b>F</b> MODE</span><span><b>ENTER</b> START</span><span><b>P</b> PAUSE</span><span><b>P2:</b> GAMEPAD</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    ready:'Pick a game from the shelf, or drop in your own .md / .gen / .smd / .bin cartridge.',
+  },
 };
-const EXT_TO_CONSOLE = { nes:'nes', sfc:'snes', smc:'snes', gba:'gba', gb:'gba', gbc:'gba' };
+const EXT_TO_CONSOLE = { nes:'nes', sfc:'snes', smc:'snes', gba:'gba', gb:'gba', gbc:'gba',
+  md:'genesis', gen:'genesis', smd:'genesis' };
+/* .bin is used by many systems, so it never auto-routes from the lobby. */
 
 let currentConsole = null;
 let currentTitle = null;
@@ -248,18 +287,26 @@ async function loadWasm(consoleId, bytes, title) {
   let SDK;
   if (consoleId === 'snes') {
     SDK = (await import('./vendor/snes9x/snes9x.sdk.js')).default;
+  } else if (consoleId === 'genesis') {
+    SDK = (await import('./vendor/blastem/blastem.sdk.js')).default;
   } else {
     SDK = (await import('./vendor/mgba/mgba.sdk.js')).default;
   }
-  const options = { volume: muted ? 0 : 1 };
-  if (consoleId === 'snes') options.escMenu = false;
-  const play = await new SDK()
-    .options(options)
+  const builder = new SDK();
+  if (consoleId === 'genesis') {
+    builder.config({ region: 'auto', renderFilter: 'pixelated' });
+  } else {
+    const options = { volume: muted ? 0 : 1 };
+    if (consoleId === 'snes') options.escMenu = false;
+    builder.options(options);
+  }
+  const play = await builder
     .assets({ rom: bytes.slice().buffer })
     .storage({ namespace: 'pocket-retro', persist: null })
     .mount(stage)
     .start();
   wasmPlay = play;
+  if (play.setMuted) play.setMuted(muted);
   return true;
 }
 
@@ -305,6 +352,7 @@ async function loadBytes(consoleId, bytes, title) {
     nes: 'Arrows = D-pad, Z = B, X = A, Enter = Start. P2: WASD + F/G.',
     snes: 'Arrows = D-pad, Z/X = Y/B, A/S = X/A, Q/W = L/R, Enter = Start.',
     gba: 'Arrows = D-pad, Z = B, X = A, A/S = L/R, Enter = Start.',
+    genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, Enter = Start.',
   };
   setStatus('Now playing: ' + title + '  ·  ' + hints[consoleId]);
   updateButtons();
@@ -333,9 +381,13 @@ function consoleForFile(name) {
 }
 async function handleFile(file) {
   if (!file) return;
-  const consoleId = consoleForFile(file.name);
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  let consoleId = consoleForFile(file.name);
+  if (!consoleId && ext === 'bin' && currentConsole === 'genesis') consoleId = 'genesis';
   if (!consoleId) {
-    const msg = '"' + file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc (unzip it first if needed).';
+    const msg = ext === 'bin'
+      ? '".bin" files are used by many consoles, so I can’t tell which room this belongs in. If it’s a Genesis / Mega Drive cartridge, enter the Genesis room first and drop it there.'
+      : '"' + file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd (unzip it first if needed).';
     if (currentConsole) setStatus(msg, true); else setLobbyStatus(msg, true);
     return;
   }
@@ -436,23 +488,30 @@ function renderCredits() {
     list.appendChild(ul);
   });
   $('engineCredits').innerHTML =
-    'Emulation: <b>JSNES</b> (NES, MIT), <b>Snes9x</b> (SNES, its own non-commercial license — ' +
-    'this arcade is free and carries no ads or sales), and <b>mGBA</b> (GBA/GB, MPL-2.0), ' +
+    'Emulation: <b>JSNES</b> (NES, Apache-2.0), <b>Snes9x</b> (SNES, its own non-commercial license — ' +
+    'this arcade is free and carries no ads or sales), <b>mGBA</b> (GBA/GB, MPL-2.0), and ' +
+    '<b>BlastEm</b> (Genesis/Mega Drive, GPL-3.0-or-later — source: ' +
+    '<a href="https://www.retrodev.com/blastem/" target="_blank" rel="noopener">retrodev.com/blastem</a> and ' +
+    '<a href="https://github.com/wasm-gaming/blastem-wasm" target="_blank" rel="noopener">wasm-gaming/blastem-wasm</a>), ' +
     'compiled to WebAssembly and bundled locally in <code>vendor/</code> with license texts. ' +
     'This page makes no external requests.';
 }
 
 /* ---------- touch pad ---------- */
 const TOUCH = {
-  nes:  { shoulders: [], face: [['B', 'only-b'], ['A', 'only-a']] },
-  snes: { shoulders: ['L', 'R'], face: [['X', ''], ['A', ''], ['Y', ''], ['B', '']] },
-  gba:  { shoulders: ['L', 'R'], face: [['B', 'only-b'], ['A', 'only-a']] },
+  nes:  { shoulders: [], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
+  snes: { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['X', ''], ['A', ''], ['Y', ''], ['B', '']] },
+  gba:  { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
+  genesis: { shoulders: [], sys: ['MODE', 'START'], faceClass: 'face6',
+    face: [['X', ''], ['Y', ''], ['Z', ''], ['A', ''], ['B', ''], ['C', '']] },
 };
 const TOUCH_CODES = {
   snes: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
           Y:'KeyZ', B:'KeyX', X:'KeyA', A:'KeyS', L:'KeyQ', R:'KeyW', START:'Enter', SELECT:'ShiftRight' },
   gba:  { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
           B:'KeyZ', A:'KeyX', L:'KeyA', R:'KeyS', START:'Enter', SELECT:'ShiftRight' },
+  genesis: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
+          A:'KeyA', B:'KeyS', C:'KeyD', X:'KeyQ', Y:'KeyW', Z:'KeyE', MODE:'KeyF', START:'Enter' },
 };
 function touchPress(btn, down) {
   if (currentConsole === 'nes') { ensureAudio(); nesPress(btn, down, 1); return; }
@@ -487,9 +546,9 @@ function renderTouch(consoleId) {
     '<button class="left" data-btn="LEFT" aria-label="Left">◀</button><span class="mid"></span>' +
     '<button class="right" data-btn="RIGHT" aria-label="Right">▶</button>' +
     '<button class="down" data-btn="DOWN" aria-label="Down">▼</button></div>' +
-    '<div class="sys"><button data-btn="SELECT">SELECT</button>' +
-    '<button data-btn="START">START</button></div>' +
-    '<div class="face"></div>';
+    '<div class="sys">' + cfg.sys.map((b) =>
+      '<button data-btn="' + b + '">' + b + '</button>').join('') + '</div>' +
+    '<div class="face' + (cfg.faceClass ? ' ' + cfg.faceClass : '') + '"></div>';
   const face = pad.querySelector('.face');
   cfg.face.forEach(([label, cls]) => {
     const btn = document.createElement('button');
@@ -545,7 +604,9 @@ btnReset.addEventListener('click', async () => {
 });
 btnMute.addEventListener('click', () => {
   muted = !muted;
-  if (wasmPlay && wasmPlay.options) {
+  if (wasmPlay && wasmPlay.setMuted) {
+    try { wasmPlay.setMuted(muted); } catch (e) { /* mute unsupported */ }
+  } else if (wasmPlay && wasmPlay.options) {
     try { wasmPlay.options({ volume: muted ? 0 : 1 }); } catch (e) { /* volume unsupported */ }
   }
   updateButtons();
@@ -619,7 +680,7 @@ btnTheater.addEventListener('click', () => {
 
 /* ---------- routing ---------- */
 function routeFromHash() {
-  const m = location.hash.match(/^#\/(nes|snes|gba)\/?$/);
+  const m = location.hash.match(/^#\/(nes|snes|gba|genesis)\/?$/);
   return m ? m[1] : null;
 }
 async function render() {
