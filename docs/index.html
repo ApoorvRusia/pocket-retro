@@ -169,9 +169,9 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     <div class="lobby-drop">
       <div class="drop" id="lobbyDrop" tabindex="0" role="button" aria-label="Load your own cartridge file">
         <b>🎮 Got your own cartridge? Drop it here — we detect the console</b>
-        <span>.nes · .sfc · .smc · .gba · .gb · .gbc · .md · .gen · .smd — or tap to browse. It never leaves your browser</span>
+        <span>.nes · .sfc · .smc · .gba · .gb · .gbc · .md · .gen · .smd — or drop a cartridge + fan patch (.ips · .bps · .ups) together and we patch it locally. It never leaves your browser</span>
       </div>
-      <input type="file" id="lobbyFile" accept=".nes,.sfc,.smc,.gba,.gb,.gbc,.md,.gen,.smd" hidden>
+      <input type="file" id="lobbyFile" accept=".nes,.sfc,.smc,.gba,.gb,.gbc,.md,.gen,.smd,.ips,.bps,.ups" multiple hidden>
       <p class="status" id="lobbyStatus" role="status">Pick a console door, or drop a cartridge and we'll walk you to the right room.</p>
     </div>
     <div class="doors">
@@ -236,9 +236,9 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
       <div class="panel">
         <div class="drop" id="roomDrop" tabindex="0" role="button" aria-label="Load your own cartridge file">
           <b id="roomDropTitle">🎮 Got your own cartridge? Drop it here</b>
-          <span id="roomDropSub">or tap to browse — it never leaves your browser</span>
+          <span id="roomDropSub">or tap to browse — add a fan patch (.ips · .bps · .ups) with it and we patch locally. It never leaves your browser</span>
         </div>
-        <input type="file" id="roomFile" hidden>
+        <input type="file" id="roomFile" multiple hidden>
         <h2 id="shelfTitle">★ THE SHELF — FREE HOMEBREW</h2>
         <p class="sub" id="shelfSub"></p>
         <div class="shelf" id="shelf"></div>

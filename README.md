@@ -17,8 +17,10 @@ still make for classic consoles — without installing an emulator or hunting
 down files. So I built a lobby with a door per console. Walk into a room,
 pick a cartridge off the shelf, and it plays on the CRT right in the tab.
 Got your own cartridge file? Drop it in the lobby and the arcade detects the
-console and walks you to the right room, game loaded. It never leaves your
-browser.
+console and walks you to the right room, game loaded. Playing a fan hack?
+Drop your ROM and its patch (`.ips` / `.bps` / `.ups`) together — in either
+order, or one after the other — and the arcade patches it locally in the
+tab, checksums and all, then plays it. It never leaves your browser.
 
 ## The rooms
 
@@ -48,6 +50,7 @@ and it plays. Full per-game credits, licenses, and sources are in
 |---|---|
 | 🚪 **Arcade lobby** | One door per console; each room has its own skin, shelf, and drop bar |
 | 🎮 **Universal drop bar** | Drop any supported cartridge in the lobby — console auto-detected, routed to the right room, game loaded |
+| 🧩 **In-browser patcher** | Drop a ROM plus a fan patch (`.ips` / `.bps` / `.ups`) in any order — applied locally in the tab with checksum verification, then played. No patches or ROMs are hosted; both files come from you, and the patched game is play-only (no download) |
 | 🖼️ **Preview shelves** | Every card shows the game at a glance — real screenshots for playable games |
 | ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), Genesis 6-button pad on A/S/D + Q/W/E, `P` pauses anywhere |
 | 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console (Genesis gets the full 6-button layout) |
@@ -88,9 +91,6 @@ browser storage. Close the tab and everything is gone.
 
 Later, in no fixed order — each lands through its own PR:
 
-- **In-browser patcher** — drop your own ROM plus a fan patch (`.ips` /
-  `.bps` / `.ups`), applied locally in the tab, then play. Nothing uploaded;
-  the base game always comes from the player.
 - **A playable SNES shelf game** — the SNES room starts bring-your-own
   because no homebrew license clearly allowed re-hosting. *Coquí al
   Anochecer* is a candidate (CC BY-NC-ND, share-the-whole-package), parked
