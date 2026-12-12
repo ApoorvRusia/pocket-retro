@@ -1,6 +1,8 @@
 # Credits, licenses, and sources
 
-Every game on the Pocket Retro shelves is homebrew, released by its maker. A ROM
+Every game on the Pocket Retro shelves is homebrew, released by its maker — or,
+in the Arcade room, a classic its makers released for free, non-commercial
+use. A ROM
 file is hosted in this repo **only** where the maker's license or terms
 clearly permit redistribution. Everything else is a link card to the maker's
 own page: download it there, drop the file onto the page, and it plays in
@@ -382,6 +384,42 @@ Breakout, and Pong.
 - Maker's page: https://retrosouls.itch.io/yazzie16bit
 - Drop the `.md` / `.bin` in and it plays here.
 
+## Arcade room — link cards (not hosted here)
+
+No arcade ROM or BIOS file is hosted in this repo. The classics below were
+released by their makers for free, non-commercial use through MAMEdev, whose
+terms approve free distribution **on mamedev.org only** — putting them on
+another site or bundling them with software requires the original owners'
+permission, so each card links to MAMEdev instead. Download the `.zip` there
+(acknowledging the non-commercial terms), keep its original filename — the
+emulator boots a set by that name — and drop it into the Arcade room.
+Source for all of them: https://www.mamedev.org/roms/
+
+### Robby Roto — Jamie Fenton (Bally/Midway, 1981)
+- Jamie Fenton acquired the rights and made the ROM images available for
+  free, non-commercial use. Maker's page: https://www.mamedev.org/roms/robby/
+- Drop `robby.zip` in and it plays here.
+
+### Gridlee — Videa (unreleased prototype)
+- The Videa co-founders made ROM images from the only existing machine
+  available for free, non-commercial use.
+- Drop `gridlee.zip` in and it plays here.
+
+### Alien Arena — Duncan Brown (1985)
+- Released for free, non-commercial use through MAMEdev.
+- Drop `alienar.zip` in and it plays here.
+
+### Circus, Targ, Spectar, Hard Hat, Side Trak — Exidy (1977–1982)
+- Part of the Exidy catalog released for free, non-commercial use through
+  MAMEdev (Circus 1977, Side Trak 1979, Targ and Spectar 1980, Hard Hat 1982).
+- Drop `circus.zip` / `sidetrac.zip` / `targ.zip` / `spectar.zip` /
+  `hardhat.zip` in and it plays here.
+
+Your own arcade sets work the same way: a set dumped from a board you own,
+dropped in with its original filename. Some systems need BIOS files — Neo
+Geo sets need your own `neogeo.zip`, dropped in together with the game. No
+BIOS is hosted here, and nothing dropped in is uploaded or stored.
+
 ## Emulators and art
 
 - **JSNES 3.1.0** (NES) by Ben Firshman and contributors, Apache License
@@ -400,6 +438,16 @@ Breakout, and Pong.
   `docs/vendor/mgba/` with the MPL-2.0 license text.
   Sources: https://github.com/mgba-emu/mgba and
   https://github.com/wasm-gaming/mGBA-wasm
+- **FBNeo / FinalBurn Neo** (Arcade) compiled to WebAssembly via the
+  `@wasm-gaming/fbneo-wasm` package (v0.4.1; wrapper MIT). FBNeo itself is
+  under its own non-commercial license (full text bundled in
+  `docs/vendor/fbneo/FBNEO-LICENSE.txt`): no selling or monetary profit, no
+  asking for donations for projects using it, changes to the source made
+  public, license text included verbatim, and no distributing it with ROM
+  images without the legal right to do so. This arcade is free, with no
+  ads, sales, or donations, and ships no ROMs or BIOS files — players bring
+  their own sets. Sources: https://github.com/finalburnneo/FBNeo and
+  https://github.com/wasm-gaming/fbneo-wasm
 - **BlastEm** (Genesis / Mega Drive) compiled to WebAssembly via the
   `@wasm-gaming/blastem-wasm` package (v0.3.1; BlastEm revision
   `6d1a7447ee9e`), GNU General Public License 3.0 or later. Bundled in
@@ -419,9 +467,12 @@ Breakout, and Pong.
   - `blastem.sdk.js` gains a `setMuted()` method (a WebAudio gain node in
     SDL2's audio graph), because upstream exposes no volume/mute option.
     Marked in the file header; same GPL-3.0-or-later license.
+  - `fbneo.sdk.js` gains the same `setMuted()` method, for the same reason.
+    Marked in the file header; the change is public in this repo, as the
+    FBNeo license requires, under the same non-commercial terms.
 - Background art (`docs/assets/backgrounds/`) is original generated pixel
   art created for this arcade — an era-themed lineup of generic hero
-  archetypes per room (lobby, NES, Game Boy, SNES, Genesis, GBA), no franchise
+  archetypes per room (lobby, NES, Game Boy, SNES, Genesis, GBA, Arcade), no franchise
   characters. Animated WebP with a static frame for reduced-motion
   visitors; landscape compositions on wider screens and dedicated
   portrait compositions on phones; only the current room's background
@@ -431,7 +482,7 @@ Breakout, and Pong.
     bundled ROMs in their emulators — same licenses as the games.
   - NES link cards: original pixel-art illustrations created for this
     arcade, evoking each game's genre. Not screenshots, not makers' art.
-  - Game Boy/SNES/GBA/Genesis link cards: typographic tiles created for this arcade.
+  - Game Boy/SNES/GBA/Genesis/Arcade link cards: typographic tiles created for this arcade.
     Not screenshots, not makers' art.
 
 - The in-browser patcher (`docs/patcher.js`) is an original implementation
@@ -441,6 +492,6 @@ Breakout, and Pong.
   patching happens locally in the tab, and the patched game is played
   in-tab only — it is not stored or offered as a download.
 
-Pocket Retro is a fan-made player and is not affiliated with Nintendo,
-Sega, or any console maker. Console names are used only to say which
+Pocket Retro is a fan-made player and is not affiliated with Nintendo, Sega,
+SNK, or any console or arcade maker. Console names are used only to say which
 cartridges each room plays.
