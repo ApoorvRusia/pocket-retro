@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
 <title>Pocket Retro — retro homebrew arcade in your browser</title>
-<meta name="description" content="An arcade lobby of retro console rooms — NES, SNES and Game Boy Advance homebrew playable in your browser, or drop in your own cartridge. Nothing uploaded, nothing stored.">
+<meta name="description" content="An arcade lobby of retro console rooms — NES, SNES, Game Boy Advance and Genesis homebrew playable in your browser, or drop in your own cartridge. Nothing uploaded, nothing stored.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#fff;--dim:#c9d4ff;--red:#e60012;--gold:#ffd32a;--green:#7bed9f;--accent:#e60012}
@@ -22,7 +22,7 @@ h1 .accent{color:var(--gold)}
 .tag{color:var(--dim);font-size:15px;letter-spacing:1px;line-height:1.6}
 [hidden]{display:none!important}
 .lobby-drop{max-width:760px;margin:28px auto 8px}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
 @media(max-width:820px){.doors{grid-template-columns:1fr}}
 .door{position:relative;text-align:left;cursor:pointer;color:var(--ink);font:inherit;text-decoration:none;
  border:3px solid rgba(255,255,255,.3);border-radius:18px;padding:26px 20px 20px;min-height:190px;
@@ -36,6 +36,7 @@ h1 .accent{color:var(--gold)}
 .door.nes{background:linear-gradient(160deg,rgba(230,0,18,.92),rgba(90,0,10,.94))}
 .door.snes{background:linear-gradient(160deg,rgba(75,123,236,.92),rgba(24,38,110,.94))}
 .door.gba{background:linear-gradient(160deg,rgba(145,71,255,.92),rgba(62,22,130,.94))}
+.door.genesis{background:linear-gradient(160deg,rgba(0,150,70,.92),rgba(2,40,24,.96))}
 .coming{margin-top:18px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:2px;line-height:1.9}
 .coming b{color:#fff}
 .backbar{display:flex;align-items:center;gap:14px;margin-top:22px}
@@ -113,6 +114,8 @@ h1 .accent{color:var(--gold)}
 .face{display:grid;grid-template-columns:56px 56px;grid-template-rows:56px 56px;gap:6px;align-items:center;justify-items:center}
 .face button{width:56px;height:56px;border-radius:50%;background:rgba(90,20,60,.92);font-size:17px;font-weight:700}
 .face .only-b{grid-column:1;grid-row:2}.face .only-a{grid-column:2;grid-row:2}
+.face.face6{grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px}
+.face.face6 button{width:52px;height:52px;font-size:16px}
 .sys{display:flex;flex-direction:column;gap:10px}
 .sys button{padding:8px 12px;font-size:11px;letter-spacing:2px;border-radius:20px}
 .shoulder{display:none;gap:8px;justify-content:space-between;max-width:680px;margin:14px auto 0}
@@ -166,9 +169,9 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     <div class="lobby-drop">
       <div class="drop" id="lobbyDrop" tabindex="0" role="button" aria-label="Load your own cartridge file">
         <b>🎮 Got your own cartridge? Drop it here — we detect the console</b>
-        <span>.nes · .sfc · .smc · .gba · .gb · .gbc — or tap to browse. It never leaves your browser</span>
+        <span>.nes · .sfc · .smc · .gba · .gb · .gbc · .md · .gen · .smd — or tap to browse. It never leaves your browser</span>
       </div>
-      <input type="file" id="lobbyFile" accept=".nes,.sfc,.smc,.gba,.gb,.gbc" hidden>
+      <input type="file" id="lobbyFile" accept=".nes,.sfc,.smc,.gba,.gb,.gbc,.md,.gen,.smd" hidden>
       <p class="status" id="lobbyStatus" role="status">Pick a console door, or drop a cartridge and we'll walk you to the right room.</p>
     </div>
     <div class="doors">
@@ -187,8 +190,13 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
         <span class="desc">The handheld room — Game Boy Advance, plus Game Boy &amp; Color. Skyland plays right here.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
+      <a class="door genesis" href="#/genesis">
+        <span class="era">1988 · 16-BIT</span><span class="name">GENESIS</span>
+        <span class="desc">The Mega Drive room. 6 open-source games play right here, 2 more from their makers.</span>
+        <span class="enter">ENTER ROOM →</span>
+      </a>
     </div>
-    <p class="coming">MORE DOORS COMING: <b>GENESIS</b> · <b>ARCADE</b> · <b>GAME BOY</b> · <b>TURBOGRAFX</b> · <b>ATARI</b></p>
+    <p class="coming">MORE DOORS COMING: <b>ARCADE</b> · <b>GAME BOY</b> · <b>TURBOGRAFX</b> · <b>ATARI</b></p>
   </section>
 
   <section id="roomView" hidden>
