@@ -83,6 +83,11 @@ Later, in no fixed order — each lands through its own PR:
 - **In-browser patcher** — drop your own ROM plus a fan patch (`.ips` /
   `.bps` / `.ups`), applied locally in the tab, then play. Nothing uploaded;
   the base game always comes from the player.
+- **A playable SNES shelf game** — the SNES room starts bring-your-own
+  because no homebrew license clearly allowed re-hosting. *Coquí al
+  Anochecer* is a candidate (CC BY-NC-ND, share-the-whole-package), parked
+  for now: bundling a non-commercial-licensed game would constrain any
+  future monetization, so it needs a deliberate decision first.
 - **More rooms** — Genesis, Game Boy, and Arcade next; then the heavier
   systems (PlayStation, Nintendo 64) as desktop-first rooms.
 - **Two-player netplay** — play with someone on a different machine, with a
