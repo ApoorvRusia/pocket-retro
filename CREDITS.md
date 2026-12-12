@@ -360,7 +360,9 @@ Breakout, and Pong.
   art created for this arcade — an era-themed lineup of generic hero
   archetypes per room (lobby, NES, SNES, Genesis, GBA), no franchise
   characters. Animated WebP with a static frame for reduced-motion
-  visitors; only the current room's background is loaded.
+  visitors; landscape compositions on wider screens and dedicated
+  portrait compositions on phones; only the current room's background
+  for the current screen size is loaded.
 - Shelf preview images (`docs/assets/previews/`):
   - Playable games: real gameplay screenshots captured by running the
     bundled ROMs in their emulators — same licenses as the games.
