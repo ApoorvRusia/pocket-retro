@@ -202,6 +202,48 @@ redistribution of the ROM file, so each card links to the maker. Drop the
 - File: `docs/roms/attack-on-voxelburg.gba`
   sha256 `9522f3e7a89640616c5397cf259785a85839692df9099a6caf73cc8a422a80ec`
 
+## GBA room — link cards (not hosted here)
+
+### Varooom 3D — GValiente, Kaappis and tempest
+- Engine code is zlib in the Butano repo, but the game's assets are largely
+  CC BY-NC-SA (and some voice samples have no redistribution grant), so the
+  ROM is not re-hosted here.
+- Maker's page: https://gvaliente.itch.io/varooom-3d
+
+### Butano Fighter — GValiente
+- Open-source showcase for the Butano engine (zlib code), but several music
+  tracks are NonCommercial-licensed, so the ROM is not re-hosted here.
+- Maker's page: https://gvaliente.itch.io/butano-fighter
+
+### Goodboy Galaxy DEMO — Goodboy Galaxy
+- The demo is free from the maker; the full game is commercial. Neither is
+  re-hosted here.
+- Maker's page: https://goodboygalaxy.itch.io/goodboy-galaxy-demo
+
+## Game Boy room — hosted here (play in-page)
+
+### Tobu Tobu Girl Deluxe — Tangram Games (Simon Larsen), music by potato-tan
+- License: source code MIT; all assets (images, text, sound and music)
+  CC BY 4.0 (author's README). Hosted unmodified with attribution;
+  license summary in `docs/roms/licenses/tobu-tobu-girl-deluxe-LICENSE.txt`.
+- Source: https://github.com/SimonLarsen/tobutobugirl-dx
+- Maker's page: https://tangramgames.itch.io/tobu-tobu-girl-deluxe
+- Build hosted here: the maker's own free ROM `tobudx.gb` (dual Game Boy /
+  Game Boy Color), unmodified.
+- File: `docs/roms/tobu-tobu-girl-deluxe.gb`
+  sha256 `0a0e8018dbbc8d7f8cd99f05e7cdc7b4cc9e358ecfe9377ebfb2291a84c6e310`
+
+### µCity — Antonio Niño Díaz (AntonioND / SkyLyrac) (Game Boy Color)
+- License: GPL-3.0-or-later code (GBT Player is BSD-2-Clause); media files
+  (graphics and music) CC BY-SA 4.0 (author's readme). Hosted unmodified;
+  source at https://github.com/AntonioND/ucity (also
+  https://codeberg.org/SkyLyrac/ucity), license summary in
+  `docs/roms/licenses/ucity-LICENSE.txt`.
+- Build hosted here: the author's own release build `ucity.gbc` (v1.3),
+  unmodified; sha256 matches the digest published with the release.
+- File: `docs/roms/ucity.gbc`
+  sha256 `9422ee2ca7b7ea1d46b58b2a429fff3f354dfd3e732dee1e7ae6220f148ce6e0`
+
 ### Little Green Blob — MilanFIN (Game Boy Color)
 - License: MIT, © 2022 MilanFIN (root LICENSE, no asset carve-outs).
   License text in `docs/roms/licenses/little-green-blob-LICENSE.txt`.
@@ -219,29 +261,50 @@ redistribution of the ROM file, so each card links to the maker. Drop the
 - File: `docs/roms/libbet.gb`
   sha256 `3607412031c8287cf878299ce96e581e85b852dde703806343b95576fa3ff1a9`
 
-## GBA room — link cards (not hosted here)
+### Geometrix — Antonio Niño Díaz (AntonioND / SkyLyrac)
+- License: GPL-3.0-or-later — "This game is licensed under the GPL v3
+  license" (author's readme). Hosted unmodified; source at
+  https://github.com/AntonioND/geometrix, license text in
+  `docs/roms/licenses/geometrix-LICENSE.txt`.
+- Build hosted here: the author's own `geometrix.gbc` from the source
+  repo, unmodified.
+- File: `docs/roms/geometrix.gbc`
+  sha256 `56efdf82118e5faf22511c18dd1fc2ab8bc0c5e44cd634b8e06050ff08124586`
 
-### Tobu Tobu Girl Deluxe — Tangram Games (Simon Larsen)
-- Source code is MIT and assets are CC BY 4.0 (author's README), but the
-  ROM itself is distributed by the maker, so it is not re-hosted here.
-- Maker's page: https://tangramgames.itch.io/tobu-tobu-girl-deluxe
-- Drop the free `.gb` in and it plays here.
+### Big2Small — Matthew D. Steele
+- License: GNU GPL version 3 or later (author's README). Hosted
+  unmodified; source at https://github.com/mdsteele/big2small, license
+  text in `docs/roms/licenses/big2small-LICENSE.txt`.
+- Maker's page: https://mdsteele.games/big2small/
+- Build hosted here: the author's own release build `big2small.gb`
+  (v1.0.0), unmodified.
+- File: `docs/roms/big2small.gb`
+  sha256 `59c096333f93c12c8eb25a5fcffa2be15001abcd5d20b9a82c2bc2dae7e625b2`
 
-### Varooom 3D — GValiente, Kaappis and tempest
-- Engine code is zlib in the Butano repo, but the game's assets are largely
-  CC BY-NC-SA (and some voice samples have no redistribution grant), so the
-  ROM is not re-hosted here.
-- Maker's page: https://gvaliente.itch.io/varooom-3d
+## Game Boy room — link cards (not hosted here)
 
-### Butano Fighter — GValiente
-- Open-source showcase for the Butano engine (zlib code), but several music
-  tracks are NonCommercial-licensed, so the ROM is not re-hosted here.
-- Maker's page: https://gvaliente.itch.io/butano-fighter
+### Deadeus — -IZMA-, music by Stuart Busby
+- Pay-what-you-want from the maker; no redistribution license stated, so
+  the ROM is not hosted here.
+- Maker's page: https://izma.itch.io/deadeus
+- Drop the `.gb` in and it plays here.
 
-### Goodboy Galaxy DEMO — Goodboy Galaxy
-- The demo is free from the maker; the full game is commercial. Neither is
-  re-hosted here.
-- Maker's page: https://goodboygalaxy.itch.io/goodboy-galaxy-demo
+### Dangan GB — snorpung and nordloef
+- Free from the maker; no redistribution license stated, so the ROM is
+  not hosted here.
+- Maker's page: https://snorpung.itch.io/dangan-gb
+- Drop the `.gb` in and it plays here.
+
+### Sheep It Up! — Dr. Ludos
+- Free ROM from the maker; not re-hosted here.
+- Maker's page: https://drludos.itch.io/sheep-it-up
+- Drop the `.gb` in and it plays here.
+
+### Soul Void — Kadabura
+- Free from the maker; no redistribution license stated, so the ROM is
+  not hosted here.
+- Maker's page: https://kadabura.itch.io/soul-void
+- Drop the `.gb` in and it plays here.
 
 ## Genesis room — hosted here (play in-page)
 
@@ -358,7 +421,7 @@ Breakout, and Pong.
     Marked in the file header; same GPL-3.0-or-later license.
 - Background art (`docs/assets/backgrounds/`) is original generated pixel
   art created for this arcade — an era-themed lineup of generic hero
-  archetypes per room (lobby, NES, SNES, Genesis, GBA), no franchise
+  archetypes per room (lobby, NES, Game Boy, SNES, Genesis, GBA), no franchise
   characters. Animated WebP with a static frame for reduced-motion
   visitors; landscape compositions on wider screens and dedicated
   portrait compositions on phones; only the current room's background
@@ -368,7 +431,7 @@ Breakout, and Pong.
     bundled ROMs in their emulators — same licenses as the games.
   - NES link cards: original pixel-art illustrations created for this
     arcade, evoking each game's genre. Not screenshots, not makers' art.
-  - SNES/GBA/Genesis link cards: typographic tiles created for this arcade.
+  - Game Boy/SNES/GBA/Genesis link cards: typographic tiles created for this arcade.
     Not screenshots, not makers' art.
 
 - The in-browser patcher (`docs/patcher.js`) is an original implementation

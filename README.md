@@ -27,14 +27,15 @@ tab, checksums and all, then plays it. It never leaves your browser.
 | Room | Cartridges | On the shelf |
 |---|---|---|
 | 🔴 **NES** (1983 · 8-bit) | `.nes` | 11 homebrew games play in-page (Super Tilt Bro, Annalog, Double Action Blaster Guys, Thwaite, GunTneR, Ghosts and Graves, Lan Master, Zooming Secretary, Lawn Mower, Chase, Concentration Room) + 5 maker-link cards |
+| 🟩 **Game Boy** (1989 · monochrome) | `.gb` · `.gbc` | 6 games play in-page (Tobu Tobu Girl Deluxe, µCity, Little Green Blob, Libbet and the Magic Floor, Geometrix, Big2Small) + 4 maker-link cards (Deadeus, Dangan GB, Sheep It Up!, Soul Void); Game Boy Color titles in full color |
 | 🔵 **SNES** (1990 · 16-bit) | `.sfc` · `.smc` | Bring-your-own room with maker-link homebrew (Space Rescue Squad, Keeping SNES Alive!, The Last Super, Yo-Yo Shuriken); enhancement chips emulated |
-| 🟣 **GBA** (2001 · handheld) | `.gba` · `.gb` · `.gbc` | 6 games play in-page (Skyland, Blob Goes 3D, Nonogram Advance, Attack on Voxelburg, Little Green Blob, Libbet and the Magic Floor) + maker-link cards (Tobu Tobu Girl Deluxe, Varooom 3D, Butano Fighter, Goodboy Galaxy demo); Game Boy & Color cartridges play here too |
+| 🟣 **GBA** (2001 · handheld) | `.gba` | 4 games play in-page (Skyland, Blob Goes 3D, Nonogram Advance, Attack on Voxelburg) + maker-link cards (Varooom 3D, Butano Fighter, Goodboy Galaxy demo) |
 | 🟢 **Genesis** (1988 · 16-bit) | `.md` · `.gen` · `.smd` · `.bin`* | 10 open-source games play in-page (Miniplanets REMIX, Alex vs Bus, KłełeAtoms MD, GENBand, Tank Battle, Space Shooter, Battle 4Tris, Snake Arena, Breakout, Pong) + 2 maker-link cards; Mega Drive cartridges from any region, 6-button pad emulated |
 
 \* `.bin` is used by many consoles, so it doesn't auto-route from the lobby —
 enter the Genesis room and drop it there.
 
-More doors are coming — Arcade, Game Boy, TurboGrafx, Atari — one
+More doors are coming — Arcade, TurboGrafx, Atari — one
 room at a time, so the lobby never feels crowded: you only ever see one
 console at a time.
 
@@ -79,7 +80,7 @@ browser storage. Close the tab and everything is gone.
   **[BlastEm](https://www.retrodev.com/blastem/)** (GPL-3.0-or-later; source
   at retrodev.com and
   [wasm-gaming/blastem-wasm](https://github.com/wasm-gaming/blastem-wasm))
-  run the SNES, GBA, and Genesis rooms, compiled to WebAssembly and bundled
+  run the SNES, Game Boy, GBA, and Genesis rooms, compiled to WebAssembly and bundled
   locally in `docs/vendor/` with license texts. Details in
   [CREDITS.md](CREDITS.md).
 - The backgrounds are original generated pixel art created for this arcade
@@ -98,7 +99,7 @@ Later, in no fixed order — each lands through its own PR:
   Anochecer* is a candidate (CC BY-NC-ND, share-the-whole-package), parked
   for now: bundling a non-commercial-licensed game would constrain any
   future monetization, so it needs a deliberate decision first.
-- **More rooms** — Game Boy and Arcade next; then the heavier
+- **More rooms** — Arcade next; then the heavier
   systems (PlayStation, Nintendo 64) as desktop-first rooms.
 - **Two-player netplay** — play with someone on a different machine, with a
   phone-as-controller option.
