@@ -31,6 +31,10 @@ function setBackground(room) {
   bgRoom = key;
   bgImg.classList.toggle('pixel', anim);
   bgImg.src = 'assets/backgrounds/' + key + '.webp';
+  /* Fullscreen carries the same artwork (see #playCol:fullscreen in
+     index.html); same URL, so it reuses the already-loaded asset. */
+  document.documentElement.style.setProperty(
+    '--room-bg', 'url("assets/backgrounds/' + key + '.webp")');
 }
 for (const mq of [reducedMotion, phoneScreen]) {
   if (mq.addEventListener) {
