@@ -170,7 +170,7 @@ const GENESIS_GAMES = [
   { type:'play', title:'Miniplanets REMIX', img:'assets/previews/miniplanets-remix.png', rom:'roms/miniplanets-remix.bin', color:'#a55eea',
     meta:'Tiny-planet platformer · 1P · by Sik', url:'https://sik.itch.io/miniplanets',
     credit:'by Javier Degirolmo (Sik). zlib license — redistribution permitted; license text in roms/licenses/miniplanets-remix-LICENSE.txt. Author’s own REV04 build.' },
-  { type:'play', title:'Alex vs Bus: The Race', img:'assets/previews/alex-vs-bus.png', rom:'roms/alex-vs-bus.md', color:'#ffa502',
+  { type:'play', title:'Alex vs Bus: The Race', img:'assets/previews/alex-vs-bus.png', rom:'roms/alex-vs-bus.bin', color:'#ffa502',
     meta:'City platform runner · 1P · by Alexandre Almeida', url:'https://github.com/M374LX/alexvsbus-md',
     credit:'by Alexandre Almeida (M374LX). Code GPL-3.0-or-later, assets CC BY-SA 4.0 — hosted unmodified; source: github.com/M374LX/alexvsbus-md, license summary in roms/licenses/alex-vs-bus-LICENSE.txt. Author’s own pre3 build.' },
   { type:'play', title:'KłełeAtoms MD', img:'assets/previews/kleleatoms-md.png', rom:'roms/kleleatoms-md.bin', color:'#4b7bec',

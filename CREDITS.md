@@ -285,7 +285,7 @@ Breakout, and Pong.
   author's repo and release zip). Hosted unmodified; source at
   https://github.com/M374LX/alexvsbus-md (pre3 build), license summary in
   `docs/roms/licenses/alex-vs-bus-LICENSE.txt`.
-- File: `docs/roms/alex-vs-bus.md` (region JUE)
+- File: `docs/roms/alex-vs-bus.bin` (region JUE)
   sha256 `1b05f681125445cfedf4cdc0819a79c9d372d5dc198cc36afbd61d6876161be1`
 
 ### KłełeAtoms MD — Nightwolf-47
