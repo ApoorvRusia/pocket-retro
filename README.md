@@ -14,8 +14,10 @@
 
 I wanted one little arcade of my own for the homebrew games indie developers
 still make for classic consoles — without installing an emulator or hunting
-down files. So I built a lobby with a door per console. Walk into a room,
-pick a cartridge off the shelf, and it plays on the CRT right in the tab.
+down files. So I built a lobby with a door per console. Walk into a room
+(every door lands you at the top of the room; heading back returns you to
+your spot in the lobby), pick a cartridge off the shelf, and it plays on
+the CRT right in the tab.
 Got your own cartridge file? Drop it in the lobby and the arcade detects the
 console and walks you to the right room, game loaded. Playing a fan hack?
 Drop your ROM and its patch (`.ips` / `.bps` / `.ups`) together — in either
