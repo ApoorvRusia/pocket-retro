@@ -709,19 +709,20 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   grid-area:diff;align-self:start}
 }
 
-/* NES room-entry intro (prototype, NES only — 2026-12-13): entering
-   the room gives the era art a full-bleed moment — room name pops,
-   INSERT COIN blinks — then the TV and controls settle in. ~1.2s,
-   tap anywhere to skip, never under reduced motion. The overlay
-   reuses --room-bg (the asset already loaded for the page), so it
-   costs no extra download. Because the intro is the art moment,
-   the NES room header is compact and its art window shorter, so
-   the TV arrives sooner; the lobby keeps the full hero. */
-body[data-view="nes"] header{padding:8px 0 2px}
-body[data-view="nes"] h1{font-size:clamp(34px,7vw,52px);margin:6px 0 2px}
-body[data-view="nes"] .tag{display:none}
+/* Room-entry intro (all rooms — NES prototype approved 2026-12-13,
+   then rolled out): entering a room gives its era art a full-bleed
+   moment — room name pops in the room's accent, INSERT COIN blinks
+   — then the TV and controls settle in. 1.25s, tap anywhere to
+   skip, never under reduced motion. The overlay reuses the asset
+   already loaded for the page background, so it costs no extra
+   download. Because the intro is the art moment, every room header
+   is compact and its art window shorter, so the TV arrives sooner;
+   the lobby keeps the full hero and gets no intro. */
+body[data-view]:not([data-view="lobby"]) header{padding:8px 0 2px}
+body[data-view]:not([data-view="lobby"]) h1{font-size:clamp(34px,7vw,52px);margin:6px 0 2px}
+body[data-view]:not([data-view="lobby"]) .tag{display:none}
 @media(max-width:640px){
- body[data-view="nes"] .art-window{height:clamp(56px,10vh,90px)}
+ body[data-view]:not([data-view="lobby"]) .art-window{height:clamp(56px,10vh,90px)}
 }
 .room-intro{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
@@ -733,8 +734,10 @@ body[data-view="nes"] .tag{display:none}
 .intro-name,.intro-coin{position:relative}
 .room-intro.playing{pointer-events:auto;animation:introVeil 1.25s ease both}
 .room-intro.done{pointer-events:auto;opacity:0;transition:opacity .15s ease}
-.intro-name{font-size:clamp(44px,11vw,96px);font-weight:900;letter-spacing:5px;line-height:1.05;
- color:#fff;text-shadow:5px 5px 0 var(--red),10px 10px 0 rgba(0,0,0,.55),0 0 34px rgba(230,0,18,.65)}
+.intro-name{font-size:clamp(40px,10.5vw,96px);font-weight:900;letter-spacing:5px;line-height:1.08;
+ max-width:94vw;color:#fff;
+ text-shadow:5px 5px 0 var(--accent),10px 10px 0 rgba(0,0,0,.55),
+  0 0 34px color-mix(in srgb,var(--accent) 65%,transparent)}
 .intro-coin{color:var(--gold);letter-spacing:6px;font-size:clamp(13px,3.4vw,18px);
  text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .room-intro.playing .intro-name{animation:introPop 1.25s cubic-bezier(.2,1.4,.3,1) both}
@@ -767,7 +770,7 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
 <div class="veil" aria-hidden="true"></div>
 <div class="room-intro" id="roomIntro" aria-hidden="true" hidden>
   <img class="intro-bg" id="introImg" alt="" aria-hidden="true">
-  <div class="intro-name">NES ROOM</div>
+  <div class="intro-name" id="introName">NES ROOM</div>
   <div class="intro-coin">INSERT COIN</div>
 </div>
 <main>
@@ -916,6 +919,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=16"></script>
+<script type="module" src="app.js?v=17"></script>
 </body>
 </html>

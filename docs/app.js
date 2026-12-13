@@ -29,7 +29,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phoneScreen = window.matchMedia('(max-width: 640px)');
 /* Versioned asset URL: a stale/partial cached copy of the animated
    art on a phone must not stick — bump with app.js cache-bust. */
-const BG_V = '?v=16';
+const BG_V = '?v=17';
 const bgUrl = (key) => 'assets/backgrounds/' + key + '.webp' + BG_V;
 let bgRoom = null, bgToken = 0;
 let bgReady = Promise.resolve(false);
@@ -66,19 +66,24 @@ function setBackground(room) {
     if (introImg) introImg.src = bgUrl(useKey);
   };
   bgReady = (async () => {
-    /* NES intro room: paint the fast static frame first so the
-       intro never plays over a blank page on a cold cache, then
-       swap the animated art in when it has decoded. */
-    if (anim && room === 'nes') {
-      const animLoad = loadBg(key);
+    /* Rooms (intro rooms): paint the fast static frame first so
+       the intro never plays over a blank page on a cold cache,
+       then swap the animated art in when it has decoded. The
+       animated download starts only after the static frame is
+       in, so the two never compete for bandwidth on a slow
+       connection; if the animated file fails, the static frame
+       simply stays. */
+    if (anim && room !== 'lobby') {
       if (await loadBg(staticKey)) {
-        if (token === bgToken) applyBg(staticKey);
-        animLoad.then((ok) => {
-          if (ok && token === bgToken) applyBg(key);
-        });
+        if (token === bgToken) {
+          applyBg(staticKey);
+          loadBg(key).then((ok) => {
+            if (ok && token === bgToken) applyBg(key);
+          });
+        }
         return true;
       }
-      const ok = await animLoad;
+      const ok = await loadBg(key);
       if (ok && token === bgToken) applyBg(key);
       return ok;
     }
@@ -1832,11 +1837,12 @@ btnTheater.addEventListener('click', () => {
   btnTheater.blur();
 });
 
-/* ---------- NES room-entry intro (prototype, NES only) ----------
-   Entering the NES room: era art full-bleed, room name pops, then
-   TV/controls settle (~1.25s). Tap anywhere skips; reduced motion
-   never sees it; a drop-routed entry with a game loading skips it
-   so the game is ready immediately. Other rooms: no intro yet. */
+/* ---------- room-entry intro (all rooms) ----------
+   Entering a room: its era art full-bleed, room name pops in the
+   room's accent, INSERT COIN blinks, then TV/controls settle
+   (1.25s). Tap anywhere skips; reduced motion never sees it; a
+   drop-routed entry with a game loading skips it so the game is
+   ready immediately. The lobby gets no intro. */
 const roomIntro = $('roomIntro');
 let introTimer = null, introDoneTimer = null, introSeq = 0;
 function finishIntro() {
@@ -1852,19 +1858,28 @@ function finishIntro() {
     roomIntro.classList.remove('done');
   }, 170);
 }
-async function playNesIntro() {
+async function playRoomIntro(consoleId) {
   if (reducedMotion.matches) return;
   const seq = ++introSeq;
-  /* The art is the intro: don't start the clock until the
-     background has loaded/decoded (cap the wait so a slow network
-     never holds the room hostage). On a cold cache the animated
-     WebP can take longer than the whole 1.25s intro. */
+  /* The art is the intro: don't start the clock until the first
+     art paint (the static frame) has loaded/decoded — cap the
+     wait so a slow network never holds the room hostage. On a
+     cold cache the animated WebP can take longer than the whole
+     1.25s intro; it swaps in mid-intro when it has decoded. */
   await Promise.race([
     bgReady,
     new Promise((r) => setTimeout(r, 1200)),
   ]);
   if (seq !== introSeq || reducedMotion.matches) return;
-  if (document.body.dataset.view !== 'nes') return;
+  if (document.body.dataset.view !== consoleId) return;
+  $('introName').textContent = CONSOLES[consoleId].title;
+  /* Never show another room's art: if this room's art failed to
+     load entirely, the intro plays name-only over the solid
+     backdrop instead of a stale image or a broken-image icon. */
+  if (introImg) {
+    introImg.style.display =
+      introImg.src.includes('backgrounds/' + consoleId) ? '' : 'none';
+  }
   if (introDoneTimer) { clearTimeout(introDoneTimer); introDoneTimer = null; }
   roomIntro.hidden = false;
   roomIntro.classList.remove('done', 'playing');
@@ -1943,11 +1958,12 @@ async function render() {
      Lobby return is untouched, so back restores lobby scroll. Runs
      before pendingFile so its smooth scrollIntoView still wins. */
   if (changed) window.scrollTo(0, 0);
-  /* NES intro prototype: play on entry (lobby door or direct load),
-     but not when a dropped cartridge is about to load. */
-  if (changed && consoleId === 'nes' &&
+  /* Room-entry intro: play on entry to any room (lobby door or
+     direct load), but not when a dropped cartridge is about to
+     load. */
+  if (changed &&
       !(pendingFile && pendingFile.consoleId === consoleId)) {
-    playNesIntro();
+    playRoomIntro(consoleId);
   }
   if (pendingFile && pendingFile.consoleId === consoleId) {
     const pf = pendingFile;
