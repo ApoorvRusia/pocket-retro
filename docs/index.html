@@ -136,8 +136,12 @@ h1 .accent{color:var(--gold)}
  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:460px){.shelf{grid-template-columns:1fr}}
-.card{position:relative;text-align:left;cursor:pointer;color:var(--ink);font:inherit;text-decoration:none;
- background:rgba(4,6,20,.45);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:12px;
+/* Preview art runs full-bleed to the card's top/left/right edges
+   (no inner black frame, 2026-12-13) — overflow clips its top
+   corners to the card's 14px radius; only the title/meta below
+   keep side padding, and the badge overlays the art. */
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;text-align:left;cursor:pointer;color:var(--ink);font:inherit;text-decoration:none;
+ background:rgba(4,6,20,.45);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:0 0 12px;
  box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);
  -webkit-backdrop-filter:blur(8px) saturate(1.1);backdrop-filter:blur(8px) saturate(1.1);
  transition:transform .08s}
@@ -149,13 +153,13 @@ h1 .accent{color:var(--gold)}
 .card:hover,.card:focus-visible{border-color:var(--c);outline:none;transform:translateY(-2px)}
 .card.active{border-color:var(--gold)}
 .card-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;image-rendering:pixelated;
- border:2px solid rgba(0,0,0,.55);border-radius:8px;background:#04061c;margin-bottom:10px}
+ background:#04061c;margin-bottom:10px}
 .card-tile{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;
- border:2px solid rgba(0,0,0,.55);border-radius:8px;margin-bottom:10px;padding:12px;font-weight:900;letter-spacing:2px;
+ margin-bottom:10px;padding:12px;font-weight:900;letter-spacing:2px;
  font-size:19px;line-height:1.35;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
-.card-title{display:block;font-size:16px;letter-spacing:1px;margin-bottom:5px}
-.card-meta{display:block;font-size:11.5px;color:#dbe2ff;line-height:1.5}
-.badge{position:absolute;top:16px;right:16px;box-shadow:0 2px 6px rgba(0,0,0,.6);background:var(--gold);color:#111;font-size:10px;
+.card-title{display:block;font-size:16px;letter-spacing:1px;margin-bottom:5px;padding:0 12px}
+.card-meta{display:block;font-size:11.5px;color:#dbe2ff;line-height:1.5;padding:0 12px}
+.badge{position:absolute;top:10px;right:10px;box-shadow:0 2px 6px rgba(0,0,0,.6);background:var(--gold);color:#111;font-size:10px;
  padding:2px 6px;letter-spacing:1px;font-weight:700}
 .badge.link{background:#70a1ff;color:#08102e}
 .drop{margin-bottom:16px;border:3px dashed rgba(255,255,255,.45);padding:12px;text-align:center;
@@ -943,6 +947,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=17"></script>
+<script type="module" src="app.js?v=18"></script>
 </body>
 </html>
