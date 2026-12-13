@@ -467,6 +467,77 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
   not hosted here.
 - Maker's page: https://damijin.itch.io/yarn-patrol
 
+## Atari 2600 room — hosted here (play in-page)
+
+### 2048 2600 — Carlos Duarte do Nascimento (Chester)
+- A port of 2048 by Gabriele Cirulli (also MIT). MIT license —
+  license text in `docs/roms/licenses/2048-2600-LICENSE.txt`.
+  Cartridge label art by Jenn Harrison is not part of the ROM and
+  is not hosted here.
+- Source: https://github.com/chesterbr/2048-2600
+- File: `docs/roms/2048-2600.a26` (2 KB, the maker's own
+  `2048.bin`, unchanged)
+  sha256 `c85dc2204299b0a29209d3f80ae112678c171dab216719593625647d2436f1e1`
+
+### Berta and Butterflies — vandalton
+- MIT license — license text in
+  `docs/roms/licenses/berta-and-butterflies-LICENSE.txt`.
+- Source: https://github.com/vandalton/BertaAndButterflies
+- File: `docs/roms/berta-and-butterflies.a26` (4 KB, the maker's
+  v1.00 NTSC English release ROM, unchanged)
+  sha256 `3e0efbbf4aba069cbe06d5bf2795c2110914aa40e378743cfcc40321aae3928d`
+
+### Core Escape — Murilo M. Grosso
+- CC0 1.0 Universal (public domain dedication) — license text in
+  `docs/roms/licenses/core-escape-LICENSE.txt`.
+- Source: https://github.com/MuriloMGrosso/Core-Escape
+- File: `docs/roms/core-escape.a26` (4 KB, the maker's
+  `bin/core-escape.asm.bin`, unchanged)
+  sha256 `e0f65c4835ebfc709ab6710d79e04a7341c37de29a9bb439a740c02f789b0e75`
+
+### Dungeon Deck — Joshua Pierre Bourgeot (dragonsploder)
+- A card-dungeon game based on Scoundrel. MIT license — license
+  text in `docs/roms/licenses/dungeon-deck-LICENSE.txt`.
+- Source: https://github.com/dragonsploder/DungeonDeck
+- File: `docs/roms/dungeon-deck.a26` (4 KB, the maker's
+  `bin/DungeonDeck.dasm.rom`, unchanged)
+  sha256 `60a46f0e547f7a32ad6ddd23c880bc66253411b1dc6acd4529108ff08f09f771`
+
+### Pipes 2600 — Alexandre Brisighello Filho (albf)
+- Written in batari Basic. MIT license — license text in
+  `docs/roms/licenses/pipes-2600-LICENSE.txt`.
+- Source: https://github.com/albf/pipes-2600
+- File: `docs/roms/pipes-2600.a26` (8 KB, the maker's
+  `pipe2600.bin`, unchanged)
+  sha256 `5313fe8d2733d7d8e0ce5b53c4708552b8fb4daffe25fb5fb841cee350e7ff60`
+
+### Legendary Spear — DChristianson
+- MIT license — license text in
+  `docs/roms/licenses/legendary-spear-LICENSE.txt`.
+- Source: https://github.com/DChristianson/legendary-spear
+- File: `docs/roms/legendary-spear.a26` (2 KB, the maker's v1.1
+  NTSC release ROM, unchanged)
+  sha256 `cd11f5a7f3dc0061873affc29153e8a556d76887f129ea24706ce95c8e8ff833`
+
+## Atari 2600 room — link cards (not hosted here)
+
+### AStar — Aaron Curtis
+- The free edition (8 levels) is GPL-3.0-or-later, but its AtariVox
+  driver code is not covered by that license, so it is not hosted
+  here — build the free edition from the maker's source, without
+  the AtariVox drivers, and drop the `.a26` in. The 24-level
+  cartridge edition is sold by AtariAge and is not part of the
+  free release.
+- Maker's page: https://github.com/hippopotamus-prime/astar-free
+
+### Spider Web — D Cooper Dalrymple
+- LGPL-3.0, free from the maker's releases; not hosted here so the
+  exact source stays with the maker. Download the NTSC `.bin`
+  there and drop it in inside the Atari room (in-room `.bin` plays
+  as Atari; in the lobby `.bin` stays ambiguous and never
+  auto-routes).
+- Maker's page: https://github.com/relic-se/vcs-spider
+
 ## Emulators and art
 
 - **JSNES 3.1.0** (NES) by Ben Firshman and contributors, Apache License
@@ -534,9 +605,33 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
   BIOS is hosted or accepted here), no SuperGrafx, no Street
   Fighter II'-style bank switching, and no save states (the SAVE /
   LOAD buttons are disabled in that room rather than faked).
+- **Javatari 5.0.4** (Atari 2600) by Paulo Augusto Peccin, GNU
+  Affero General Public License v3.0, bundled in
+  `docs/vendor/javatari/` (license text alongside, ~312 KB
+  gzipped, lazy-loaded same-origin only when the Atari room plays
+  a game). Source: https://github.com/ppeccin/javatari.js
+  Two minimal privacy modifications, documented in
+  `docs/vendor/javatari/MODIFICATIONS.md`: (1) every
+  `localStorage` reference renamed to an in-memory object, so
+  preferences, recent cartridges, ROM-format choices, and save
+  states live only in tab memory and nothing is written to
+  browser storage (upstream would otherwise store copies of
+  loaded cartridges); (2) the NetPlay server address blanked, so
+  the engine's NetPlay WebSocket/WebRTC code and keepalive fetch
+  can never connect anywhere. The corresponding source of the
+  modified version is the bundled `javatari.js` file itself,
+  published in this repository under the same AGPL-3.0 license.
+  The room wrapper also disables URL parameters, the
+  recent-cartridge dialog, the engine touch overlay and console
+  panel/menu bar, and engine fullscreen, and drives the joystick
+  and console switches (SELECT, RESET, difficulty) through the
+  engine's own control socket. Scope, honestly: joystick games
+  and save states (tab memory only) work; paddle-dial games do
+  not play properly — there is no paddle controller in this
+  room, and the shelf says so.
 - Background art (`docs/assets/backgrounds/`) is original generated pixel
   art created for this arcade — an era-themed lineup of generic hero
-  archetypes per room (lobby, NES, Game Boy, SNES, Genesis, GBA, Arcade, TurboGrafx), no franchise
+  archetypes per room (lobby, NES, Game Boy, SNES, Genesis, GBA, Arcade, TurboGrafx, Atari), no franchise
   characters. Animated WebP with a static frame for reduced-motion
   visitors; landscape compositions on wider screens and dedicated
   portrait compositions on phones; only the current room's background
@@ -546,7 +641,7 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
     bundled ROMs in their emulators — same licenses as the games.
   - NES link cards: original pixel-art illustrations created for this
     arcade, evoking each game's genre. Not screenshots, not makers' art.
-  - Game Boy/SNES/GBA/Genesis/Arcade/TurboGrafx link cards: typographic tiles created for this arcade.
+  - Game Boy/SNES/GBA/Genesis/Arcade/TurboGrafx/Atari link cards: typographic tiles created for this arcade.
     Not screenshots, not makers' art.
 
 - The in-browser patcher (`docs/patcher.js`) is an original implementation
@@ -557,5 +652,5 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
   in-tab only — it is not stored or offered as a download.
 
 Pocket Retro is a fan-made player and is not affiliated with Nintendo, Sega,
-SNK, NEC, Konami, or any console or arcade maker. Console names are used only to say which
+SNK, NEC, Konami, Atari, or any console or arcade maker. Console names are used only to say which
 cartridges each room plays.

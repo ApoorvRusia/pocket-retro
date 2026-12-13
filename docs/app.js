@@ -3,7 +3,9 @@
    Engines are bundled same-origin and loaded on demand:
    NES = JSNES, SNES = Snes9x WASM, Game Boy/GBA = mGBA WASM, Genesis = BlastEm WASM,
    Arcade = FBNeo WASM (bring-your-own .zip sets; no ROMs or BIOS hosted),
-   TurboGrafx = JSPCE (pure JS, HuCard only; lazy-loaded in that room only).
+   TurboGrafx = JSPCE (pure JS, HuCard only; lazy-loaded in that room only),
+   Atari 2600 = Javatari (pure JS, AGPL-3.0; lazy-loaded in that room only,
+   persistence + NetPlay patched off — see vendor/javatari/MODIFICATIONS.md).
    No external requests. Dropped files live only in tab memory;
    emulator persistence is disabled (persist: null, settings store patched off).
    Fan patches (.ips/.bps/.ups) are applied locally by patcher.js. */
@@ -292,6 +294,35 @@ const TURBOGRAFX_GAMES = [
     credit:'by damijin (NECHudson Timelabs). Free .pce ROM from the maker; no redistribution license stated, so not hosted here — drop the .pce in above and it plays.' },
 ];
 
+const ATARI_GAMES = [
+  { type:'play', title:'2048 2600', img:'assets/previews/2048-2600.png', rom:'roms/2048-2600.a26', color:'#eccc68',
+    meta:'Sliding-tile number puzzle · 1–2P · by Chester', url:'https://github.com/chesterbr/2048-2600',
+    credit:'by Carlos Duarte do Nascimento (Chester), a port of 2048 by Gabriele Cirulli. MIT license — license text in roms/licenses/2048-2600-LICENSE.txt. ROM is the maker’s own build, unchanged. Cartridge label art by Jenn Harrison is not part of the ROM and is not hosted here.' },
+  { type:'play', title:'Berta and Butterflies', img:'assets/previews/berta-and-butterflies.png', rom:'roms/berta-and-butterflies.a26', color:'#ff6b81',
+    meta:'Catch-the-butterflies reflex game · 1P · by vandalton', url:'https://github.com/vandalton/BertaAndButterflies',
+    credit:'by vandalton. MIT license — license text in roms/licenses/berta-and-butterflies-LICENSE.txt. ROM is the maker’s v1.00 NTSC English release, unchanged.' },
+  { type:'play', title:'Core Escape', img:'assets/previews/core-escape.png', rom:'roms/core-escape.a26', color:'#ff4757',
+    meta:'Outclimb the rising lava · 1P · by Murilo M. Grosso', url:'https://github.com/MuriloMGrosso/Core-Escape',
+    credit:'by Murilo M. Grosso. CC0 1.0 (public domain dedication) — license text in roms/licenses/core-escape-LICENSE.txt. ROM is the maker’s build, unchanged.' },
+  { type:'play', title:'Dungeon Deck', img:'assets/previews/dungeon-deck.png', rom:'roms/dungeon-deck.a26', color:'#a55eea',
+    meta:'Card-dungeon crawler · 1P · by dragonsploder', url:'https://github.com/dragonsploder/DungeonDeck',
+    credit:'by Joshua Pierre Bourgeot (dragonsploder), based on the card game Scoundrel. MIT license — license text in roms/licenses/dungeon-deck-LICENSE.txt. ROM is the maker’s build, unchanged.' },
+  { type:'play', title:'Pipes 2600', img:'assets/previews/pipes-2600.png', rom:'roms/pipes-2600.a26', color:'#2ed573',
+    meta:'Lay the pipes before the water flows · 1P · by albf', url:'https://github.com/albf/pipes-2600',
+    credit:'by Alexandre Brisighello Filho (albf), written in batari Basic. MIT license — license text in roms/licenses/pipes-2600-LICENSE.txt. ROM is the maker’s build, unchanged.' },
+  { type:'play', title:'Legendary Spear', img:'assets/previews/legendary-spear.png', rom:'roms/legendary-spear.a26', color:'#ffa502',
+    meta:'Samurai spear defense · 1P · by DChristianson', url:'https://github.com/DChristianson/legendary-spear',
+    credit:'by DChristianson. MIT license — license text in roms/licenses/legendary-spear-LICENSE.txt. ROM is the maker’s v1.1 NTSC release, unchanged.' },
+  { type:'link', title:'AStar', tile:'ASTAR', color:'#4b7bec',
+    meta:'Sliding maze puzzle, 8 free levels · 1P · Aaron Curtis — free edition from the maker, then drop it in',
+    url:'https://github.com/hippopotamus-prime/astar-free',
+    credit:'by Aaron Curtis. The free edition is GPL-3.0-or-later, but its AtariVox driver code is not covered by that license, so it is not hosted here — build the free edition from the maker’s source (without the AtariVox drivers) and drop the .a26 in above. The 24-level cartridge edition is sold by AtariAge.' },
+  { type:'link', title:'Spider Web', tile:'SPIDER\nWEB', color:'#00e5ff',
+    meta:'Guard your web, stun the bugs · 1P · D Cooper Dalrymple — free from the maker, then drop it in',
+    url:'https://github.com/relic-se/vcs-spider',
+    credit:'by D Cooper Dalrymple. LGPL-3.0 — free from the maker’s releases; not hosted here so the exact source stays with the maker. Download the NTSC .bin there, then drop it in above (inside this room, .bin plays as Atari).' },
+];
+
 const CONSOLES = {
   nes: {
     name:'NES', title:'NES ROOM', accent:'#e60012', exts:['nes'], accept:'.nes',
@@ -342,6 +373,15 @@ const CONSOLES = {
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> II BUTTON</span><span><b>X</b> I BUTTON</span><span><b>ENTER</b> RUN</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .pce HuCard. CD games are not supported here — HuCards only.',
   },
+  atari: {
+    name:'ATARI 2600', title:'ATARI 2600 ROOM', accent:'#e67e22', exts:['a26','bin'], accept:'.a26,.bin',
+    dropTitle:'🎮 Got your own cartridge? Drop your .a26 here',
+    dropSub:'or tap to browse — .a26 routes here from the lobby too; a .bin dropped inside this room plays as Atari (in the lobby .bin stays ambiguous, so it never auto-routes). Add a fan patch (.ips · .bps · .ups) with it and we patch locally. Joystick games only: paddle-dial games need a controller this room does not emulate. It never leaves your browser',
+    shelfSub:'Six homebrew games play right here — MIT and CC0 licensed, hosted with their license texts. Games marked GET IT come from their makers — grab the file there, then drop it in above. The console switches are real: SELECT picks the game variation, RESET starts it, DIFF flips the P1 difficulty switch. Paddle-only games will not play properly here — there is no paddle dial in this room.',
+    games:ATARI_GAMES, channel:'CH 3 · 4:3 · WOODGRAIN',
+    help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>X / SPACE</b> FIRE</span><span><b>ENTER</b> RESET SWITCH</span><span><b>SHIFT</b> SELECT SWITCH</span><span><b>F4</b> DIFFICULTY P1</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + G</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    ready:'Pick a game from the shelf, or drop in your own .a26 cartridge (a .bin dropped in this room plays as Atari). Most games start with the RESET switch or FIRE.',
+  },
   arcade: {
     name:'ARCADE', title:'ARCADE ROOM', accent:'#ff0080', exts:['zip','7z'], accept:'.zip,.7z',
     dropTitle:'🕹️ Got your own arcade set? Drop the .zip here',
@@ -355,14 +395,16 @@ const CONSOLES = {
   },
 };
 const EXT_TO_CONSOLE = { nes:'nes', sfc:'snes', smc:'snes', gba:'gba', gb:'gameboy', gbc:'gameboy',
-  md:'genesis', gen:'genesis', smd:'genesis', pce:'turbografx' };
-/* .bin is used by many systems, so it never auto-routes from the lobby. */
+  md:'genesis', gen:'genesis', smd:'genesis', pce:'turbografx', a26:'atari' };
+/* .bin is used by many systems (Genesis and Atari both accept it
+   in-room), so it never auto-routes from the lobby. */
 
 let currentConsole = null;
 let currentTitle = null;
 let paused = false, muted = false, hasSave = false;
 let wasmPlay = null;         /* Snes9x / mGBA session */
 let pce = null, pceBytes = null, pceCanvas = null, pceWidthRaf = null;
+let atariNode = null, atariBytes = null, atariDiffExpert = false;
 let nes = null, nesRaf = null, nesRunning = false, nesRomString = null, nesSavedState = null;
 let pendingFile = null;      /* {consoleId, bytes, title, note} from the lobby drop */
 let pendingPatch = null;     /* {name, bytes, format} waiting for its base ROM */
@@ -618,6 +660,140 @@ function destroyPce() {
   pce = null; pceBytes = null; pceCanvas = null;
 }
 
+/* ---------- Atari 2600 engine (Javatari, pure JS, lazy-loaded) ----------
+   vendor/javatari/javatari.js is upstream Javatari 5.0.4 (AGPL-3.0,
+   Paulo Augusto Peccin) with two documented privacy modifications
+   (vendor/javatari/MODIFICATIONS.md): every localStorage reference
+   renamed to an in-memory object (preferences, recent cartridges,
+   and save states live in tab memory only — nothing persists), and
+   the NetPlay server address blanked so the engine can never open
+   a network connection. The wrapper below is the only other
+   adaptation: URL parameters, the recent-cartridge dialog, the
+   engine touch overlay, its console panel/menu bar (hidden in CSS),
+   and its fullscreen are disabled; the arcade's unified keyboard +
+   touch pad drive the joystick and console switches through the
+   engine's own control socket. Javatari starts once per page load,
+   so the session is kept (paused, powered off, DOM detached) when
+   leaving the room and reattached on return — dropped cartridges
+   stay in tab memory either way. Paddle dials are not emulated in
+   this room (PADDLES_MODE off, said plainly on the shelf). */
+let javatariLoading = null;
+function loadJavatari() {
+  if (window.Javatari && window.Javatari.room) return Promise.resolve();
+  if (!javatariLoading) {
+    javatariLoading = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'vendor/javatari/javatari.js';
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('could not load the Atari engine'));
+      document.head.appendChild(script);
+    });
+  }
+  return javatariLoading;
+}
+async function loadAtari(bytes, title) {
+  if (bytes.length < 1024) {
+    setStatus('That file is too small to be an Atari 2600 cartridge — they start at 2 KB. If it came in a .zip, unzip it first.', true);
+    return false;
+  }
+  if (bytes.length > 1024 * 1024) {
+    setStatus('"' + title + '" is over 1 MB — no Atari 2600 cartridge is that big, so this is probably a file for another system. I have not loaded it.', true);
+    return false;
+  }
+  await loadJavatari();
+  if (!atariNode) {
+    atariNode = document.createElement('div');
+    atariNode.id = 'javatari-screen';
+    mountEl.innerHTML = '';
+    mountEl.appendChild(atariNode);
+    /* The engine registers its own drag-and-drop on the screen;
+       route drops through the arcade's handler instead (console
+       detection, patcher pairs, honest errors). */
+    atariNode.addEventListener('drop', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      document.querySelectorAll('.drop').forEach((d) => d.classList.remove('over'));
+      if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    }, true);
+    const J = window.Javatari;
+    J.ALLOW_URL_PARAMETERS = false;
+    J.CARTRIDGE_SHOW_RECENT = false;
+    J.SCREEN_CONSOLE_PANEL_DISABLED = true;
+    J.TOUCH_MODE = 0;
+    J.PADDLES_MODE = 0;
+    J.SCREEN_FULLSCREEN_MODE = -2;
+    J.SCREEN_CONTROL_BAR = 0;
+    J.AUTO_POWER_ON_DELAY = 0;
+    J.SCREEN_ELEMENT_ID = 'javatari-screen';
+    J.start();
+    /* The engine detects the host refresh rate before starting its
+       clock; give it a beat so the first cartridge boots powered. */
+    await new Promise((r) => setTimeout(r, 900));
+  } else {
+    mountEl.innerHTML = '';
+    mountEl.appendChild(atariNode);
+  }
+  const room = window.Javatari.room;
+  if (!room || !room.console) throw new Error('the Atari engine did not start');
+  room.console.userPause(false);
+  const name = title.replace(/[^\w .-]+/g, '_') + '.a26';
+  room.fileLoader.loadFromContent(name, bytes, 'ROM', 0, false, false);
+  if (!room.console.getCartridgeSocket().inserted()) {
+    setStatus('"' + title + '" did not load as an Atari 2600 cartridge — its size or bank-switching format is not one this emulator recognizes. I have not loaded it.', true);
+    return false;
+  }
+  if (!room.console.powerIsOn) room.console.userPowerOn();
+  atariBytes = bytes;
+  if (muted) room.speaker.mute(); else room.speaker.unMute();
+  return true;
+}
+const ATARI_BUTTONS = { UP:11, DOWN:12, LEFT:13, RIGHT:14, FIRE:15,
+  SELECT:53, START:54, DIFF:55,
+  P2UP:21, P2DOWN:22, P2LEFT:23, P2RIGHT:24, P2FIRE:25 };
+const atariPressAt = {};
+function atariSocket() {
+  return window.Javatari && window.Javatari.room
+    ? window.Javatari.room.console.getConsoleControlsSocket() : null;
+}
+function atariPress(btn, down) {
+  const sock = atariSocket();
+  if (!sock) return;
+  const code = ATARI_BUTTONS[btn];
+  if (code === undefined) return;
+  if (btn === 'DIFF') {
+    /* Difficulty is a toggle switch on the console, not a button. */
+    if (!down) return;
+    atariDiffExpert = !atariDiffExpert;
+    sock.controlStateChanged(code, true);
+    sock.controlStateChanged(code, false);
+    setStatus('P1 difficulty switch: ' + (atariDiffExpert ? 'A (expert)' : 'B (novice)') +
+      (currentTitle ? ' — ' + currentTitle : ''));
+    return;
+  }
+  if (down) {
+    atariPressAt[btn] = performance.now();
+    sock.controlStateChanged(code, true);
+  } else {
+    /* The switches/joystick are polled per frame; latch quick taps
+       so a fast SELECT/RESET/FIRE tap is never missed. */
+    const held = performance.now() - (atariPressAt[btn] || 0);
+    if (held < 50) setTimeout(() => sock.controlStateChanged(code, false), 50 - held);
+    else sock.controlStateChanged(code, false);
+  }
+}
+function parkAtari() {
+  /* Leaving the room (or loading another system): pause + power off
+     and detach. The one-shot engine session stays in tab memory so
+     returning to the room reattaches it instead of restarting. */
+  if (window.Javatari && window.Javatari.room) {
+    try {
+      window.Javatari.room.console.userPause(true);
+      window.Javatari.room.console.powerOff();
+    } catch (e) { /* already parked */ }
+  }
+  if (atariNode && atariNode.parentNode) atariNode.parentNode.removeChild(atariNode);
+}
+
 /* ---------- WASM engines (Snes9x / mGBA), loaded on demand ---------- */
 async function loadWasm(consoleId, bytes, title, opts, gen) {
   mountEl.innerHTML = '';
@@ -670,6 +846,7 @@ async function destroyCurrent() {
   if (nesRaf) cancelAnimationFrame(nesRaf);
   nes = null; nesRomString = null; nesSavedState = null;
   destroyPce();
+  parkAtari();
   if (wasmPlay) { const p = wasmPlay; wasmPlay = null; try { await p.destroy(); } catch (e) { /* already gone */ } }
   uninstallArcadePad();
   currentTitle = null; paused = false; hasSave = false;
@@ -695,6 +872,7 @@ async function loadBytes(consoleId, bytes, title, note, opts) {
   try {
     ok = consoleId === 'nes' ? loadNes(bytes, title)
       : consoleId === 'turbografx' ? await loadPce(bytes, title)
+      : consoleId === 'atari' ? await loadAtari(bytes, title)
       : await loadWasm(consoleId, bytes, title, opts, gen);
   } catch (e) {
     if (gen !== loadGen) return false; /* a newer game owns the screen now */
@@ -727,6 +905,7 @@ async function loadBytes(consoleId, bytes, title, note, opts) {
     gba: 'Arrows = D-pad, Z = B, X = A, A/S = L/R, Enter = Start.',
     genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, Enter = Start.',
     turbografx: 'Arrows = D-pad, Z = II, X = I, Enter = Run, Shift = Select. No save states in this room yet.',
+    atari: 'Arrows = joystick, X/Space = fire, Enter = RESET switch, Shift = SELECT switch, F4 = difficulty. Many games start with RESET or FIRE.',
     arcade: window.matchMedia('(pointer: coarse)').matches
       ? 'Tap COIN, then START. D-pad = joystick, A B C D = buttons 1–4.'
       : 'Press 5 for coin, 1 for start. Arrows = joystick, Z X C V = buttons 1–4.',
@@ -806,13 +985,13 @@ async function handleFiles(fileList) {
     patch = { file: { name: pendingPatch.name }, bytes: pendingPatch.bytes, format: pendingPatch.format };
   }
   let consoleId = consoleForFile(rom.file.name);
-  if (!consoleId && rom.ext === 'bin' && currentConsole === 'genesis') consoleId = 'genesis';
+  if (!consoleId && rom.ext === 'bin' && (currentConsole === 'genesis' || currentConsole === 'atari')) consoleId = currentConsole;
   if (!consoleId) {
     if (patch) pendingPatch = { name: patch.file.name, bytes: patch.bytes, format: patch.format };
     const kept = patch ? ' The patch is kept ready — drop the base ROM and it will be applied.' : '';
     const msg = rom.ext === 'bin'
       ? '".bin" files are used by many consoles, so I can’t tell which room this belongs in. If it’s a Genesis / Mega Drive cartridge, enter the Genesis room first and drop it there.' + kept
-      : '"' + rom.file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd, .pce — and arcade .zip sets in the Arcade room.' + kept;
+      : '"' + rom.file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd, .pce, .a26 — and arcade .zip sets in the Arcade room.' + kept;
     say(msg, true);
     return;
   }
@@ -1003,6 +1182,9 @@ function renderCredits() {
     'free and carries no ads, sales, or donations, and ships no ROMs or BIOS files — source: ' +
     '<a href="https://github.com/finalburnneo/FBNeo" target="_blank" rel="noopener">finalburnneo/FBNeo</a> and ' +
     '<a href="https://github.com/wasm-gaming/fbneo-wasm" target="_blank" rel="noopener">wasm-gaming/fbneo-wasm</a>), and ' +
+    '<b>Javatari</b> (Atari 2600, AGPL-3.0 — source: ' +
+    '<a href="https://github.com/ppeccin/javatari.js" target="_blank" rel="noopener">ppeccin/javatari.js</a>; ' +
+    'bundled with two documented privacy modifications — persistence redirected to tab memory and the NetPlay server address blanked, see vendor/javatari/MODIFICATIONS.md in the repo — lazy-loaded only in that room), and ' +
     '<b>JSPCE</b> (TurboGrafx-16 / PC Engine HuCards, MIT — source: ' +
     '<a href="https://github.com/yhzmr442/jspce" target="_blank" rel="noopener">yhzmr442/jspce</a>; ' +
     'bundled unmodified, lazy-loaded only in that room, no storage or network use), and ' +
@@ -1028,6 +1210,10 @@ const TOUCH = {
      the B/A spots — same pentagon pad + slide cluster as NES. */
   turbografx: { shoulders: [], sys: [['SELECT', 'SELECT'], ['START', 'RUN']],
     face: [['II', 'only-b'], ['I', 'only-a']] },
+  /* Atari pad: SELECT + RESET (the START slot shows RESET) + the P1
+     difficulty toggle in the sys row, one big FIRE button. */
+  atari: { shoulders: [], sys: [['SELECT', 'SELECT'], ['START', 'RESET'], ['DIFF', 'DIFF']],
+    face: [['FIRE', 'only-a']] },
 };
 const TOUCH_CODES = {
   snes: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
@@ -1044,6 +1230,7 @@ const TOUCH_CODES = {
 function touchPress(btn, down) {
   if (currentConsole === 'nes') { ensureAudio(); nesPress(btn, down, 1); return; }
   if (currentConsole === 'turbografx') { pcePress(btn, down); return; }
+  if (currentConsole === 'atari') { atariPress(btn, down); return; }
   if (currentConsole === 'arcade' && arcadePad) {
     const i = ARCADE_PAD_BUTTONS[btn];
     if (i === undefined) return;
@@ -1326,7 +1513,7 @@ function renderTouch(consoleId) {
   const pad = $('touchPad');
   /* NES/Game Boy/SNES: pentagon pad (cardinals meeting at the
      center, corner diagonals in 8-way) + face slide-to-press. */
-  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'turbografx';
+  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'turbografx' || consoleId === 'atari';
   dpadPointers.clear();
   abPointers.clear();
   pad.innerHTML =
@@ -1388,7 +1575,8 @@ function renderTouch(consoleId) {
     /* Bridge hints in the gaps between the faces: A+B everywhere;
        SNES also gets Y+B (run+jump). X-Y/X-A stay slide-only. */
     const pairs = consoleId === 'snes' ? [['Y', 'B'], ['A', 'B']]
-      : consoleId === 'turbografx' ? [['I', 'II']] : [['A', 'B']];
+      : consoleId === 'turbografx' ? [['I', 'II']]
+      : consoleId === 'atari' ? [] : [['A', 'B']];
     pairs.forEach((pair) => {
       const pill = document.createElement('span');
       pill.className = 'ab-bridge bridge-' + pair.join('').toLowerCase();
@@ -1414,11 +1602,30 @@ const NES_KEYS2 = { KeyW:'UP', KeyS:'DOWN', KeyA:'LEFT', KeyD:'RIGHT', KeyF:'B',
 const PCE_KEYS = { ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT',
   KeyZ:'II', KeyX:'I', Enter:'START', ShiftLeft:'SELECT', ShiftRight:'SELECT',
   KeyA:'SELECT', KeyS:'START' };
+const ATARI_KEYS = { ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT',
+  KeyX:'FIRE', KeyZ:'FIRE', Space:'FIRE', Enter:'START',
+  ShiftLeft:'SELECT', ShiftRight:'SELECT' };
+const ATARI_KEYS2 = { KeyW:'P2UP', KeyS:'P2DOWN', KeyA:'P2LEFT', KeyD:'P2RIGHT', KeyG:'P2FIRE' };
+/* The engine's own hotkeys (F1 power, F5 load-file, F6 load-URL,
+   F7 remove cartridge...) must never fire: block F-keys in the
+   capture phase whenever the Atari session exists, and turn F4
+   into the difficulty switch in the Atari room. */
+document.addEventListener('keydown', (e) => {
+  if (!atariNode || !/^F\d{1,2}$/.test(e.code)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.code === 'F4' && currentConsole === 'atari' && !e.repeat) atariPress('DIFF', true);
+}, true);
 document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyP' && currentConsole && currentTitle) { togglePause(); return; }
   if (currentConsole === 'turbografx') {
     const btn = PCE_KEYS[e.code];
     if (btn) { e.preventDefault(); if (!e.repeat) pcePress(btn, true); }
+    return;
+  }
+  if (currentConsole === 'atari') {
+    const btn = ATARI_KEYS[e.code] || ATARI_KEYS2[e.code];
+    if (btn) { e.preventDefault(); if (!e.repeat) atariPress(btn, true); }
     return;
   }
   if (currentConsole !== 'nes') return;
@@ -1431,6 +1638,11 @@ document.addEventListener('keyup', (e) => {
   if (currentConsole === 'turbografx') {
     const btn = PCE_KEYS[e.code];
     if (btn) { e.preventDefault(); pcePress(btn, false); }
+    return;
+  }
+  if (currentConsole === 'atari') {
+    const btn = ATARI_KEYS[e.code] || ATARI_KEYS2[e.code];
+    if (btn) { e.preventDefault(); atariPress(btn, false); }
     return;
   }
   if (currentConsole !== 'nes') return;
@@ -1446,6 +1658,9 @@ function togglePause() {
   paused = !paused;
   if (wasmPlay) { if (paused) wasmPlay.pause('host'); else wasmPlay.resume('host'); }
   if (pce) { if (paused) pce.Pause(); else pce.Start(); }
+  if (currentConsole === 'atari' && window.Javatari && window.Javatari.room) {
+    window.Javatari.room.console.userPause(paused);
+  }
   setStatus(paused ? 'Paused — ' + currentTitle : 'Now playing: ' + currentTitle);
   updateButtons();
 }
@@ -1456,6 +1671,9 @@ btnReset.addEventListener('click', async () => {
   if (currentConsole === 'nes' && nesRomString) {
     nes = makeNes();
     nes.loadROM(nesRomString);
+  } else if (currentConsole === 'atari' && atariBytes) {
+    const ok = await loadAtari(atariBytes, currentTitle);
+    if (!ok) return;
   } else if (currentConsole === 'turbografx' && pce && pceBytes) {
     pce.Pause();
     pce.Init();
@@ -1472,6 +1690,10 @@ btnReset.addEventListener('click', async () => {
 btnMute.addEventListener('click', () => {
   muted = !muted;
   if (pce) pce.WaveVolume = muted ? 0 : 1;
+  if (window.Javatari && window.Javatari.room) {
+    if (muted) window.Javatari.room.speaker.mute();
+    else window.Javatari.room.speaker.unMute();
+  }
   if (wasmPlay && wasmPlay.setMuted) {
     try { wasmPlay.setMuted(muted); } catch (e) { /* mute unsupported */ }
   } else if (wasmPlay && wasmPlay.options) {
@@ -1484,6 +1706,12 @@ btnSave.addEventListener('click', async () => {
   try {
     if (currentConsole === 'nes') {
       nesSavedState = JSON.stringify(nes.toJSON());
+    } else if (currentConsole === 'atari') {
+      /* Engine save slot 0 — tab memory only (persistence patched off). */
+      const sock = atariSocket();
+      if (!sock) throw new Error('the Atari engine is not running');
+      sock.controlStateChanged(256, true);
+      sock.controlStateChanged(256, false);
     } else if (wasmPlay) {
       await wasmPlay.states.save(0);
     }
@@ -1497,6 +1725,12 @@ btnLoad.addEventListener('click', async () => {
   try {
     if (currentConsole === 'nes') {
       nes.fromJSON(JSON.parse(nesSavedState));
+    } else if (currentConsole === 'atari') {
+      const sock = atariSocket();
+      if (!sock) throw new Error('the Atari engine is not running');
+      sock.controlStateChanged(512, true);
+      sock.controlStateChanged(512, false);
+      window.Javatari.room.console.userPause(false);
     } else if (wasmPlay) {
       const ok = wasmPlay.states.load(0);
       if (ok === false) throw new Error('the emulator refused that state');
@@ -1549,7 +1783,7 @@ btnTheater.addEventListener('click', () => {
 
 /* ---------- routing ---------- */
 function routeFromHash() {
-  const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis|turbografx|arcade)\/?$/);
+  const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis|turbografx|atari|arcade)\/?$/);
   return m ? m[1] : null;
 }
 async function render() {
