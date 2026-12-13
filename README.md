@@ -24,6 +24,17 @@ Drop your ROM and its patch (`.ips` / `.bps` / `.ups`) together — in either
 order, or one after the other — and the arcade patches it locally in the
 tab, checksums and all, then plays it. It never leaves your browser.
 
+<details>
+<summary><b>📸 See it in action — every room's entry intro</b></summary>
+
+![Pocket Retro room-entry intros for all eight rooms: NES, SNES, GBA, Genesis, Game Boy, Arcade, TurboGrafx, and Atari 2600, each with its era artwork full-bleed and room name in its accent color](docs/assets/readme-room-intros-sheet.jpg)
+
+*Entering any of the eight rooms gives its era artwork a full-bleed moment —
+the room name pops in its accent color, INSERT COIN blinks, then the TV
+and controls settle in.*
+
+</details>
+
 ## The rooms
 
 | Room | Cartridges | On the shelf |
