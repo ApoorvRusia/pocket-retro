@@ -32,15 +32,15 @@ tab, checksums and all, then plays it. It never leaves your browser.
 | 🟣 **GBA** (2001 · handheld) | `.gba` | 4 games play in-page (Skyland, Blob Goes 3D, Nonogram Advance, Attack on Voxelburg) + maker-link cards (Varooom 3D, Butano Fighter, Goodboy Galaxy demo) |
 | 🟢 **Genesis** (1988 · 16-bit) | `.md` · `.gen` · `.smd` · `.bin`* | 10 open-source games play in-page (Miniplanets REMIX, Alex vs Bus, KłełeAtoms MD, GENBand, Tank Battle, Space Shooter, Battle 4Tris, Snake Arena, Breakout, Pong) + 2 maker-link cards; Mega Drive cartridges from any region, 6-button pad emulated |
 | 🟧 **TurboGrafx** (1987 · HuCard) | `.pce` | The PC Engine room. 1 mini HuCard plays in-page (Star Catcher, written for this room — no clearly redistribution-licensed PCE homebrew ROM was available to bundle) + 5 maker-link cards (Santatlantean, Reflectron, Nantettatte Engine, Atlantean, Yarn Patrol). HuCards only: CD-ROM² games need a System Card and disc image, so they don't play here; no save states in this room yet |
+| 🟤 **Atari 2600** (1977 · woodgrain) | `.a26` · `.bin`* | The woodgrain room, completing the 8-door lobby. 6 homebrew games play in-page (2048 2600, Berta and Butterflies, Core Escape, Dungeon Deck, Pipes 2600, Legendary Spear — MIT/CC0 licensed, hosted with their license texts) + 2 maker-link cards (AStar, Spider Web). The console switches are real: SELECT picks the variation, RESET starts the game, DIFF flips the P1 difficulty switch. Joystick games only — paddle-dial games need a controller this room doesn't emulate, and I say so on the shelf |
 | 🩷 **Arcade** (neon · coin-op) | `.zip` · `.7z` sets | Bring-your-own coin-op room — no arcade ROMs or BIOS files hosted. 8 classics their makers released for free, non-commercial use (Robby Roto, Gridlee, Alien Arena, Circus, Targ, Spectar, Hard Hat, Side Trak) link to MAMEdev; download there, keep the set's original filename, drop it in and coin up (`5` = coin, `1` = start). Neo Geo sets need your own `neogeo.zip` BIOS dropped in with the game |
 
 \* `.bin` is used by many consoles, so it doesn't auto-route from the lobby —
-enter the Genesis room and drop it there.
+enter the Genesis or Atari room first and drop it there, and it plays as
+that console. `.a26` always means Atari, so it routes from the lobby.
 
-One more door is coming — Atari — one
-room at a time, so the lobby never feels crowded: you only ever see one
-console at a time. (The TurboGrafx door spans the full row for now; it
-takes a normal slot when the 8-door grid completes.)
+Eight doors, one room at a time, so the lobby never feels crowded:
+you only ever see one console at a time.
 
 I only host a ROM file here when the maker's license clearly allows
 redistribution. Free-to-download is not the same as free-to-rehost, so the
@@ -57,9 +57,9 @@ and it plays. Full per-game credits, licenses, and sources are in
 | 🎮 **Universal drop bar** | Drop any supported cartridge in the lobby — console auto-detected, routed to the right room, game loaded |
 | 🧩 **In-browser patcher** | Drop a ROM plus a fan patch (`.ips` / `.bps` / `.ups`) in any order — applied locally in the tab with checksum verification, then played. No patches or ROMs are hosted; both files come from you, and the patched game is play-only (no download) |
 | 🖼️ **Preview shelves** | Every card shows the game at a glance — real screenshots for playable games |
-| ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), Genesis 6-button pad on A/S/D + Q/W/E, TurboGrafx I/II on X/Z with Run on Enter, Arcade coin/start on `5`/`1` with buttons on Z/X/C/V, `P` pauses anywhere |
-| 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console (Genesis gets the full 6-button layout, Arcade gets COIN/START and four buttons; NES and Game Boy get a bigger diagonal A/B cluster your thumb can roll and slide across without lifting — roll into the wide A+B bridge between the buttons to press both with one thumb; SNES gets the classic ABXY diamond spread wide with room to breathe, same slide, plus Y+B and A+B bridges (run+jump on one thumb), Select/Start and the toggle in a row hugging the screen at a fixed 10px gap on any phone height like NES, a clear gap, then tall L/R shoulders in their own left/right row below (top corners in landscape); TurboGrafx gets the same pentagon pad and diagonal cluster as NES, labelled II/I with Select/Run in the hugging row; in portrait Select/Start and the D-pad toggle sit in one row hugging the screen at a fixed 10px gap on any phone height, with a clear gap above the play controls, so the D-pad and face buttons get the whole width and grow bigger still — plus a pentagon D-pad whose full-size direction buttons meet at the center point so you slide between directions; bright highlighter outlines and a static glow make every button pop against the era art, pressed buttons flare gold); D-pad toggles 4-way / 8-way (diagonal corner zones for run-and-gun aim), choice remembered on the device |
-| ⛶ **Big screen** | Full-screen and theater modes — the room's era artwork stays behind the TV in full screen, touch pad stays reachable. In the NES, Game Boy, SNES, and TurboGrafx rooms, touch full screen goes edge-to-edge in portrait with the screen riding halfway up (same CRT position in NES and SNES), Select/Start and the D-pad toggle in a row hugging the screen at a fixed 10px gap on any phone height, a clear gap (SNES: then its L/R row), then oversized play controls below, and fills the height in landscape (D-pad left, face buttons right, SELECT/START top-left clear of the pad, SNES L/R at the top corners); the other rooms follow one by one |
+| ⌨️ **Keyboard** | Per-console layouts, player 2 on the NES room (WASD + F/G), Genesis 6-button pad on A/S/D + Q/W/E, TurboGrafx I/II on X/Z with Run on Enter, Atari fire on X/Space with the RESET switch on Enter, SELECT on Shift, difficulty on F4 (player 2 on WASD + G), Arcade coin/start on `5`/`1` with buttons on Z/X/C/V, `P` pauses anywhere |
+| 📱 **Touch** | On-screen D-pad, face buttons, L/R shoulders, Start/Select — shaped per console (Genesis gets the full 6-button layout, Arcade gets COIN/START and four buttons; NES and Game Boy get a bigger diagonal A/B cluster your thumb can roll and slide across without lifting — roll into the wide A+B bridge between the buttons to press both with one thumb; SNES gets the classic ABXY diamond spread wide with room to breathe, same slide, plus Y+B and A+B bridges (run+jump on one thumb), Select/Start and the toggle in a row hugging the screen at a fixed 10px gap on any phone height like NES, a clear gap, then tall L/R shoulders in their own left/right row below (top corners in landscape); TurboGrafx gets the same pentagon pad and diagonal cluster as NES, labelled II/I with Select/Run in the hugging row; Atari gets the pentagon pad, one big FIRE button, and Select/Reset/difficulty switches in the hugging row; in portrait Select/Start and the D-pad toggle sit in one row hugging the screen at a fixed 10px gap on any phone height, with a clear gap above the play controls, so the D-pad and face buttons get the whole width and grow bigger still — plus a pentagon D-pad whose full-size direction buttons meet at the center point so you slide between directions; bright highlighter outlines and a static glow make every button pop against the era art, pressed buttons flare gold); D-pad toggles 4-way / 8-way (diagonal corner zones for run-and-gun aim), choice remembered on the device |
+| ⛶ **Big screen** | Full-screen and theater modes — the room's era artwork stays behind the TV in full screen, touch pad stays reachable. In the NES, Game Boy, SNES, TurboGrafx, and Atari rooms, touch full screen goes edge-to-edge in portrait with the screen riding halfway up (same CRT position in NES and SNES), Select/Start and the D-pad toggle in a row hugging the screen at a fixed 10px gap on any phone height, a clear gap (SNES: then its L/R row), then oversized play controls below, and fills the height in landscape (D-pad left, face buttons right, SELECT/START top-left clear of the pad, SNES L/R at the top corners); the other rooms follow one by one |
 | 🔊 **Sound** | Original chip audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — memory only, gone when you close it (not in the TurboGrafx room yet — its engine has no save-state support, so the buttons are disabled there rather than faked) |
 | ⏸️ **Pause & reset** | From the TV bar, like a real console |
@@ -78,6 +78,13 @@ browser storage (the D-pad preference above is the one exception). Close the tab
 ## Also in the box
 
 - **[JSNES](https://github.com/bfirsh/jsnes)** (Apache-2.0) runs the NES room;
+  **[Javatari](https://github.com/ppeccin/javatari.js)** (AGPL-3.0, pure
+  JavaScript, lazy-loaded only in that room) runs the Atari room, with two
+  documented privacy modifications — its storage redirected to tab memory
+  so nothing persists, and its NetPlay server address blanked so it can
+  never connect anywhere (`docs/vendor/javatari/MODIFICATIONS.md`; the
+  modified source is the bundled file itself, in this repo, under the
+  same AGPL-3.0 license);
   **[JSPCE](https://github.com/yhzmr442/jspce)** (MIT, pure JavaScript,
   bundled unmodified and lazy-loaded only in that room) runs the
   TurboGrafx room;
@@ -97,7 +104,7 @@ browser storage (the D-pad preference above is the one exception). Close the tab
   — an era-themed hero lineup per room. No franchise characters, no
   borrowed art.
 - System fonts only, `prefers-reduced-motion` respected.
-- Pocket Retro is a fan-made player, not affiliated with Nintendo, Sega, SNK, or
+- Pocket Retro is a fan-made player, not affiliated with Nintendo, Sega, SNK, Atari, or
   any console or arcade maker. Console names only say which cartridges each room plays.
 
 ## Roadmap
@@ -109,8 +116,8 @@ Later, in no fixed order — each lands through its own PR:
   Anochecer* is a candidate (CC BY-NC-ND, share-the-whole-package), parked
   for now: bundling a non-commercial-licensed game would constrain any
   future monetization, so it needs a deliberate decision first.
-- **More rooms** — Atari next (completing the 8-door grid); then the
-  heavier systems (PlayStation, Nintendo 64) as desktop-first rooms.
+- **More rooms** — the 8-door lobby is complete; heavier systems
+  (PlayStation, Nintendo 64) could follow as desktop-first rooms.
 - **Two-player netplay** — play with someone on a different machine, with a
   phone-as-controller option.
 
