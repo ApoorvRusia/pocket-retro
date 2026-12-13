@@ -873,7 +873,8 @@ function renderCredits() {
 /* ---------- touch pad ---------- */
 const TOUCH = {
   nes:  { shoulders: [], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
-  snes: { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['X', ''], ['A', ''], ['Y', ''], ['B', '']] },
+  snes: { shoulders: ['L', 'R'], sys: ['SELECT', 'START'],
+    face: [['X', 'face-x'], ['Y', 'face-y'], ['A', 'face-a'], ['B', 'face-b']] },
   gameboy: { shoulders: [], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   gba:  { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   genesis: { shoulders: [], sys: ['MODE', 'START'], faceClass: 'face6',
@@ -1053,27 +1054,33 @@ function bindPentagonPad(dpadEl) {
   dpadEl.addEventListener('pointercancel', release);
   dpadEl.addEventListener('contextmenu', (e) => e.preventDefault());
 }
-/* A/B cluster slide-to-press (NES/Game Boy): same slide tracking as
-   the pad. A held thumb sliding from A onto B presses B and releases
-   A (unless another touch holds it — touchSet refcounts); sliding
-   off both releases, sliding back re-presses. Hit radius is a touch
-   wider than the button face so the diagonal handoff is direct, with
-   the nearer center winning. SELECT/START stay plain tap buttons.
-   Bridge zone (approved in Pocket NES, PR #27/#28 there): the band
-   between the faces where the thumb is within AB_BRIDGE_R diameters
-   of BOTH centers presses A and B together — one thumb holds B
-   firing, rolls into the bridge to add A (jump), rolls back to
-   release A only. Pure aim at a button center is well outside the
-   other button's bridge radius, so no accidental doubles. */
+/* A/B cluster slide-to-press (NES/Game Boy) and the SNES ABXY
+   diamond: same slide tracking as the pad. A held thumb sliding
+   from one face button onto another presses it and releases the
+   first (unless another touch holds it — touchSet refcounts);
+   sliding off all releases, sliding back re-presses. Hit radius is
+   a touch wider than the button face so the handoff is direct,
+   with the nearer center winning. SELECT/START stay plain tap
+   buttons. Bridge zones (approved in Pocket NES, PR #27/#28
+   there): the band between two faces where the thumb is within
+   the bridge radius of BOTH centers presses both together — one
+   thumb holds B firing, rolls into the bridge to add A (jump),
+   rolls back to release A only. Pure aim at a button center is
+   well outside the other button's bridge radius, so no accidental
+   doubles. Only named pairs bridge: A+B on NES/Game Boy; on SNES
+   Y+B (run+jump) and A+B, while X-Y/X-A stay slide-only. */
 const AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters (landscape) */
 const AB_BRIDGE_R_PORTRAIT = 0.78; /* wider bridge with the bigger portrait
    cluster (Pocket NES PR #33/#34): pure center aim (other center 1.15d
    away) and a 30% roll (0.81d) still don't trigger; A joins from ~32% */
+const SNES_BRIDGE_R = 0.68; /* diamond centers sit ~1.06 diameters apart,
+   so a tighter radius keeps the same feel: pure center and a 30%
+   roll don't trigger, the second button joins from ~36% of the roll */
 function abBridgeR() {
   return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
     ? AB_BRIDGE_R_PORTRAIT : AB_BRIDGE_R;
 }
-function bindAbCluster(faceEl) {
+function bindAbCluster(faceEl, bridgePairs, bridgeR) {
   const btnsAt = (x, y) => {
     const hits = [];
     let best = null, bestDist = Infinity;
@@ -1081,24 +1088,31 @@ function bindAbCluster(faceEl) {
       const r = el.getBoundingClientRect();
       const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist <= r.width * abBridgeR()) hits.push(el.getAttribute('data-btn'));
+      if (dist <= r.width * bridgeR()) hits.push(el.getAttribute('data-btn'));
       if (dist <= r.width * 0.58 && dist < bestDist) {
         best = el.getAttribute('data-btn'); bestDist = dist;
       }
     });
-    if (hits.length > 1) return hits; /* bridge: both buttons */
+    /* Bridge only for the named pairs; any other overlap (e.g.
+       sliding X->A on the SNES diamond, or the diamond center)
+       resolves to the nearest single button. */
+    for (const pair of bridgePairs) {
+      if (hits.indexOf(pair[0]) >= 0 && hits.indexOf(pair[1]) >= 0) return pair.slice();
+    }
     return best ? [best] : [];
   };
   const highlight = () => {
     faceEl.querySelectorAll('[data-btn]').forEach((el) => {
       el.classList.toggle('pressed', (touchHeld[el.getAttribute('data-btn')] || 0) > 0);
     });
-    const bridge = faceEl.querySelector('.ab-bridge');
-    if (bridge) {
+    faceEl.querySelectorAll('.ab-bridge').forEach((pill) => {
+      const pair = (pill.getAttribute('data-pair') || '').split('+');
       let active = false;
-      abPointers.forEach((btns) => { if (btns.length > 1) active = true; });
-      bridge.classList.toggle('active', active);
-    }
+      abPointers.forEach((btns) => {
+        if (btns.indexOf(pair[0]) >= 0 && btns.indexOf(pair[1]) >= 0) active = true;
+      });
+      pill.classList.toggle('active', active);
+    });
   };
   const update = (id, x, y) => {
     if (!abPointers.has(id)) return;
@@ -1135,16 +1149,21 @@ function renderTouch(consoleId) {
   const cfg = TOUCH[consoleId];
   const shoulderRow = $('shoulderRow');
   shoulderRow.innerHTML = '';
-  cfg.shoulders.forEach((b) => {
+  /* SNES: L/R ride in the system row (L, SELECT, START, R, toggle)
+     so portrait keeps one row under the screen and landscape puts
+     them at the top corners; other shoulder rooms keep the strip. */
+  const sysShoulders = consoleId === 'snes';
+  if (!sysShoulders) cfg.shoulders.forEach((b) => {
     const btn = document.createElement('button');
     btn.type = 'button'; btn.textContent = b; btn.setAttribute('aria-label', b + ' button');
+    btn.dataset.btn = b;
     bindTouch(btn, b);
     shoulderRow.appendChild(btn);
   });
   const pad = $('touchPad');
-  /* NES/Game Boy: pentagon pad (cardinals meeting at the center,
-     corner diagonals in 8-way) + A/B slide-to-press. */
-  const pentagon = consoleId === 'nes' || consoleId === 'gameboy';
+  /* NES/Game Boy/SNES: pentagon pad (cardinals meeting at the
+     center, corner diagonals in 8-way) + face slide-to-press. */
+  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes';
   dpadPointers.clear();
   abPointers.clear();
   pad.innerHTML =
@@ -1168,8 +1187,11 @@ function renderTouch(consoleId) {
         '<button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal">↙</button>' +
         '<button class="down" data-btn="DOWN" aria-label="Down">▼</button>' +
         '<button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal">↘</button></div>') +
-    '<div class="sys">' + cfg.sys.map((b) =>
+    '<div class="sys">' +
+    (sysShoulders ? '<button class="shoulder-btn" data-btn="L" aria-label="L button">L</button>' : '') +
+    cfg.sys.map((b) =>
       '<button data-btn="' + b + '">' + b + '</button>').join('') +
+    (sysShoulders ? '<button class="shoulder-btn" data-btn="R" aria-label="R button">R</button>' : '') +
     '<button class="dpad-toggle" type="button" aria-pressed="' + dpad8 + '"' +
     ' title="8-way adds diagonal corner zones to the D-pad">D-PAD ' +
     (dpad8 ? '8-WAY' : '4-WAY') + '</button></div>' +
@@ -1197,14 +1219,20 @@ function renderTouch(consoleId) {
     face.appendChild(btn);
   });
   if (pentagon) {
-    /* Bridge hint in the gap between the A/B faces. */
-    const pill = document.createElement('span');
-    pill.className = 'ab-bridge';
-    pill.setAttribute('aria-hidden', 'true');
-    pill.textContent = 'A+B';
-    face.appendChild(pill);
+    /* Bridge hints in the gaps between the faces: A+B everywhere;
+       SNES also gets Y+B (run+jump). X-Y/X-A stay slide-only. */
+    const pairs = consoleId === 'snes' ? [['Y', 'B'], ['A', 'B']] : [['A', 'B']];
+    pairs.forEach((pair) => {
+      const pill = document.createElement('span');
+      pill.className = 'ab-bridge bridge-' + pair.join('').toLowerCase();
+      pill.setAttribute('data-pair', pair.join('+'));
+      pill.setAttribute('aria-hidden', 'true');
+      pill.textContent = pair.join('+');
+      face.appendChild(pill);
+    });
     bindPentagonPad(pad.querySelector('.dpad'));
-    bindAbCluster(face);
+    bindAbCluster(face, pairs,
+      consoleId === 'snes' ? () => SNES_BRIDGE_R : abBridgeR);
     pad.querySelectorAll('.sys [data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
   } else {
     pad.querySelectorAll('[data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
