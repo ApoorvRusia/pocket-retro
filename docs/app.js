@@ -2,7 +2,8 @@
 /* Pocket Retro — arcade lobby + console rooms.
    Engines are bundled same-origin and loaded on demand:
    NES = JSNES, SNES = Snes9x WASM, Game Boy/GBA = mGBA WASM, Genesis = BlastEm WASM,
-   Arcade = FBNeo WASM (bring-your-own .zip sets; no ROMs or BIOS hosted).
+   Arcade = FBNeo WASM (bring-your-own .zip sets; no ROMs or BIOS hosted),
+   TurboGrafx = JSPCE (pure JS, HuCard only; lazy-loaded in that room only).
    No external requests. Dropped files live only in tab memory;
    emulator persistence is disabled (persist: null, settings store patched off).
    Fan patches (.ips/.bps/.ups) are applied locally by patcher.js. */
@@ -265,6 +266,32 @@ const ARCADE_GAMES = [
     credit:'by Exidy (1979). Released for free, non-commercial use through MAMEdev; distribution is approved on mamedev.org only, so the set is not hosted here — download sidetrac.zip there and drop it in above.' },
 ];
 
+const TURBOGRAFX_GAMES = [
+  { type:'play', title:'Star Catcher', img:'assets/previews/star-catcher.png', rom:'roms/star-catcher.pce', color:'#ff7b1c',
+    meta:'Catch the falling stars · 1P · written for this room', url:'https://github.com/ApoorvRusia/pocket-retro',
+    credit:'written from scratch for Pocket Retro (no clearly redistribution-licensed PCE homebrew ROM was available to bundle, so the room ships with its own mini HuCard). MIT license — license text in roms/licenses/star-catcher-LICENSE.txt, full source in roms/licenses/star-catcher-source.py.' },
+  { type:'link', title:'Santatlantean', tile:'SANTA-\nTLANTEAN', color:'#2ed573',
+    meta:'Festive Defender-style shooter · 1P · Aetherbyte — free from the maker, then drop it in',
+    url:'https://www.aetherbyte.com/aetherbyte-santatlantean_for_pc-engine_and_turbografx-16.html',
+    credit:'by Aetherbyte (coding and music by Andrew Darovich, artwork by Paul Weller). Free to download from the maker; no redistribution license stated, so not hosted here — unzip the .pce and drop it in above.' },
+  { type:'link', title:'Reflectron', tile:'REFLECTRON', color:'#00e5ff',
+    meta:'Laser-rebound high-score arcade · 1P · Aetherbyte — free from the maker, then drop it in',
+    url:'https://aetherbyte.itch.io/reflectron',
+    credit:'by Aetherbyte Studios. Free (name-your-price) from the maker; no redistribution license stated, so not hosted here — drop the .pce in above and it plays.' },
+  { type:'link', title:'Nantettatte Engine', tile:'NANTETTATTE\nENGINE', color:'#ffd32a',
+    meta:'PC Engine tribute shooter · 1P · Aetherbyte — free from the maker, then drop it in',
+    url:'https://aetherbyte.itch.io/nantettatte-engine',
+    credit:'by Aetherbyte Studios, made for the PC Engine 30th anniversary. Free (name-your-price) from the maker; no redistribution license stated, so not hosted here — drop the .pce in above and it plays.' },
+  { type:'link', title:'Atlantean', tile:'ATLANTEAN', color:'#4b7bec',
+    meta:'Underwater Defender-style shooter · 1P · Aetherbyte — paid HuCard ROM, worth it',
+    url:'https://aetherbyte.itch.io/atlantean',
+    credit:'by Aetherbyte Studios — the first new HuCard release in 20 years when it landed in 2014. Paid game, so not hosted here — buy the ROM from the maker and drop the .pce in above.' },
+  { type:'link', title:'Shmoop & Sk1b: Yarn Patrol', tile:'YARN\nPATROL', color:'#ff6b81',
+    meta:'Cute shoot-’em-up · 1P · damijin — free from the maker, then drop it in',
+    url:'https://damijin.itch.io/yarn-patrol',
+    credit:'by damijin (NECHudson Timelabs). Free .pce ROM from the maker; no redistribution license stated, so not hosted here — drop the .pce in above and it plays.' },
+];
+
 const CONSOLES = {
   nes: {
     name:'NES', title:'NES ROOM', accent:'#e60012', exts:['nes'], accept:'.nes',
@@ -306,6 +333,15 @@ const CONSOLES = {
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>A / S / D</b> A / B / C</span><span><b>Q / W / E</b> X / Y / Z</span><span><b>F</b> MODE</span><span><b>ENTER</b> START</span><span><b>P</b> PAUSE</span><span><b>P2:</b> GAMEPAD</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .md / .gen / .smd / .bin cartridge.',
   },
+  turbografx: {
+    name:'TURBOGRAFX', title:'TURBOGRAFX ROOM', accent:'#ff7b1c', exts:['pce'], accept:'.pce',
+    dropTitle:'🎮 Got your own HuCard? Drop your .pce here',
+    dropSub:'or tap to browse — add a fan patch (.ips · .bps · .ups) with it and we patch locally. HuCard games only: CD-ROM² / TurboGrafx-CD games need a System Card and disc image, which this room does not play. It never leaves your browser',
+    shelfSub:'One mini HuCard plays right here — written for this room. Games marked GET IT are free or paid from their makers but can’t be re-hosted here — grab the .pce there, then drop it in above. HuCard only: CD games (System Card + disc) are not supported in this room.',
+    games:TURBOGRAFX_GAMES, channel:'CH 3 · 4:3 · HUCARD',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> II BUTTON</span><span><b>X</b> I BUTTON</span><span><b>ENTER</b> RUN</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    ready:'Pick a game from the shelf, or drop in your own .pce HuCard. CD games are not supported here — HuCards only.',
+  },
   arcade: {
     name:'ARCADE', title:'ARCADE ROOM', accent:'#ff0080', exts:['zip','7z'], accept:'.zip,.7z',
     dropTitle:'🕹️ Got your own arcade set? Drop the .zip here',
@@ -319,13 +355,14 @@ const CONSOLES = {
   },
 };
 const EXT_TO_CONSOLE = { nes:'nes', sfc:'snes', smc:'snes', gba:'gba', gb:'gameboy', gbc:'gameboy',
-  md:'genesis', gen:'genesis', smd:'genesis' };
+  md:'genesis', gen:'genesis', smd:'genesis', pce:'turbografx' };
 /* .bin is used by many systems, so it never auto-routes from the lobby. */
 
 let currentConsole = null;
 let currentTitle = null;
 let paused = false, muted = false, hasSave = false;
 let wasmPlay = null;         /* Snes9x / mGBA session */
+let pce = null, pceBytes = null, pceCanvas = null, pceWidthRaf = null;
 let nes = null, nesRaf = null, nesRunning = false, nesRomString = null, nesSavedState = null;
 let pendingFile = null;      /* {consoleId, bytes, title, note} from the lobby drop */
 let pendingPatch = null;     /* {name, bytes, format} waiting for its base ROM */
@@ -379,6 +416,13 @@ function updateButtons() {
   btnPause.disabled = !active; btnReset.disabled = !active;
   btnMute.disabled = !active; btnSave.disabled = !active;
   btnLoad.disabled = !active || !hasSave;
+  if (currentConsole === 'turbografx') {
+    /* JSPCE has no save-state support — say so instead of faking it. */
+    btnSave.disabled = true; btnLoad.disabled = true;
+    btnSave.title = btnLoad.title = 'Save states are not supported in the TurboGrafx room yet';
+  } else {
+    btnSave.title = btnLoad.title = '';
+  }
   btnPause.textContent = paused ? '▶ RESUME' : '❚❚ PAUSE';
   btnMute.textContent = muted ? '🔇 MUTED' : '🔊 SOUND';
   /* short labels for the compact fullscreen chrome row (NES/Game Boy) */
@@ -482,6 +526,98 @@ function nesPress(btn, down, player) {
   if (down) nes.buttonDown(player || 1, code); else nes.buttonUp(player || 1, code);
 }
 
+/* ---------- TurboGrafx engine (JSPCE, pure JS, lazy-loaded) ----------
+   vendor/jspce/PCE.js is byte-identical to upstream (MIT, yhzmr442).
+   Audit: no localStorage / IndexedDB / cookies / network calls in the
+   engine; backup RAM is disabled upstream (BRAMUse=false), so nothing
+   persists. The wrapper below is the only adaptation, no engine patch:
+   - its built-in keyboard listeners are replaced (JoystickEventInit /
+     Release become no-ops) so the room's unified keyboard + touch pad
+     drive the pad through the engine's own Set/UnsetButton* methods;
+   - the canvas width follows the engine's intended display width per
+     dot-clock mode (320 / 428 / 640) so 256px games are not squished;
+   - mute rides the engine's WaveVolume gain.
+   HuCard only: no CD-ROM², no System Card/BIOS, no save states, and
+   no Street Fighter II'-style bank switching (upstream Mapper0 only),
+   so cartridges over 1 MB are refused with an explanation. */
+let jspceLoading = null;
+function loadJspce() {
+  if (typeof PCE !== 'undefined') return Promise.resolve(); /* class decl: global lexical, not on window */
+  if (!jspceLoading) {
+    jspceLoading = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'vendor/jspce/PCE.js';
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('could not load the TurboGrafx engine'));
+      document.head.appendChild(script);
+    });
+  }
+  return jspceLoading;
+}
+async function loadPce(bytes, title) {
+  if (bytes.length < 8192) {
+    setStatus('That file is too small to be a HuCard — a .pce cartridge is at least 8 KB. If it came in a .zip, unzip it first.', true);
+    return false;
+  }
+  if (bytes.length > 1024 * 1024 + 512) {
+    setStatus('"' + title + '" is over 1 MB — cartridges that big use bank-switching hardware (like Street Fighter II\') that this browser emulator does not support yet, so I have not loaded it. CD-ROM² games are not supported in this room either; HuCards up to 1 MB play.', true);
+    return false;
+  }
+  await loadJspce();
+  mountEl.innerHTML = '';
+  pceCanvas = document.createElement('canvas');
+  pceCanvas.id = 'pceCanvas';
+  pceCanvas.width = 320; pceCanvas.height = 262;
+  mountEl.appendChild(pceCanvas);
+  pce = new PCE();
+  pce.JoystickEventInit = () => {};
+  pce.JoystickEventRelease = () => {};
+  if (!pce.SetCanvas('pceCanvas')) {
+    setStatus('Your browser could not create the TurboGrafx screen (canvas unsupported).', true);
+    return false;
+  }
+  pceBytes = bytes;
+  pce.Init();
+  pce.SetROM(Array.from(bytes));
+  pce.WaveVolume = muted ? 0 : 1;
+  if (pce.WebAudioCtx && pce.WebAudioCtx.state === 'suspended') pce.WebAudioCtx.resume();
+  pce.Start();
+  const watchWidth = () => {
+    if (!pce) return;
+    pceWidthRaf = requestAnimationFrame(watchWidth);
+    const w = pce.PutScreenSize[pce.VCEBaseClock] || 320;
+    if (pceCanvas && pceCanvas.width !== w) pceCanvas.width = w;
+  };
+  watchWidth();
+  return true;
+}
+const PCE_BUTTONS = { UP:'UP', DOWN:'DOWN', LEFT:'LEFT', RIGHT:'RIGHT',
+  I:'SHOT1', II:'SHOT2', SELECT:'SELECT', START:'RUN' };
+const pcePressAt = {};
+function pcePress(btn, down) {
+  if (!pce) return;
+  const name = PCE_BUTTONS[btn];
+  if (!name) return;
+  if (pce.WebAudioCtx && pce.WebAudioCtx.state === 'suspended') pce.WebAudioCtx.resume();
+  if (down) {
+    pcePressAt[btn] = performance.now();
+    pce['SetButton' + name](0);
+  } else {
+    /* The pad is polled once per frame; latch quick taps for ~3 frames
+       so a fast RUN/I tap is never missed between polls. */
+    const held = performance.now() - (pcePressAt[btn] || 0);
+    const target = pce;
+    if (held < 50) setTimeout(() => { if (pce === target) target['UnsetButton' + name](0); }, 50 - held);
+    else pce['UnsetButton' + name](0);
+  }
+}
+function destroyPce() {
+  if (pceWidthRaf) cancelAnimationFrame(pceWidthRaf);
+  pceWidthRaf = null;
+  if (pce) { try { pce.Pause(); } catch (e) { /* already stopped */ } }
+  pce = null; pceBytes = null; pceCanvas = null;
+}
+
 /* ---------- WASM engines (Snes9x / mGBA), loaded on demand ---------- */
 async function loadWasm(consoleId, bytes, title, opts, gen) {
   mountEl.innerHTML = '';
@@ -533,6 +669,7 @@ async function destroyCurrent() {
   nesRunning = false;
   if (nesRaf) cancelAnimationFrame(nesRaf);
   nes = null; nesRomString = null; nesSavedState = null;
+  destroyPce();
   if (wasmPlay) { const p = wasmPlay; wasmPlay = null; try { await p.destroy(); } catch (e) { /* already gone */ } }
   uninstallArcadePad();
   currentTitle = null; paused = false; hasSave = false;
@@ -556,7 +693,9 @@ async function loadBytes(consoleId, bytes, title, note, opts) {
     : 'Loading ' + title + '…');
   let ok = false;
   try {
-    ok = consoleId === 'nes' ? loadNes(bytes, title) : await loadWasm(consoleId, bytes, title, opts, gen);
+    ok = consoleId === 'nes' ? loadNes(bytes, title)
+      : consoleId === 'turbografx' ? await loadPce(bytes, title)
+      : await loadWasm(consoleId, bytes, title, opts, gen);
   } catch (e) {
     if (gen !== loadGen) return false; /* a newer game owns the screen now */
     let msg = 'Could not load "' + title + '": ' + (e && e.message ? e.message : e);
@@ -587,6 +726,7 @@ async function loadBytes(consoleId, bytes, title, note, opts) {
     gameboy: 'Arrows = D-pad, Z = B, X = A, Enter = Start, Shift = Select.',
     gba: 'Arrows = D-pad, Z = B, X = A, A/S = L/R, Enter = Start.',
     genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, Enter = Start.',
+    turbografx: 'Arrows = D-pad, Z = II, X = I, Enter = Run, Shift = Select. No save states in this room yet.',
     arcade: window.matchMedia('(pointer: coarse)').matches
       ? 'Tap COIN, then START. D-pad = joystick, A B C D = buttons 1–4.'
       : 'Press 5 for coin, 1 for start. Arrows = joystick, Z X C V = buttons 1–4.',
@@ -604,7 +744,7 @@ async function loadShelfGame(consoleId, game, card) {
     const bytes = new Uint8Array(await r.arrayBuffer());
     if (await loadBytes(consoleId, bytes, game.title)) {
       document.querySelectorAll('.card.active').forEach((c) => c.classList.remove('active'));
-      if (card) card.classList.add('active');
+      if (card) { card.classList.add('active'); card.blur(); } /* Enter = START, not re-click */
       screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   } catch (e) {
@@ -672,7 +812,7 @@ async function handleFiles(fileList) {
     const kept = patch ? ' The patch is kept ready — drop the base ROM and it will be applied.' : '';
     const msg = rom.ext === 'bin'
       ? '".bin" files are used by many consoles, so I can’t tell which room this belongs in. If it’s a Genesis / Mega Drive cartridge, enter the Genesis room first and drop it there.' + kept
-      : '"' + rom.file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd — and arcade .zip sets in the Arcade room.' + kept;
+      : '"' + rom.file.name + '" is not a cartridge this arcade plays yet. Supported: .nes, .sfc, .smc, .gba, .gb, .gbc, .md, .gen, .smd, .pce — and arcade .zip sets in the Arcade room.' + kept;
     say(msg, true);
     return;
   }
@@ -863,6 +1003,9 @@ function renderCredits() {
     'free and carries no ads, sales, or donations, and ships no ROMs or BIOS files — source: ' +
     '<a href="https://github.com/finalburnneo/FBNeo" target="_blank" rel="noopener">finalburnneo/FBNeo</a> and ' +
     '<a href="https://github.com/wasm-gaming/fbneo-wasm" target="_blank" rel="noopener">wasm-gaming/fbneo-wasm</a>), and ' +
+    '<b>JSPCE</b> (TurboGrafx-16 / PC Engine HuCards, MIT — source: ' +
+    '<a href="https://github.com/yhzmr442/jspce" target="_blank" rel="noopener">yhzmr442/jspce</a>; ' +
+    'bundled unmodified, lazy-loaded only in that room, no storage or network use), and ' +
     '<b>BlastEm</b> (Genesis/Mega Drive, GPL-3.0-or-later — source: ' +
     '<a href="https://www.retrodev.com/blastem/" target="_blank" rel="noopener">retrodev.com/blastem</a> and ' +
     '<a href="https://github.com/wasm-gaming/blastem-wasm" target="_blank" rel="noopener">wasm-gaming/blastem-wasm</a>), ' +
@@ -881,6 +1024,10 @@ const TOUCH = {
     face: [['X', ''], ['Y', ''], ['Z', ''], ['A', ''], ['B', ''], ['C', '']] },
   arcade: { shoulders: [], sys: ['COIN', 'START'],
     face: [['A', ''], ['B', ''], ['C', ''], ['D', '']] },
+  /* TurboGrafx pad: SELECT + RUN (the START slot shows RUN), II/I in
+     the B/A spots — same pentagon pad + slide cluster as NES. */
+  turbografx: { shoulders: [], sys: [['SELECT', 'SELECT'], ['START', 'RUN']],
+    face: [['II', 'only-b'], ['I', 'only-a']] },
 };
 const TOUCH_CODES = {
   snes: { UP:'ArrowUp', DOWN:'ArrowDown', LEFT:'ArrowLeft', RIGHT:'ArrowRight',
@@ -896,6 +1043,7 @@ const TOUCH_CODES = {
 };
 function touchPress(btn, down) {
   if (currentConsole === 'nes') { ensureAudio(); nesPress(btn, down, 1); return; }
+  if (currentConsole === 'turbografx') { pcePress(btn, down); return; }
   if (currentConsole === 'arcade' && arcadePad) {
     const i = ARCADE_PAD_BUTTONS[btn];
     if (i === undefined) return;
@@ -1178,7 +1326,7 @@ function renderTouch(consoleId) {
   const pad = $('touchPad');
   /* NES/Game Boy/SNES: pentagon pad (cardinals meeting at the
      center, corner diagonals in 8-way) + face slide-to-press. */
-  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes';
+  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'turbografx';
   dpadPointers.clear();
   abPointers.clear();
   pad.innerHTML =
@@ -1204,8 +1352,11 @@ function renderTouch(consoleId) {
         '<button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal">↘</button></div>') +
     '<div class="sys">' +
     (sysShoulders ? '<button class="shoulder-btn" data-btn="L" aria-label="L button">L</button>' : '') +
-    cfg.sys.map((b) =>
-      '<button data-btn="' + b + '">' + b + '</button>').join('') +
+    cfg.sys.map((b) => {
+      const name = Array.isArray(b) ? b[0] : b;
+      const label = Array.isArray(b) ? b[1] : b;
+      return '<button data-btn="' + name + '">' + label + '</button>';
+    }).join('') +
     (sysShoulders ? '<button class="shoulder-btn" data-btn="R" aria-label="R button">R</button>' : '') +
     '<button class="dpad-toggle" type="button" aria-pressed="' + dpad8 + '"' +
     ' title="8-way adds diagonal corner zones to the D-pad">D-PAD ' +
@@ -1236,7 +1387,8 @@ function renderTouch(consoleId) {
   if (pentagon) {
     /* Bridge hints in the gaps between the faces: A+B everywhere;
        SNES also gets Y+B (run+jump). X-Y/X-A stay slide-only. */
-    const pairs = consoleId === 'snes' ? [['Y', 'B'], ['A', 'B']] : [['A', 'B']];
+    const pairs = consoleId === 'snes' ? [['Y', 'B'], ['A', 'B']]
+      : consoleId === 'turbografx' ? [['I', 'II']] : [['A', 'B']];
     pairs.forEach((pair) => {
       const pill = document.createElement('span');
       pill.className = 'ab-bridge bridge-' + pair.join('').toLowerCase();
@@ -1259,8 +1411,16 @@ function renderTouch(consoleId) {
 const NES_KEYS = { ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT',
   KeyZ:'B', KeyX:'A', Enter:'START', ShiftLeft:'SELECT', ShiftRight:'SELECT' };
 const NES_KEYS2 = { KeyW:'UP', KeyS:'DOWN', KeyA:'LEFT', KeyD:'RIGHT', KeyF:'B', KeyG:'A' };
+const PCE_KEYS = { ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT',
+  KeyZ:'II', KeyX:'I', Enter:'START', ShiftLeft:'SELECT', ShiftRight:'SELECT',
+  KeyA:'SELECT', KeyS:'START' };
 document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyP' && currentConsole && currentTitle) { togglePause(); return; }
+  if (currentConsole === 'turbografx') {
+    const btn = PCE_KEYS[e.code];
+    if (btn) { e.preventDefault(); if (!e.repeat) pcePress(btn, true); }
+    return;
+  }
   if (currentConsole !== 'nes') return;
   const btn = NES_KEYS[e.code];
   if (btn) { e.preventDefault(); if (!e.repeat) nesPress(btn, true, 1); return; }
@@ -1268,6 +1428,11 @@ document.addEventListener('keydown', (e) => {
   if (btn2) { e.preventDefault(); if (!e.repeat) nesPress(btn2, true, 2); }
 });
 document.addEventListener('keyup', (e) => {
+  if (currentConsole === 'turbografx') {
+    const btn = PCE_KEYS[e.code];
+    if (btn) { e.preventDefault(); pcePress(btn, false); }
+    return;
+  }
   if (currentConsole !== 'nes') return;
   const btn = NES_KEYS[e.code];
   if (btn) { e.preventDefault(); nesPress(btn, false, 1); return; }
@@ -1280,6 +1445,7 @@ function togglePause() {
   if (!currentTitle) return;
   paused = !paused;
   if (wasmPlay) { if (paused) wasmPlay.pause('host'); else wasmPlay.resume('host'); }
+  if (pce) { if (paused) pce.Pause(); else pce.Start(); }
   setStatus(paused ? 'Paused — ' + currentTitle : 'Now playing: ' + currentTitle);
   updateButtons();
 }
@@ -1290,6 +1456,12 @@ btnReset.addEventListener('click', async () => {
   if (currentConsole === 'nes' && nesRomString) {
     nes = makeNes();
     nes.loadROM(nesRomString);
+  } else if (currentConsole === 'turbografx' && pce && pceBytes) {
+    pce.Pause();
+    pce.Init();
+    pce.SetROM(Array.from(pceBytes));
+    pce.WaveVolume = muted ? 0 : 1;
+    pce.Start();
   } else if (wasmPlay) {
     try { await wasmPlay.restart(); } catch (e) { setStatus('Reset failed: ' + e.message, true); return; }
   }
@@ -1299,6 +1471,7 @@ btnReset.addEventListener('click', async () => {
 });
 btnMute.addEventListener('click', () => {
   muted = !muted;
+  if (pce) pce.WaveVolume = muted ? 0 : 1;
   if (wasmPlay && wasmPlay.setMuted) {
     try { wasmPlay.setMuted(muted); } catch (e) { /* mute unsupported */ }
   } else if (wasmPlay && wasmPlay.options) {
@@ -1376,7 +1549,7 @@ btnTheater.addEventListener('click', () => {
 
 /* ---------- routing ---------- */
 function routeFromHash() {
-  const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis|arcade)\/?$/);
+  const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis|turbografx|arcade)\/?$/);
   return m ? m[1] : null;
 }
 async function render() {

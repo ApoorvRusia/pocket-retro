@@ -420,6 +420,53 @@ dropped in with its original filename. Some systems need BIOS files — Neo
 Geo sets need your own `neogeo.zip`, dropped in together with the game. No
 BIOS is hosted here, and nothing dropped in is uploaded or stored.
 
+## TurboGrafx room — hosted here (play in-page)
+
+### Star Catcher — written for Pocket Retro
+- I looked for a PC Engine / TurboGrafx-16 homebrew ROM whose license
+  clearly allows redistribution and didn't find one I could bundle in
+  good faith (the free HuCard homebrew I found is free to download
+  from its makers, which is not the same as free to re-host). So the
+  room ships with a mini HuCard I wrote from scratch for it: catch
+  the falling stars with your ship, left/right to move, RUN or I to
+  start, three misses and it's over.
+- License: MIT. License text in
+  `docs/roms/licenses/star-catcher-LICENSE.txt`; the full source is
+  the generator script `docs/roms/licenses/star-catcher-source.py`
+  (a tiny HuC6280 assembler subset plus the game — run it and it
+  emits the exact ROM below).
+- File: `docs/roms/star-catcher.pce` (32 KB HuCard)
+  sha256 `3c17c19040f322d769e3c8aaf2dcaa40cbb728cd4bedd3fa88a8b0e41a9a2813`
+
+## TurboGrafx room — link cards (not hosted here)
+
+### Santatlantean — Aetherbyte
+- Coding and music by Andrew Darovich, artwork by Paul Weller. Free
+  to download from the maker; no redistribution license stated, so
+  not hosted here.
+- Maker's page: https://www.aetherbyte.com/aetherbyte-santatlantean_for_pc-engine_and_turbografx-16.html
+
+### Reflectron — Aetherbyte Studios
+- Free (name-your-price) from the maker; no redistribution license
+  stated, so not hosted here.
+- Maker's page: https://aetherbyte.itch.io/reflectron
+
+### Nantettatte Engine — Aetherbyte Studios
+- Made for the PC Engine 30th anniversary. Free (name-your-price)
+  from the maker; no redistribution license stated, so not hosted
+  here.
+- Maker's page: https://aetherbyte.itch.io/nantettatte-engine
+
+### Atlantean — Aetherbyte Studios
+- Paid game (the first new HuCard release in 20 years when it landed
+  in 2014), so not hosted here — buy the ROM from the maker.
+- Maker's page: https://aetherbyte.itch.io/atlantean
+
+### Shmoop & Sk1b: Yarn Patrol — damijin
+- Free .pce ROM from the maker; no redistribution license stated, so
+  not hosted here.
+- Maker's page: https://damijin.itch.io/yarn-patrol
+
 ## Emulators and art
 
 - **JSNES 3.1.0** (NES) by Ben Firshman and contributors, Apache License
@@ -470,9 +517,26 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
   - `fbneo.sdk.js` gains the same `setMuted()` method, for the same reason.
     Marked in the file header; the change is public in this repo, as the
     FBNeo license requires, under the same non-commercial terms.
+- **JSPCE** (TurboGrafx-16 / PC Engine) by yhzmr442, MIT License,
+  bundled byte-identical to upstream in `docs/vendor/jspce/`
+  (`PCE.js`, 83,647 bytes, ~14.8 KB gzipped; license text alongside).
+  Source: https://github.com/yhzmr442/jspce
+  It is lazy-loaded same-origin only when the TurboGrafx room plays a
+  game. Audit before bundling: the engine contains no localStorage,
+  IndexedDB, cookie, or network code, and its backup RAM is disabled
+  upstream, so nothing persists. No engine patch was needed — the
+  room's wrapper in `docs/app.js` replaces the engine's built-in
+  keyboard listeners with the arcade's unified keyboard/touch pad
+  (driving the engine's own button methods), follows its intended
+  display width per dot-clock mode, and mutes via its volume gain.
+  Scope, honestly: HuCard cartridges up to 1 MB. No CD-ROM² /
+  TurboGrafx-CD games (they need a System Card and disc image — no
+  BIOS is hosted or accepted here), no SuperGrafx, no Street
+  Fighter II'-style bank switching, and no save states (the SAVE /
+  LOAD buttons are disabled in that room rather than faked).
 - Background art (`docs/assets/backgrounds/`) is original generated pixel
   art created for this arcade — an era-themed lineup of generic hero
-  archetypes per room (lobby, NES, Game Boy, SNES, Genesis, GBA, Arcade), no franchise
+  archetypes per room (lobby, NES, Game Boy, SNES, Genesis, GBA, Arcade, TurboGrafx), no franchise
   characters. Animated WebP with a static frame for reduced-motion
   visitors; landscape compositions on wider screens and dedicated
   portrait compositions on phones; only the current room's background
@@ -482,7 +546,7 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
     bundled ROMs in their emulators — same licenses as the games.
   - NES link cards: original pixel-art illustrations created for this
     arcade, evoking each game's genre. Not screenshots, not makers' art.
-  - Game Boy/SNES/GBA/Genesis/Arcade link cards: typographic tiles created for this arcade.
+  - Game Boy/SNES/GBA/Genesis/Arcade/TurboGrafx link cards: typographic tiles created for this arcade.
     Not screenshots, not makers' art.
 
 - The in-browser patcher (`docs/patcher.js`) is an original implementation
@@ -493,5 +557,5 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
   in-tab only — it is not stored or offered as a download.
 
 Pocket Retro is a fan-made player and is not affiliated with Nintendo, Sega,
-SNK, or any console or arcade maker. Console names are used only to say which
+SNK, NEC, Konami, or any console or arcade maker. Console names are used only to say which
 cartridges each room plays.
