@@ -1781,6 +1781,41 @@ btnTheater.addEventListener('click', () => {
   btnTheater.blur();
 });
 
+/* ---------- NES room-entry intro (prototype, NES only) ----------
+   Entering the NES room: era art full-bleed, room name pops, then
+   TV/controls settle (~1.25s). Tap anywhere skips; reduced motion
+   never sees it; a drop-routed entry with a game loading skips it
+   so the game is ready immediately. Other rooms: no intro yet. */
+const roomIntro = $('roomIntro');
+let introTimer = null, introDoneTimer = null;
+function finishIntro() {
+  if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+  document.body.classList.remove('intro-playing');
+  if (roomIntro.hidden) return;
+  roomIntro.classList.remove('playing');
+  roomIntro.classList.add('done');
+  if (introDoneTimer) clearTimeout(introDoneTimer);
+  introDoneTimer = setTimeout(() => {
+    roomIntro.hidden = true;
+    roomIntro.classList.remove('done');
+  }, 170);
+}
+function playNesIntro() {
+  if (reducedMotion.matches) return;
+  if (introDoneTimer) { clearTimeout(introDoneTimer); introDoneTimer = null; }
+  roomIntro.hidden = false;
+  roomIntro.classList.remove('done', 'playing');
+  void roomIntro.offsetWidth; /* restart the CSS animation */
+  document.body.classList.add('intro-playing');
+  roomIntro.classList.add('playing');
+  if (introTimer) clearTimeout(introTimer);
+  introTimer = setTimeout(finishIntro, 1250);
+}
+roomIntro.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  finishIntro();
+});
+
 /* ---------- routing ---------- */
 function routeFromHash() {
   const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis|turbografx|atari|arcade)\/?$/);
@@ -1789,8 +1824,12 @@ function routeFromHash() {
 async function render() {
   const consoleId = routeFromHash();
   if (!consoleId) {
+    const fromRoom = !!currentConsole;
+    finishIntro();
     if (currentConsole) await destroyCurrent();
     currentConsole = null;
+    document.body.dataset.view = 'lobby';
+    document.body.classList.toggle('lobby-fade', fromRoom);
     setBackground('lobby');
     roomView.hidden = true;
     lobbyView.hidden = false;
@@ -1800,8 +1839,11 @@ async function render() {
     return;
   }
   const changed = currentConsole !== consoleId;
+  if (changed) finishIntro();
   if (changed && currentConsole) await destroyCurrent();
   currentConsole = consoleId;
+  document.body.dataset.view = consoleId;
+  document.body.classList.remove('lobby-fade');
   const cfg = CONSOLES[consoleId];
   setBackground(consoleId);
   lobbyView.hidden = true;
@@ -1838,6 +1880,12 @@ async function render() {
      Lobby return is untouched, so back restores lobby scroll. Runs
      before pendingFile so its smooth scrollIntoView still wins. */
   if (changed) window.scrollTo(0, 0);
+  /* NES intro prototype: play on entry (lobby door or direct load),
+     but not when a dropped cartridge is about to load. */
+  if (changed && consoleId === 'nes' &&
+      !(pendingFile && pendingFile.consoleId === consoleId)) {
+    playNesIntro();
+  }
   if (pendingFile && pendingFile.consoleId === consoleId) {
     const pf = pendingFile;
     pendingFile = null;
