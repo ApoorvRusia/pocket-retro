@@ -1134,7 +1134,7 @@ function renderShelf(consoleId) {
     const art = g.img
       ? '<img class="card-img" alt="" loading="lazy" width="256" height="192">'
       : '<span class="card-tile"></span>';
-    card.innerHTML = '<span class="cart-top"></span>' + art +
+    card.innerHTML = art +
       '<span class="card-title"></span><span class="card-meta"></span>' +
       '<span class="badge' + (g.type === 'play' ? '' : ' link') + '">' +
       (g.type === 'play' ? '▶ PLAY' : 'GET IT ↗') + '</span>';
