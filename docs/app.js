@@ -910,7 +910,14 @@ function touchPress(btn, down) {
 /* D-pad is 4-way by default; the D-PAD toggle switches to 8-way, where
    the corner zones send both directions from one touch (diagonal aim
    in run-and-gun games). The choice is the only thing this page
-   stores, and only once the visitor toggles it. */
+   stores, and only once the visitor toggles it.
+   NES and Game Boy rooms (same A/B pad) additionally get the pentagon
+   D-pad approved in Pocket NES (PR #25/#26 there): the four cardinal
+   buttons keep their full cell and stretch inward as pentagons
+   meeting at the center point — no dead center square — so the thumb
+   slides between directions without lifting, plus A/B slide-to-press
+   (PR #23/#24 there). Other rooms keep the plain grid pad and
+   tap buttons until their individual turns. */
 let dpad8 = false;
 try { dpad8 = localStorage.getItem('pocket-retro-dpad') === '8'; } catch (e) {}
 /* Held-direction refcounts: a corner and its cardinal can overlap
@@ -949,6 +956,160 @@ function bindTouch(el, btn) {
   el.addEventListener('pointercancel', off);
   el.addEventListener('contextmenu', (e) => e.preventDefault());
 }
+/* Pentagon pad (NES/Game Boy): button zone for a point on the pad,
+   hit-tested against the same polygons the CSS clip-paths draw
+   (normalized 0..1 coordinates): corner squares are the diagonals
+   (8-way only; inactive in 4-way, as in the original grid), each
+   cardinal is its outer cell plus a triangular point reaching the
+   exact center, so the four cardinals tile the middle cell with no
+   dead zone. Returns e.g. 'UP' or 'UP+RIGHT', or null off the pad /
+   on an inactive corner. */
+const DPAD_ZONES = [
+  ['UP+LEFT',    [[0,0],[1/3,0],[1/3,1/3],[0,1/3]]],
+  ['UP+RIGHT',   [[2/3,0],[1,0],[1,1/3],[2/3,1/3]]],
+  ['DOWN+LEFT',  [[0,2/3],[1/3,2/3],[1/3,1],[0,1]]],
+  ['DOWN+RIGHT', [[2/3,2/3],[1,2/3],[1,1],[2/3,1]]],
+  ['UP',    [[1/3,0],[2/3,0],[2/3,1/3],[1/2,1/2],[1/3,1/3]]],
+  ['DOWN',  [[1/3,1],[2/3,1],[2/3,2/3],[1/2,1/2],[1/3,2/3]]],
+  ['LEFT',  [[0,1/3],[1/3,1/3],[1/2,1/2],[1/3,2/3],[0,2/3]]],
+  ['RIGHT', [[1,1/3],[2/3,1/3],[1/2,1/2],[2/3,2/3],[1,2/3]]]
+];
+function pointInPolygon(u, v, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if ((yi > v) !== (yj > v) &&
+        u < (xj - xi) * (v - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const dpadPointers = new Map(); /* pointerId -> {btn, x, y} on the pad */
+const abPointers = new Map(); /* pointerId -> btn or null */
+function dpadZoneAt(dpadEl, x, y) {
+  const r = dpadEl.getBoundingClientRect();
+  const u = (x - r.left) / r.width, v = (y - r.top) / r.height;
+  if (u < 0 || u > 1 || v < 0 || v > 1) return null;
+  for (const zone of DPAD_ZONES) {
+    if (zone[0].indexOf('+') > 0 && !dpad8) continue; /* inactive corner */
+    if (pointInPolygon(u, v, zone[1])) return zone[0];
+  }
+  /* Exactly on a shared boundary (incl. the center point): resolve to
+     the nearest cardinal by dominant axis from the center. */
+  if (u < 1/3 || u > 2/3 || v < 1/3 || v > 2/3) return null;
+  const dx = u - 1/2, dy = v - 1/2;
+  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'RIGHT' : dx < 0 ? 'LEFT' : 'UP';
+  return dy > 0 ? 'DOWN' : 'UP';
+}
+function bindPentagonPad(dpadEl) {
+  const highlight = () => {
+    const active = {};
+    dpadPointers.forEach((p) => { if (p.btn) active[p.btn] = true; });
+    dpadEl.querySelectorAll('button').forEach((el) => {
+      el.classList.toggle('zone-active', !!active[el.getAttribute('data-btn')]);
+    });
+  };
+  const update = (id, x, y) => {
+    const p = dpadPointers.get(id);
+    if (!p) return;
+    p.x = x; p.y = y;
+    const btn = dpadZoneAt(dpadEl, x, y);
+    if (btn !== p.btn) {
+      /* Diff the parts so sliding diagonal -> cardinal (or back) never
+         drops the shared direction for a frame. */
+      const oldParts = p.btn ? p.btn.split('+') : [];
+      const newParts = btn ? btn.split('+') : [];
+      oldParts.forEach((part) => {
+        if (newParts.indexOf(part) < 0) touchSet(part, false);
+      });
+      newParts.forEach((part) => {
+        if (oldParts.indexOf(part) < 0) touchSet(part, true);
+      });
+      p.btn = btn;
+      highlight();
+    }
+  };
+  dpadEl._pentagonUpdate = update; /* toggle re-reads held thumbs */
+  dpadEl.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    try { dpadEl.setPointerCapture(e.pointerId); } catch (err) {}
+    dpadPointers.set(e.pointerId, {btn: null, x: e.clientX, y: e.clientY});
+    update(e.pointerId, e.clientX, e.clientY);
+  });
+  dpadEl.addEventListener('pointermove', (e) => {
+    if (dpadPointers.has(e.pointerId)) {
+      e.preventDefault();
+      update(e.pointerId, e.clientX, e.clientY);
+    }
+  });
+  const release = (e) => {
+    const p = dpadPointers.get(e.pointerId);
+    if (!p) return;
+    e.preventDefault();
+    if (p.btn) touchSet(p.btn, false);
+    dpadPointers.delete(e.pointerId);
+    highlight();
+  };
+  dpadEl.addEventListener('pointerup', release);
+  dpadEl.addEventListener('pointercancel', release);
+  dpadEl.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+/* A/B cluster slide-to-press (NES/Game Boy): same slide tracking as
+   the pad. A held thumb sliding from A onto B presses B and releases
+   A (unless another touch holds it — touchSet refcounts); sliding
+   off both releases, sliding back re-presses. Hit radius is a touch
+   wider than the button face so the diagonal handoff is direct, with
+   the nearer center winning. SELECT/START stay plain tap buttons. */
+function bindAbCluster(faceEl) {
+  const btnAt = (x, y) => {
+    let best = null, bestDist = Infinity;
+    faceEl.querySelectorAll('[data-btn]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= r.width * 0.58 && dist < bestDist) {
+        best = el.getAttribute('data-btn'); bestDist = dist;
+      }
+    });
+    return best;
+  };
+  const highlight = () => {
+    faceEl.querySelectorAll('[data-btn]').forEach((el) => {
+      el.classList.toggle('pressed', (touchHeld[el.getAttribute('data-btn')] || 0) > 0);
+    });
+  };
+  const update = (id, x, y) => {
+    if (!abPointers.has(id)) return;
+    const btn = btnAt(x, y), old = abPointers.get(id);
+    if (btn === old) return;
+    if (old) touchSet(old, false);
+    if (btn) touchSet(btn, true);
+    abPointers.set(id, btn);
+    highlight();
+  };
+  faceEl.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    try { faceEl.setPointerCapture(e.pointerId); } catch (err) {}
+    abPointers.set(e.pointerId, null);
+    update(e.pointerId, e.clientX, e.clientY);
+  });
+  faceEl.addEventListener('pointermove', (e) => {
+    if (abPointers.has(e.pointerId)) {
+      e.preventDefault();
+      update(e.pointerId, e.clientX, e.clientY);
+    }
+  });
+  const release = (e) => {
+    if (!abPointers.has(e.pointerId)) return;
+    e.preventDefault();
+    const btn = abPointers.get(e.pointerId);
+    if (btn) touchSet(btn, false);
+    abPointers.delete(e.pointerId);
+    highlight();
+  };
+  faceEl.addEventListener('pointerup', release);
+  faceEl.addEventListener('pointercancel', release);
+  faceEl.addEventListener('contextmenu', (e) => e.preventDefault());
+}
 function renderTouch(consoleId) {
   const cfg = TOUCH[consoleId];
   const shoulderRow = $('shoulderRow');
@@ -960,16 +1121,32 @@ function renderTouch(consoleId) {
     shoulderRow.appendChild(btn);
   });
   const pad = $('touchPad');
+  /* NES/Game Boy: pentagon pad (cardinals meeting at the center,
+     corner diagonals in 8-way) + A/B slide-to-press. */
+  const pentagon = consoleId === 'nes' || consoleId === 'gameboy';
+  dpadPointers.clear();
+  abPointers.clear();
   pad.innerHTML =
-    '<div class="dpad' + (dpad8 ? ' dpad8' : '') + '">' +
-    '<button class="diag ul" data-btn="UP+LEFT" aria-label="Up-left diagonal">↖</button>' +
-    '<button class="up" data-btn="UP" aria-label="Up">▲</button>' +
-    '<button class="diag ur" data-btn="UP+RIGHT" aria-label="Up-right diagonal">↗</button>' +
-    '<button class="left" data-btn="LEFT" aria-label="Left">◀</button><span class="mid"></span>' +
-    '<button class="right" data-btn="RIGHT" aria-label="Right">▶</button>' +
-    '<button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal">↙</button>' +
-    '<button class="down" data-btn="DOWN" aria-label="Down">▼</button>' +
-    '<button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal">↘</button></div>' +
+    (pentagon
+      ? '<div class="dpad pentagon' + (dpad8 ? ' dpad8' : '') + '">' +
+        '<button class="diag ul" data-btn="UP+LEFT" aria-label="Up-left diagonal"><span>↖</span></button>' +
+        '<button class="up" data-btn="UP" aria-label="Up"><span>▲</span></button>' +
+        '<button class="diag ur" data-btn="UP+RIGHT" aria-label="Up-right diagonal"><span>↗</span></button>' +
+        '<button class="left" data-btn="LEFT" aria-label="Left"><span>◀</span></button>' +
+        '<button class="right" data-btn="RIGHT" aria-label="Right"><span>▶</span></button>' +
+        '<button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal"><span>↙</span></button>' +
+        '<button class="down" data-btn="DOWN" aria-label="Down"><span>▼</span></button>' +
+        '<button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal"><span>↘</span></button>' +
+        '<svg class="pad-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0V100L150 150L200 100V0M100 300V200L150 150L200 200V300M0 100H100L150 150L100 200H0M300 100H200L150 150L200 200H300"/><circle cx="150" cy="150" r="4"/></svg></div>'
+      : '<div class="dpad' + (dpad8 ? ' dpad8' : '') + '">' +
+        '<button class="diag ul" data-btn="UP+LEFT" aria-label="Up-left diagonal">↖</button>' +
+        '<button class="up" data-btn="UP" aria-label="Up">▲</button>' +
+        '<button class="diag ur" data-btn="UP+RIGHT" aria-label="Up-right diagonal">↗</button>' +
+        '<button class="left" data-btn="LEFT" aria-label="Left">◀</button><span class="mid"></span>' +
+        '<button class="right" data-btn="RIGHT" aria-label="Right">▶</button>' +
+        '<button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal">↙</button>' +
+        '<button class="down" data-btn="DOWN" aria-label="Down">▼</button>' +
+        '<button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal">↘</button></div>') +
     '<div class="sys">' + cfg.sys.map((b) =>
       '<button data-btn="' + b + '">' + b + '</button>').join('') +
     '<button class="dpad-toggle" type="button" aria-pressed="' + dpad8 + '"' +
@@ -983,6 +1160,11 @@ function renderTouch(consoleId) {
     pad.querySelector('.dpad').classList.toggle('dpad8', dpad8);
     toggle.textContent = 'D-PAD ' + (dpad8 ? '8-WAY' : '4-WAY');
     toggle.setAttribute('aria-pressed', String(dpad8));
+    /* A thumb already on the pentagon pad re-reads its zone. */
+    const dpadEl = pad.querySelector('.dpad');
+    if (dpadEl._pentagonUpdate) {
+      dpadPointers.forEach((p, id) => dpadEl._pentagonUpdate(id, p.x, p.y));
+    }
     toggle.blur();
   });
   const face = pad.querySelector('.face');
@@ -993,7 +1175,13 @@ function renderTouch(consoleId) {
     btn.setAttribute('aria-label', label + ' button');
     face.appendChild(btn);
   });
-  pad.querySelectorAll('[data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
+  if (pentagon) {
+    bindPentagonPad(pad.querySelector('.dpad'));
+    bindAbCluster(face);
+    pad.querySelectorAll('.sys [data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
+  } else {
+    pad.querySelectorAll('[data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
+  }
 }
 
 /* ---------- keyboard (NES room; WASM engines listen themselves) ---------- */
