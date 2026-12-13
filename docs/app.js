@@ -381,6 +381,9 @@ function updateButtons() {
   btnLoad.disabled = !active || !hasSave;
   btnPause.textContent = paused ? '▶ RESUME' : '❚❚ PAUSE';
   btnMute.textContent = muted ? '🔇 MUTED' : '🔊 SOUND';
+  /* short labels for the compact fullscreen chrome row (NES/Game Boy) */
+  btnPause.dataset.short = paused ? '▶' : '❚❚';
+  btnMute.dataset.short = muted ? '🔇' : '🔊';
 }
 
 /* ---------- NES engine (JSNES) ---------- */
@@ -1078,6 +1081,7 @@ function isFullscreen() { return !!(document.fullscreenElement || document.webki
 function updateFullBtn() {
   const on = isFullscreen() || playCol.classList.contains('maximized');
   btnFull.textContent = on ? '⛶ EXIT FULL' : '⛶ FULL SCREEN';
+  btnFull.dataset.short = on ? '⛶ EXIT' : '⛶ FULL';
 }
 btnFull.addEventListener('click', () => {
   if (playCol.classList.contains('maximized')) {
@@ -1148,6 +1152,7 @@ async function render() {
   $('shelfTitle').textContent = cfg.shelfTitle || ('★ THE ' + cfg.name + ' SHELF — FREE HOMEBREW');
   $('shelfSub').textContent = cfg.shelfSub;
   $('controlsHelp').innerHTML = cfg.help;
+  playCol.dataset.room = consoleId;
   screenEl.className = 'screen' + (consoleId === 'gba' ? ' gba' : consoleId === 'gameboy' ? ' gameboy' : consoleId === 'arcade' ? ' arcade' : '');
   if (changed || !$('shelf').children.length) {
     renderShelf(consoleId);
