@@ -984,7 +984,7 @@ function pointInPolygon(u, v, poly) {
   return inside;
 }
 const dpadPointers = new Map(); /* pointerId -> {btn, x, y} on the pad */
-const abPointers = new Map(); /* pointerId -> btn or null */
+const abPointers = new Map(); /* pointerId -> [btn, ...] on the A/B cluster */
 function dpadZoneAt(dpadEl, x, y) {
   const r = dpadEl.getBoundingClientRect();
   const u = (x - r.left) / r.width, v = (y - r.top) / r.height;
@@ -1058,38 +1058,53 @@ function bindPentagonPad(dpadEl) {
    A (unless another touch holds it — touchSet refcounts); sliding
    off both releases, sliding back re-presses. Hit radius is a touch
    wider than the button face so the diagonal handoff is direct, with
-   the nearer center winning. SELECT/START stay plain tap buttons. */
+   the nearer center winning. SELECT/START stay plain tap buttons.
+   Bridge zone (approved in Pocket NES, PR #27/#28 there): the band
+   between the faces where the thumb is within AB_BRIDGE_R diameters
+   of BOTH centers presses A and B together — one thumb holds B
+   firing, rolls into the bridge to add A (jump), rolls back to
+   release A only. Pure aim at a button center is well outside the
+   other button's bridge radius, so no accidental doubles. */
+const AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters */
 function bindAbCluster(faceEl) {
-  const btnAt = (x, y) => {
+  const btnsAt = (x, y) => {
+    const hits = [];
     let best = null, bestDist = Infinity;
     faceEl.querySelectorAll('[data-btn]').forEach((el) => {
       const r = el.getBoundingClientRect();
       const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
       const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= r.width * AB_BRIDGE_R) hits.push(el.getAttribute('data-btn'));
       if (dist <= r.width * 0.58 && dist < bestDist) {
         best = el.getAttribute('data-btn'); bestDist = dist;
       }
     });
-    return best;
+    if (hits.length > 1) return hits; /* bridge: both buttons */
+    return best ? [best] : [];
   };
   const highlight = () => {
     faceEl.querySelectorAll('[data-btn]').forEach((el) => {
       el.classList.toggle('pressed', (touchHeld[el.getAttribute('data-btn')] || 0) > 0);
     });
+    const bridge = faceEl.querySelector('.ab-bridge');
+    if (bridge) {
+      let active = false;
+      abPointers.forEach((btns) => { if (btns.length > 1) active = true; });
+      bridge.classList.toggle('active', active);
+    }
   };
   const update = (id, x, y) => {
     if (!abPointers.has(id)) return;
-    const btn = btnAt(x, y), old = abPointers.get(id);
-    if (btn === old) return;
-    if (old) touchSet(old, false);
-    if (btn) touchSet(btn, true);
-    abPointers.set(id, btn);
+    const btns = btnsAt(x, y), old = abPointers.get(id);
+    old.forEach((b) => { if (btns.indexOf(b) < 0) touchSet(b, false); });
+    btns.forEach((b) => { if (old.indexOf(b) < 0) touchSet(b, true); });
+    abPointers.set(id, btns);
     highlight();
   };
   faceEl.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     try { faceEl.setPointerCapture(e.pointerId); } catch (err) {}
-    abPointers.set(e.pointerId, null);
+    abPointers.set(e.pointerId, []);
     update(e.pointerId, e.clientX, e.clientY);
   });
   faceEl.addEventListener('pointermove', (e) => {
@@ -1101,8 +1116,7 @@ function bindAbCluster(faceEl) {
   const release = (e) => {
     if (!abPointers.has(e.pointerId)) return;
     e.preventDefault();
-    const btn = abPointers.get(e.pointerId);
-    if (btn) touchSet(btn, false);
+    abPointers.get(e.pointerId).forEach((b) => touchSet(b, false));
     abPointers.delete(e.pointerId);
     highlight();
   };
@@ -1176,6 +1190,12 @@ function renderTouch(consoleId) {
     face.appendChild(btn);
   });
   if (pentagon) {
+    /* Bridge hint in the gap between the A/B faces. */
+    const pill = document.createElement('span');
+    pill.className = 'ab-bridge';
+    pill.setAttribute('aria-hidden', 'true');
+    pill.textContent = 'A+B';
+    face.appendChild(pill);
     bindPentagonPad(pad.querySelector('.dpad'));
     bindAbCluster(face);
     pad.querySelectorAll('.sys [data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
