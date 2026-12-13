@@ -426,20 +426,37 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 @media(pointer:coarse) and (orientation:portrait){
  /* Screen pushed up about halfway toward the top in portrait
     fullscreen: negative top margin and equal positive bottom margin
-    cancel in the centered column, so only the TV moves. The
-    SELECT/START/D-PAD row rides at the top of the touch block, in
-    the gap under the screen. Shift = centered top offset minus the
-    room's top margin (NES 92px, Game Boy 76px for its taller 10:9
-    picture), clamped at 0 on short screens. TV height = picture
-    height + 64 (slim bezel + chrome row); picture height is
-    (width-16)/--arw, capped by the width rule above; column extras
-    are the 10px touch margin + 226px touch height (44px sys row +
-    14px row gap + 168px pad). */
+    cancel in the centered column, so only the TV moves. Shift =
+    centered top offset minus the room's top margin (NES 92px,
+    Game Boy 76px for its taller 10:9 picture), clamped at 0 on
+    short screens. TV height = picture height + 64 (slim bezel +
+    chrome row); picture height is (width-16)/--arw, capped by the
+    width rule above; column extras are the 10px touch margin +
+    226px touch height (44px sys row + 14px row gap + 168px pad).
+    --tv-up is defined on the column so the sys row can read it. */
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]){
+  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 236px)/2 - var(--tv-top,92px)))}
  #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv,
  #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv,
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv{
-  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 236px)/2 - var(--tv-top,92px)));
   margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
+ /* SELECT/START/D-PAD row hugs the screen (Apoorv's spacing tweak,
+    Pocket NES first): pulled up out of the gap so it sits ~10px
+    under the TV chrome, leaving a clear gap between that row and
+    the play controls below, whose positions don't move (equal
+    bottom margin cancels in the touch block). The pull is capped
+    by --tv-up, the slack the halfway screen created, so on short
+    screens where the row already hugs the TV it doesn't move and
+    never overlaps the chrome. Fullscreen only: in the normal page
+    the status line sits in that space. SNES has its own rule
+    below (its row already hugs; there the gaps redistribute). */
+ #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .touch .sys,
+ #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .touch .sys,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .touch .sys{
+  margin-top:calc(-1*min(64px,var(--tv-up)));
+  margin-bottom:min(64px,var(--tv-up))}
 }
 
 /* Button highlighter pop — NES, Game Boy, and SNES rooms (approved in
@@ -570,7 +587,16 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     toward the center (72px faces, wider center spacing, gaps
     between buttons) using the bottom art margin. */
  #playCol[data-room="snes"] .touch{row-gap:10px}
- #playCol[data-room="snes"] .touch .sys{flex-wrap:wrap;gap:8px 10px}
+ /* Spacing tweak (Apoorv): SELECT row closest to the screen, then
+    a clear gap, then the L/R row, then the play controls. The
+    SELECT row already hugged the TV (~13px), so the slack
+    redistributes: row pulled up ~3px (capped by --tv-up in
+    fullscreen so it never overlaps the chrome; 3px in the normal
+    page), SELECT->L/R gap 8px -> 13px, margins net to zero so
+    the pad/diamond positions don't move. */
+ #playCol[data-room="snes"] .touch .sys{flex-wrap:wrap;gap:13px 10px;
+  margin-top:calc(-1*min(3px,var(--tv-up,3px)));
+  margin-bottom:calc(min(3px,var(--tv-up,3px)) - 5px)}
  #playCol[data-room="snes"] .touch .sys button{min-height:40px}
  #playCol[data-room="snes"] .touch .sys [data-btn="SELECT"]{order:1;flex:1 1 30%}
  #playCol[data-room="snes"] .touch .sys [data-btn="START"]{order:2;flex:1 1 30%}
@@ -582,13 +608,16 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   --fd:min(72px,18.5vw);--fx:calc(var(--fd)*.778);--fy:calc(var(--fd)*.875)}
  #playCol[data-room="snes"] .touch .face .bridge-yb{left:34.8%;top:66.3%}
  #playCol[data-room="snes"] .touch .face .bridge-ab{left:65.2%;top:66.3%}
- /* Touch block is 92px sys rows (40 + 8 + 44) + 10px gap + 198px
-    diamond = 300px, so column extras are 310px — with this
-    correction the TV lands at the same 92px top as NES and the
-    SELECT row sits just below the screen like NES. */
- #playCol[data-room="snes"]:fullscreen .tv,
- #playCol[data-room="snes"]:-webkit-full-screen .tv,
- #playCol.maximized[data-room="snes"] .tv{
+ /* Touch block nets 300px: sys rows 40 + 13 + 44 = 97px with
+    margins netting -5px, + 10px gap + 198px diamond, so column
+    extras are 310px — with this correction the TV lands at the
+    same 92px top as NES and the SELECT row sits just below the
+    screen like NES. Defined on the column (overriding the
+    generic formula) so the sys row's spacing rule above can
+    read it. */
+ #playCol[data-room="snes"]:fullscreen,
+ #playCol[data-room="snes"]:-webkit-full-screen,
+ #playCol.maximized[data-room="snes"]{
   --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 310px)/2 - 92px))}
 }
 @media(pointer:coarse) and (orientation:landscape){
