@@ -442,21 +442,24 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
  #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv,
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv{
   margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
- /* SELECT/START/D-PAD row hugs the screen (Apoorv's spacing tweak,
-    Pocket NES first): pulled up out of the gap so it sits ~10px
-    under the TV chrome, leaving a clear gap between that row and
-    the play controls below, whose positions don't move (equal
-    bottom margin cancels in the touch block). The pull is capped
-    by --tv-up, the slack the halfway screen created, so on short
-    screens where the row already hugs the TV it doesn't move and
-    never overlaps the chrome. Fullscreen only: in the normal page
+ /* SELECT/START/D-PAD row hugs the screen at a FIXED 10px gap
+    (Apoorv: the row is rarely touched mid-game, so it parks right
+    under the TV with a clear moat below it — no accidental
+    SELECT/START taps). The touch block sits --tv-up + 10px below
+    the TV's visual bottom (TV bottom margin + touch margin), so
+    pulling the row up by the full --tv-up lands it exactly 10px
+    under the chrome at ANY viewport height: tall phones put the
+    extra space into the moat below the row, short screens
+    (--tv-up = 0) shrink the moat first and keep the hug. Equal
+    bottom margin cancels in the touch block, so play controls
+    don't move or shrink. Fullscreen only: in the normal page
     the status line sits in that space. SNES has its own rule
-    below (its row already hugs; there the gaps redistribute). */
+    below (its L/R row shares the sys block). */
  #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .touch .sys,
  #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .touch .sys,
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .touch .sys{
-  margin-top:calc(-1*min(64px,var(--tv-up)));
-  margin-bottom:min(64px,var(--tv-up))}
+  margin-top:calc(-1*var(--tv-up));
+  margin-bottom:var(--tv-up)}
 }
 
 /* Button highlighter pop — NES, Game Boy, and SNES rooms (approved in
@@ -597,6 +600,22 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
  #playCol[data-room="snes"] .touch .sys{flex-wrap:wrap;gap:13px 10px;
   margin-top:calc(-1*min(3px,var(--tv-up,3px)));
   margin-bottom:calc(min(3px,var(--tv-up,3px)) - 5px)}
+ /* Fixed 10px hug in fullscreen at ANY viewport height (Apoorv's
+    Pixel screenshots: on his tall phone the SNES row floated with
+    far more air above it than Game Boy's, because this sys block
+    — SELECT row + L/R row together — only pulled up 3px while
+    the touch block sits --tv-up + 10px under the TV). The L/R
+    row must stay put, so only the first-row buttons translate:
+    up by the slack beyond the 3px already pulled, landing them
+    exactly 10px under the chrome; the extra tall-screen space
+    becomes moat between the SELECT row and L/R (no accidental
+    SELECT/START taps), and on short screens the moat shrinks
+    first while the hug stays. Transform only — no layout shift,
+    pad/diamond/L/R positions and sizes untouched. */
+ #playCol[data-room="snes"]:fullscreen .touch .sys :is([data-btn="SELECT"],[data-btn="START"],.dpad-toggle),
+ #playCol[data-room="snes"]:-webkit-full-screen .touch .sys :is([data-btn="SELECT"],[data-btn="START"],.dpad-toggle),
+ #playCol.maximized[data-room="snes"] .touch .sys :is([data-btn="SELECT"],[data-btn="START"],.dpad-toggle){
+  transform:translateY(calc(-1*max(0px,var(--tv-up) - 3px)))}
  #playCol[data-room="snes"] .touch .sys button{min-height:40px}
  #playCol[data-room="snes"] .touch .sys [data-btn="SELECT"]{order:1;flex:1 1 30%}
  #playCol[data-room="snes"] .touch .sys [data-btn="START"]{order:2;flex:1 1 30%}
@@ -606,6 +625,15 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
  #playCol[data-room="snes"] .touch .sys [data-btn="R"]{order:5;margin-left:auto}
  #playCol[data-room="snes"] .touch .face{
   --fd:min(72px,18.5vw);--fx:calc(var(--fd)*.778);--fy:calc(var(--fd)*.875)}
+ /* Narrow phones (<=380px): pad + diamond + gaps overflow the
+    padded row by a few px and the diamond wraps below the pad,
+    clipping in short fullscreen. Trim side padding only —
+    control sizes unchanged. */
+ @media(max-width:380px){
+  #playCol[data-room="snes"]:fullscreen .touch,
+  #playCol[data-room="snes"]:-webkit-full-screen .touch,
+  #playCol.maximized[data-room="snes"] .touch{padding:0 8px}
+ }
  #playCol[data-room="snes"] .touch .face .bridge-yb{left:34.8%;top:66.3%}
  #playCol[data-room="snes"] .touch .face .bridge-ab{left:65.2%;top:66.3%}
  /* Touch block nets 300px: sys rows 40 + 13 + 44 = 97px with
