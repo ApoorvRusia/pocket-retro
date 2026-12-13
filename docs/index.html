@@ -11,7 +11,8 @@
 :root{--ink:#fff;--dim:#c9d4ff;--red:#e60012;--gold:#ffd32a;--green:#7bed9f;--accent:#e60012}
 body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);
  min-height:100vh;overflow-x:hidden;background:#070b2a}
-.bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;opacity:0;transition:opacity .4s ease}
+.bg.loaded{opacity:1}
 .bg.pixel{image-rendering:pixelated}
 .veil{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,6,28,.52) 0%,rgba(4,6,28,.24) 34%,rgba(4,6,28,.12) 62%,rgba(4,6,28,.52) 100%)}
 .art-window{display:none}
@@ -724,9 +725,12 @@ body[data-view="nes"] .tag{display:none}
 }
 .room-intro{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
- background:linear-gradient(180deg,rgba(4,6,28,.34) 0%,rgba(4,6,28,.10) 34%,rgba(4,6,28,.08) 62%,rgba(4,6,28,.40) 100%),
-  var(--room-bg,none) center/cover no-repeat,#070b2a;
- opacity:0;pointer-events:none}
+ background:#070b2a;opacity:0;pointer-events:none;overflow:hidden}
+.intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ object-position:center;image-rendering:pixelated}
+.room-intro::before{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(4,6,28,.34) 0%,rgba(4,6,28,.10) 34%,rgba(4,6,28,.08) 62%,rgba(4,6,28,.40) 100%)}
+.intro-name,.intro-coin{position:relative}
 .room-intro.playing{pointer-events:auto;animation:introVeil 1.25s ease both}
 .room-intro.done{pointer-events:auto;opacity:0;transition:opacity .15s ease}
 .intro-name{font-size:clamp(44px,11vw,96px);font-weight:900;letter-spacing:5px;line-height:1.05;
@@ -762,6 +766,7 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
 <img class="bg" id="bgImg" alt="" aria-hidden="true">
 <div class="veil" aria-hidden="true"></div>
 <div class="room-intro" id="roomIntro" aria-hidden="true" hidden>
+  <img class="intro-bg" id="introImg" alt="" aria-hidden="true">
   <div class="intro-name">NES ROOM</div>
   <div class="intro-coin">INSERT COIN</div>
 </div>
@@ -911,6 +916,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=15"></script>
+<script type="module" src="app.js?v=16"></script>
 </body>
 </html>
