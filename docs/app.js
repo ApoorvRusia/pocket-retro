@@ -904,9 +904,42 @@ function touchPress(btn, down) {
   window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup',
     { code, key: code, bubbles: true, cancelable: true }));
 }
+/* D-pad is 4-way by default; the D-PAD toggle switches to 8-way, where
+   the corner zones send both directions from one touch (diagonal aim
+   in run-and-gun games). The choice is the only thing this page
+   stores, and only once the visitor toggles it. */
+let dpad8 = false;
+try { dpad8 = localStorage.getItem('pocket-retro-dpad') === '8'; } catch (e) {}
+/* Held-direction refcounts: a corner and its cardinal can overlap
+   (two thumbs), so a direction releases only when every holder lets go. */
+const touchHeld = {};
+function touchSet(btn, down) {
+  btn.split('+').forEach((part) => {
+    let n = (touchHeld[part] || 0) + (down ? 1 : -1);
+    if (n < 0) n = 0;
+    touchHeld[part] = n;
+    if (down && n === 1) touchPress(part, true);
+    if (!down && n === 0) touchPress(part, false);
+    const el = document.querySelector('#touchPad .dpad [data-btn="' + part + '"]');
+    if (el) el.classList.toggle('pressed', n > 0);
+  });
+}
 function bindTouch(el, btn) {
-  const on = (e) => { e.preventDefault(); touchPress(btn, true); };
-  const off = (e) => { e.preventDefault(); touchPress(btn, false); };
+  let held = false;
+  const on = (e) => {
+    e.preventDefault();
+    if (held) return;
+    held = true;
+    el.classList.add('pressed');
+    touchSet(btn, true);
+  };
+  const off = (e) => {
+    e.preventDefault();
+    if (!held) return;
+    held = false;
+    el.classList.remove('pressed');
+    touchSet(btn, false);
+  };
   el.addEventListener('pointerdown', on);
   el.addEventListener('pointerup', off);
   el.addEventListener('pointerleave', off);
@@ -925,14 +958,30 @@ function renderTouch(consoleId) {
   });
   const pad = $('touchPad');
   pad.innerHTML =
-    '<div class="dpad">' +
+    '<div class="dpad' + (dpad8 ? ' dpad8' : '') + '">' +
+    '<button class="diag ul" data-btn="UP+LEFT" aria-label="Up-left diagonal">↖</button>' +
     '<button class="up" data-btn="UP" aria-label="Up">▲</button>' +
+    '<button class="diag ur" data-btn="UP+RIGHT" aria-label="Up-right diagonal">↗</button>' +
     '<button class="left" data-btn="LEFT" aria-label="Left">◀</button><span class="mid"></span>' +
     '<button class="right" data-btn="RIGHT" aria-label="Right">▶</button>' +
-    '<button class="down" data-btn="DOWN" aria-label="Down">▼</button></div>' +
+    '<button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal">↙</button>' +
+    '<button class="down" data-btn="DOWN" aria-label="Down">▼</button>' +
+    '<button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal">↘</button></div>' +
     '<div class="sys">' + cfg.sys.map((b) =>
-      '<button data-btn="' + b + '">' + b + '</button>').join('') + '</div>' +
+      '<button data-btn="' + b + '">' + b + '</button>').join('') +
+    '<button class="dpad-toggle" type="button" aria-pressed="' + dpad8 + '"' +
+    ' title="8-way adds diagonal corner zones to the D-pad">D-PAD ' +
+    (dpad8 ? '8-WAY' : '4-WAY') + '</button></div>' +
     '<div class="face' + (cfg.faceClass ? ' ' + cfg.faceClass : '') + '"></div>';
+  const toggle = pad.querySelector('.dpad-toggle');
+  toggle.addEventListener('click', () => {
+    dpad8 = !dpad8;
+    try { localStorage.setItem('pocket-retro-dpad', dpad8 ? '8' : '4'); } catch (e) {}
+    pad.querySelector('.dpad').classList.toggle('dpad8', dpad8);
+    toggle.textContent = 'D-PAD ' + (dpad8 ? '8-WAY' : '4-WAY');
+    toggle.setAttribute('aria-pressed', String(dpad8));
+    toggle.blur();
+  });
   const face = pad.querySelector('.face');
   cfg.face.forEach(([label, cls]) => {
     const btn = document.createElement('button');
