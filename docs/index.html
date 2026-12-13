@@ -13,16 +13,18 @@ body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
  min-height:100vh;overflow-x:hidden;background:#070b2a}
 .bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
 .bg.pixel{image-rendering:pixelated}
-.veil{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,6,28,.9) 0%,rgba(4,6,28,.56) 34%,rgba(4,6,28,.38) 62%,rgba(4,6,28,.84) 100%)}
+.veil{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,6,28,.52) 0%,rgba(4,6,28,.24) 34%,rgba(4,6,28,.12) 62%,rgba(4,6,28,.52) 100%)}
 .art-window{display:none}
 /* Phones get dedicated portrait era art (composed top-to-bottom for a
-   tall screen) as the fixed background. The veil stays light so the
-   characters read around the content; panels carry their own backing. */
+   tall screen) as the fixed background. The veil is light (brightened
+   2026-12-12 across lobby + all rooms — the art was too dull) so the
+   characters pop around the content; panels, buttons and text carry
+   their own backing/shadows. */
 @media(max-width:640px){
  main{padding:14px 12px 48px}
  header{padding:22px 0 6px;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
  .bg{object-position:center center}
- .veil{background:linear-gradient(180deg,rgba(4,6,28,.62) 0%,rgba(4,6,28,.34) 30%,rgba(4,6,28,.3) 58%,rgba(4,6,28,.66) 100%)}
+ .veil{background:linear-gradient(180deg,rgba(4,6,28,.34) 0%,rgba(4,6,28,.14) 30%,rgba(4,6,28,.10) 58%,rgba(4,6,28,.38) 100%)}
  .panel,.credits{background:rgba(8,10,34,.84)}
  .door{box-shadow:0 14px 34px rgba(0,0,0,.5)}
  .door.nes{background:linear-gradient(160deg,rgba(230,0,18,.86),rgba(90,0,10,.9))}
@@ -44,7 +46,7 @@ body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
  .touch .face.face6 button{width:44px;height:44px}
 }
 main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:22px 20px 56px}
-header{text-align:center;padding:18px 0 8px}
+header{text-align:center;padding:18px 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
 .kicker{letter-spacing:6px;font-size:12px;color:var(--gold)}
 h1{font-size:clamp(42px,9vw,88px);letter-spacing:4px;line-height:1.02;margin:10px 0 6px;
  text-shadow:4px 4px 0 var(--accent),8px 8px 0 rgba(0,0,0,.55)}
@@ -71,7 +73,7 @@ h1 .accent{color:var(--gold)}
 .door.gameboy{background:linear-gradient(160deg,rgba(48,98,48,.94),rgba(15,56,15,.97))}
 .door.arcade{background:linear-gradient(160deg,rgba(255,0,128,.92),rgba(43,0,84,.97));border-color:rgba(0,229,255,.65);box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 24px rgba(0,229,255,.25),0 0 18px rgba(255,0,128,.45)}
 .door.gameboy .era{color:#cfe08a}
-.coming{margin-top:18px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:2px;line-height:1.9}
+.coming{margin-top:18px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:2px;line-height:1.9;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .coming b{color:#fff}
 .backbar{display:flex;align-items:center;gap:14px;margin-top:22px}
 .back{font:inherit;font-size:12px;letter-spacing:2px;color:var(--ink);cursor:pointer;
@@ -110,7 +112,7 @@ h1 .accent{color:var(--gold)}
  background:#26262f;border:2px solid #454552;padding:5px 9px}
 .tv-btns button:hover:not(:disabled),.tv-btns button:focus-visible{border-color:var(--gold);outline:none}
 .tv-btns button:disabled{opacity:.4;cursor:default}
-.status{min-height:20px;margin-top:10px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:.5px;line-height:1.6}
+.status{min-height:20px;margin-top:10px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:.5px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .status.error{color:#ff8f9d}
 .panel{background:rgba(8,10,34,.88);border:3px solid rgba(255,255,255,.25);padding:18px}
 .panel h2{font-size:15px;letter-spacing:4px;color:var(--gold);margin-bottom:6px}
@@ -140,7 +142,7 @@ h1 .accent{color:var(--gold)}
 .drop b{color:#fff}
 .drop.over{border-color:var(--gold);background:rgba(255,211,42,.14)}
 .controls{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--dim);font-size:12.5px}
-.controls span{background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.22);padding:7px 12px;letter-spacing:1px}
+.controls span{background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.22);padding:7px 12px;letter-spacing:1px}
 .controls b{color:#fff}
 .touch{display:none;margin-top:18px;justify-content:space-between;align-items:center;gap:12px;
  max-width:680px;margin-left:auto;margin-right:auto;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -187,10 +189,10 @@ h1 .accent{color:var(--gold)}
 .credits li{color:var(--dim);font-size:13px;line-height:1.7;padding:7px 0;border-top:1px solid rgba(255,255,255,.14)}
 .credits b{color:#fff}
 .credits a{color:#8ec5ff}
-.credits-short{margin-top:14px;text-align:center;color:var(--dim);font-size:12.5px;line-height:1.7}
+.credits-short{margin-top:14px;text-align:center;color:var(--dim);font-size:12.5px;line-height:1.7;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .credits-short b{color:#fff}
 .credits-short a{color:#8ec5ff}
-footer{text-align:center;color:var(--dim);font-size:12px;margin-top:30px;letter-spacing:1px;line-height:1.8}
+footer{text-align:center;color:var(--dim);font-size:12px;margin-top:30px;letter-spacing:1px;line-height:1.8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 footer a{color:#8ec5ff}
 body.theater .stage{grid-template-columns:1fr}
 body.theater .tv{max-width:980px;margin:0 auto}
@@ -202,7 +204,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    portrait on phones, landscape on wider screens, static frame under
    reduced motion — so fullscreen costs no extra download. */
 #playCol:fullscreen,#playCol:-webkit-full-screen,.maximized{
- background:linear-gradient(180deg,rgba(4,6,28,.72) 0%,rgba(4,6,28,.42) 34%,rgba(4,6,28,.38) 62%,rgba(4,6,28,.74) 100%),
+ background:linear-gradient(180deg,rgba(4,6,28,.40) 0%,rgba(4,6,28,.18) 34%,rgba(4,6,28,.14) 62%,rgba(4,6,28,.42) 100%),
   var(--room-bg,none) center/cover no-repeat,#04061c;
  display:flex;flex-direction:column;align-items:center;
  justify-content:center;padding:14px;overflow:auto}
@@ -227,7 +229,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    D-PAD toggle bottom-left. Aspect always kept (NES 4:3, Game Boy
    10:9) — no stretch, no crop, controls never overlay the game. */
 #playCol[data-room="nes"]{--arw:1.3333}
-#playCol[data-room="gameboy"]{--arw:1.1111;--tv-top:88px}
+#playCol[data-room="gameboy"]{--arw:1.1111;--tv-top:76px}
 @media(pointer:coarse){
  #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .status,
  #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .status,
@@ -272,7 +274,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
  #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv,
  #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv,
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv{
-  width:min(100%,calc((100dvh - 215px)*var(--arw) + 16px));min-width:0}
+  width:min(100%,calc((100dvh - 307px)*var(--arw) + 16px));min-width:0}
  #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .touch,
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .touch{padding:0 14px}
 }
@@ -422,20 +424,112 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 }
 @media(pointer:coarse) and (orientation:portrait){
  /* Screen pushed up about halfway toward the top in portrait
-    fullscreen, controls stay exactly where they were: negative top
-    margin and equal positive bottom margin cancel in the centered
-    column, so only the TV moves and the gap above the controls grows
-    by the shift. Shift = centered top offset minus a 92px top margin,
-    clamped at 0 on short screens. TV height = picture height + 64
-    (slim bezel + chrome row); picture height is (width-16)/--arw,
-    capped by the width rule above; column extras are the 10px touch
-    margin + 134px pad height. Game Boy's taller 10:9 picture shifts
-    less, keeping the gap balanced. */
+    fullscreen: negative top margin and equal positive bottom margin
+    cancel in the centered column, so only the TV moves. The
+    SELECT/START/D-PAD row rides at the top of the touch block, in
+    the gap under the screen. Shift = centered top offset minus the
+    room's top margin (NES 92px, Game Boy 76px for its taller 10:9
+    picture), clamped at 0 on short screens. TV height = picture
+    height + 64 (slim bezel + chrome row); picture height is
+    (width-16)/--arw, capped by the width rule above; column extras
+    are the 10px touch margin + 226px touch height (44px sys row +
+    14px row gap + 168px pad). */
  #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv,
  #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv,
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv{
-  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 215px)) + 64px) - 144px)/2 - var(--tv-top,92px)));
+  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 236px)/2 - var(--tv-top,92px)));
   margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
+}
+
+/* Button highlighter pop — NES and Game Boy rooms only (approved in
+   Pocket NES, PR #31/#32 there, after the brighter background):
+   bright outlines + a static outer glow with a dark separation ring,
+   so the controls stand off the vivid era art; pressed buttons flare
+   gold (A/B yellow highlight Apoorv specifically liked). Static glow
+   only — no pulsing, reduced-motion safe. Held rooms keep their
+   button styling until their individual passes. */
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button{
+ background:#2e2e3a;border-color:#9a9ab2;
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 9px rgba(255,255,255,.28)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button:hover:not(:disabled),
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button:focus-visible{
+ border-color:var(--gold);
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 13px rgba(255,211,42,.65)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button,
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .sys button{
+ background:rgba(20,20,32,.88);border-color:rgba(255,255,255,.9);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 14px rgba(255,255,255,.4),
+  inset 0 0 10px rgba(255,255,255,.14)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button{
+ background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 78%,#fff),rgba(90,20,60,.94) 72%);
+ border-color:rgba(255,225,228,.95);
+ text-shadow:0 0 7px rgba(255,255,255,.65),0 1px 4px rgba(0,0,0,.85);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px color-mix(in srgb,var(--accent) 70%,transparent),
+  inset 0 0 14px rgba(255,255,255,.22)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button:active,
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .sys button:active,
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .touch button.pressed{
+ background:var(--accent);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 22px rgba(255,211,42,.9),
+  inset 0 0 12px rgba(255,255,255,.3)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon{
+ background:rgba(20,20,32,.88);border-color:rgba(255,255,255,.9);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 16px rgba(255,255,255,.4),
+  inset 0 0 14px rgba(255,255,255,.1)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button{
+ background:rgba(255,255,255,.09)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button span{
+ text-shadow:0 0 6px rgba(255,255,255,.75),0 1px 4px rgba(0,0,0,.9)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag{
+ background:rgba(255,211,42,.07)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag span{
+ text-shadow:0 0 7px rgba(255,211,42,.9),0 1px 4px rgba(0,0,0,.9)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.pressed,
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.zone-active{
+ background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 72%,#fff),var(--accent) 75%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.pressed span,
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.zone-active span{
+ text-shadow:0 0 9px rgba(255,211,42,.95),0 1px 4px rgba(0,0,0,.9)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines{
+ filter:drop-shadow(0 0 3px rgba(255,255,255,.65))}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines path{
+ stroke:rgba(255,255,255,.85);stroke-width:2.5}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines circle{
+ fill:var(--gold)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .sys .dpad-toggle[aria-pressed="true"]{
+ background:var(--accent);border-color:var(--gold);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px rgba(255,211,42,.8),
+  inset 0 0 10px rgba(255,255,255,.2)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .ab-bridge{
+ border-color:rgba(255,255,255,.75);background:rgba(8,10,34,.72);
+ color:rgba(255,255,255,.9);
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 10px rgba(255,255,255,.35)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .ab-bridge.active{
+ border-color:var(--gold);color:var(--gold);background:rgba(140,0,18,.95);
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 16px rgba(255,200,60,.85)}
+/* Portrait big-controls layout — NES and Game Boy rooms only
+   (approved mockup in Pocket NES, PR #33/#34 there):
+   SELECT/START/D-PAD-toggle move into one row above the play
+   controls (in fullscreen that row sits in the gap under the
+   screen), freeing the middle column so the D-pad grows
+   132→168px and A/B 70→92px, with a bigger A+B bridge pill.
+   Fluid caps keep narrow phones from overflowing. Landscape
+   keeps its own split layout, untouched. */
+@media(pointer:coarse) and (orientation:portrait){
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch{flex-wrap:wrap;row-gap:14px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .sys{
+  order:-1;flex-direction:row;width:100%;gap:10px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .sys button{
+  flex:1;min-height:44px;padding:10px 6px;font-size:12px;
+  letter-spacing:1px;white-space:nowrap}
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .dpad.pentagon{
+  width:min(168px,44vw);height:min(168px,44vw)}
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .dpad.pentagon button span{font-size:21px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .dpad.pentagon .diag span{font-size:18px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .face{
+  --ab-d:min(92px,24vw);--ab-off:calc(var(--ab-d)*.815)}
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .face .ab-bridge{
+  padding:5px 13px;border-radius:15px;font-size:13px;border-width:2px}
 }
 </style>
 </head>
@@ -578,6 +672,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
