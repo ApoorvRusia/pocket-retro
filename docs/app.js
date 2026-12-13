@@ -1065,7 +1065,14 @@ function bindPentagonPad(dpadEl) {
    firing, rolls into the bridge to add A (jump), rolls back to
    release A only. Pure aim at a button center is well outside the
    other button's bridge radius, so no accidental doubles. */
-const AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters */
+const AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters (landscape) */
+const AB_BRIDGE_R_PORTRAIT = 0.78; /* wider bridge with the bigger portrait
+   cluster (Pocket NES PR #33/#34): pure center aim (other center 1.15d
+   away) and a 30% roll (0.81d) still don't trigger; A joins from ~32% */
+function abBridgeR() {
+  return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
+    ? AB_BRIDGE_R_PORTRAIT : AB_BRIDGE_R;
+}
 function bindAbCluster(faceEl) {
   const btnsAt = (x, y) => {
     const hits = [];
@@ -1074,7 +1081,7 @@ function bindAbCluster(faceEl) {
       const r = el.getBoundingClientRect();
       const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist <= r.width * AB_BRIDGE_R) hits.push(el.getAttribute('data-btn'));
+      if (dist <= r.width * abBridgeR()) hits.push(el.getAttribute('data-btn'));
       if (dist <= r.width * 0.58 && dist < bestDist) {
         best = el.getAttribute('data-btn'); bestDist = dist;
       }
