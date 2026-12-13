@@ -348,6 +348,67 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 @media(pointer:coarse) and (orientation:landscape){
  #playCol:is([data-room="nes"],[data-room="gameboy"]) .face{--ab-d:86px;--ab-off:70px}
 }
+/* Pentagon D-pad — NES and Game Boy rooms only (approved in Pocket
+   NES, PR #25/#26 there): the original 3x3 button grid, except the
+   four cardinal buttons stretch inward as pentagons meeting at the
+   center point — full-size buttons, no dead center square, thumb
+   slides between directions without lifting. Corner squares are the
+   diagonal buttons, live only in 8-way mode. app.js hit-tests the
+   same polygons the clip-paths draw; the inline SVG draws outlines.
+   Outer size matches the grid pad it replaces (156px, 132px phones).
+   A/B slide-to-press (Pocket NES PR #23/#24) needs no extra CSS —
+   the cluster tracking lives in app.js. */
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon{
+ position:relative;display:block;width:156px;height:156px;flex:none;
+ border-radius:18px;background:rgba(20,20,32,.85);
+ border:3px solid rgba(255,255,255,.4);overflow:hidden;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button{
+ position:absolute;inset:0;width:100%;height:100%;border:none;color:#fff;
+ background:rgba(255,255,255,.06);pointer-events:none}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button span{
+ position:absolute;transform:translate(-50%,-50%);font-size:17px;
+ text-shadow:0 1px 4px rgba(0,0,0,.9)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .up{
+ clip-path:polygon(33.333% 0,66.667% 0,66.667% 33.333%,50% 50%,33.333% 33.333%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .down{
+ clip-path:polygon(33.333% 100%,66.667% 100%,66.667% 66.667%,50% 50%,33.333% 66.667%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .left{
+ clip-path:polygon(0 33.333%,33.333% 33.333%,50% 50%,33.333% 66.667%,0 66.667%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .right{
+ clip-path:polygon(100% 33.333%,66.667% 33.333%,50% 50%,66.667% 66.667%,100% 66.667%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .up span{left:50%;top:16.7%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .down span{left:50%;top:83.3%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .left span{left:16.7%;top:50%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .right span{left:83.3%;top:50%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag{
+ visibility:hidden;background:rgba(255,255,255,.02);color:var(--gold)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag span{font-size:15px}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon.dpad8 .diag{visibility:visible}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ul{
+ clip-path:polygon(0 0,33.333% 0,33.333% 33.333%,0 33.333%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ur{
+ clip-path:polygon(66.667% 0,100% 0,100% 33.333%,66.667% 33.333%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dl{
+ clip-path:polygon(0 66.667%,33.333% 66.667%,33.333% 100%,0 100%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dr{
+ clip-path:polygon(66.667% 66.667%,100% 66.667%,100% 100%,66.667% 100%)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ul span{left:16.7%;top:16.7%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ur span{left:83.3%;top:16.7%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dr span{left:83.3%;top:83.3%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dl span{left:16.7%;top:83.3%}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.pressed,
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.zone-active{
+ background:var(--accent)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines path{
+ fill:none;stroke:rgba(255,255,255,.38);stroke-width:2}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines circle{
+ fill:rgba(255,255,255,.55)}
+@media(max-width:640px){
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon{width:132px;height:132px}
+}
 @media(pointer:coarse) and (orientation:portrait){
  /* Screen pushed up about halfway toward the top in portrait
     fullscreen, controls stay exactly where they were: negative top
@@ -506,6 +567,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
