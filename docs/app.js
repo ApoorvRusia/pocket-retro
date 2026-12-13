@@ -24,20 +24,71 @@ const btnSave = $('btnSave'), btnLoad = $('btnLoad');
    dedicated portrait composition, wider screens the landscape one — never
    both. Same-origin. */
 const bgImg = $('bgImg');
+const introImg = $('introImg');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phoneScreen = window.matchMedia('(max-width: 640px)');
-let bgRoom = null;
+/* Versioned asset URL: a stale/partial cached copy of the animated
+   art on a phone must not stick — bump with app.js cache-bust. */
+const BG_V = '?v=16';
+const bgUrl = (key) => 'assets/backgrounds/' + key + '.webp' + BG_V;
+let bgRoom = null, bgToken = 0;
+let bgReady = Promise.resolve(false);
+function loadBg(key) {
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.onload = () => {
+      (im.decode ? im.decode().catch(() => {}) : Promise.resolve())
+        .then(() => resolve(true));
+    };
+    im.onerror = () => resolve(false);
+    im.src = bgUrl(key);
+  });
+}
+/* Decode-before-swap: the visible background only changes once the
+   new art has actually loaded, so a slow or failed animated WebP
+   never leaves a broken-image icon or a solid page. If the animated
+   file fails, fall back to the static frame of the same room. */
 function setBackground(room) {
   const anim = !reducedMotion.matches;
   const key = room + (phoneScreen.matches ? '-phone' : '') + (anim ? '-anim' : '');
-  if (bgRoom === key) return;
+  if (bgRoom === key) return bgReady;
   bgRoom = key;
-  bgImg.classList.toggle('pixel', anim);
-  bgImg.src = 'assets/backgrounds/' + key + '.webp';
-  /* Fullscreen carries the same artwork (see #playCol:fullscreen in
-     index.html); same URL, so it reuses the already-loaded asset. */
-  document.documentElement.style.setProperty(
-    '--room-bg', 'url("assets/backgrounds/' + key + '.webp")');
+  const token = ++bgToken;
+  const staticKey = room + (phoneScreen.matches ? '-phone' : '');
+  const applyBg = (useKey) => {
+    bgImg.src = bgUrl(useKey);
+    bgImg.classList.toggle('pixel', useKey.endsWith('-anim'));
+    bgImg.classList.add('loaded');
+    /* Fullscreen + intro carry the same artwork; same URL, so
+       they reuse the already-loaded asset. */
+    document.documentElement.style.setProperty(
+      '--room-bg', 'url("' + bgUrl(useKey) + '")');
+    if (introImg) introImg.src = bgUrl(useKey);
+  };
+  bgReady = (async () => {
+    /* NES intro room: paint the fast static frame first so the
+       intro never plays over a blank page on a cold cache, then
+       swap the animated art in when it has decoded. */
+    if (anim && room === 'nes') {
+      const animLoad = loadBg(key);
+      if (await loadBg(staticKey)) {
+        if (token === bgToken) applyBg(staticKey);
+        animLoad.then((ok) => {
+          if (ok && token === bgToken) applyBg(key);
+        });
+        return true;
+      }
+      const ok = await animLoad;
+      if (ok && token === bgToken) applyBg(key);
+      return ok;
+    }
+    let useKey = key;
+    let ok = await loadBg(key);
+    if (!ok && anim) { useKey = staticKey; ok = await loadBg(staticKey); }
+    if (ok && token === bgToken) applyBg(useKey);
+    return ok;
+  })();
+  return bgReady;
 }
 for (const mq of [reducedMotion, phoneScreen]) {
   if (mq.addEventListener) {
@@ -1787,8 +1838,9 @@ btnTheater.addEventListener('click', () => {
    never sees it; a drop-routed entry with a game loading skips it
    so the game is ready immediately. Other rooms: no intro yet. */
 const roomIntro = $('roomIntro');
-let introTimer = null, introDoneTimer = null;
+let introTimer = null, introDoneTimer = null, introSeq = 0;
 function finishIntro() {
+  introSeq++; /* cancel a pending intro still waiting on art */
   if (introTimer) { clearTimeout(introTimer); introTimer = null; }
   document.body.classList.remove('intro-playing');
   if (roomIntro.hidden) return;
@@ -1800,8 +1852,19 @@ function finishIntro() {
     roomIntro.classList.remove('done');
   }, 170);
 }
-function playNesIntro() {
+async function playNesIntro() {
   if (reducedMotion.matches) return;
+  const seq = ++introSeq;
+  /* The art is the intro: don't start the clock until the
+     background has loaded/decoded (cap the wait so a slow network
+     never holds the room hostage). On a cold cache the animated
+     WebP can take longer than the whole 1.25s intro. */
+  await Promise.race([
+    bgReady,
+    new Promise((r) => setTimeout(r, 1200)),
+  ]);
+  if (seq !== introSeq || reducedMotion.matches) return;
+  if (document.body.dataset.view !== 'nes') return;
   if (introDoneTimer) { clearTimeout(introDoneTimer); introDoneTimer = null; }
   roomIntro.hidden = false;
   roomIntro.classList.remove('done', 'playing');
