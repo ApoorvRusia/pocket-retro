@@ -1833,6 +1833,11 @@ async function render() {
     setStatus(cfg.ready);
     updateButtons();
   }
+  /* Entering a room always lands at the top — without this the lobby
+     scroll position carries into the room (lower doors landed deeper).
+     Lobby return is untouched, so back restores lobby scroll. Runs
+     before pendingFile so its smooth scrollIntoView still wins. */
+  if (changed) window.scrollTo(0, 0);
   if (pendingFile && pendingFile.consoleId === consoleId) {
     const pf = pendingFile;
     pendingFile = null;
