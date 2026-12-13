@@ -227,7 +227,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    D-PAD toggle bottom-left. Aspect always kept (NES 4:3, Game Boy
    10:9) — no stretch, no crop, controls never overlay the game. */
 #playCol[data-room="nes"]{--arw:1.3333}
-#playCol[data-room="gameboy"]{--arw:1.1111}
+#playCol[data-room="gameboy"]{--arw:1.1111;--tv-top:88px}
 @media(pointer:coarse){
  #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .status,
  #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .status,
@@ -326,6 +326,44 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .sys button,
  #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .face{
   touch-action:none;user-select:none;-webkit-user-select:none}
+}
+/* Bigger diagonal A/B cluster + halfway screen position — NES and
+   Game Boy rooms only (same A/B pad; approved by Apoorv in Pocket NES,
+   PR #15/#16 and #19/#20 there). SNES/GBA/Genesis/Arcade keep their
+   pads until their individual turns. A/B: B lower-left, A upper-right,
+   centers ~1.15 diameters apart along the diagonal so one thumb rolls
+   between them and both can be held together; --ab-off is the x/y
+   offset between centers (1.15/√2 ≈ 0.81 diameters). Portrait phones
+   70px, landscape touch 86px (spare room on the right there). */
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face{--ab-d:80px;--ab-off:65px;
+ position:relative;flex:none;display:block;
+ width:calc(var(--ab-d) + var(--ab-off));height:calc(var(--ab-d) + var(--ab-off))}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button{position:absolute;
+ width:var(--ab-d);height:var(--ab-d);font-size:calc(var(--ab-d)*.3)}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .only-b{left:0;bottom:0}
+#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .only-a{right:0;top:0}
+@media(max-width:640px){
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .face{--ab-d:70px;--ab-off:57px}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ #playCol:is([data-room="nes"],[data-room="gameboy"]) .face{--ab-d:86px;--ab-off:70px}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ /* Screen pushed up about halfway toward the top in portrait
+    fullscreen, controls stay exactly where they were: negative top
+    margin and equal positive bottom margin cancel in the centered
+    column, so only the TV moves and the gap above the controls grows
+    by the shift. Shift = centered top offset minus a 92px top margin,
+    clamped at 0 on short screens. TV height = picture height + 64
+    (slim bezel + chrome row); picture height is (width-16)/--arw,
+    capped by the width rule above; column extras are the 10px touch
+    margin + 134px pad height. Game Boy's taller 10:9 picture shifts
+    less, keeping the gap balanced. */
+ #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv,
+ #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv{
+  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 215px)) + 64px) - 144px)/2 - var(--tv-top,92px)));
+  margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
 }
 </style>
 </head>
