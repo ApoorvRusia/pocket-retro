@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
 <title>Pocket Retro — retro homebrew arcade in your browser</title>
-<meta name="description" content="An arcade lobby of retro console rooms — NES, Game Boy, SNES, Game Boy Advance, Genesis and Arcade homebrew playable in your browser, or drop in your own cartridge. Nothing uploaded, nothing stored.">
+<meta name="description" content="An arcade lobby of retro console rooms — NES, Game Boy, SNES, Game Boy Advance, Genesis and Arcade homebrew playable in your browser, or drop in your own cartridge. Nothing uploaded.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#fff;--dim:#c9d4ff;--red:#e60012;--gold:#ffd32a;--green:#7bed9f;--accent:#e60012}
@@ -152,9 +152,17 @@ h1 .accent{color:var(--gold)}
 .dpad{display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px}
 .dpad button,.face button,.sys button,.shoulder button{font:inherit;color:#fff;background:rgba(20,20,32,.85);
  border:3px solid rgba(255,255,255,.4);cursor:pointer}
-.dpad button:active,.face button:active,.sys button:active,.shoulder button:active{background:var(--accent)}
+.dpad button:active,.face button:active,.sys button:active,.shoulder button:active,.touch button.pressed,.shoulder button.pressed{background:var(--accent)}
 .dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .mid{grid-column:2;grid-row:2;background:rgba(20,20,32,.5)}
 .dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
+/* Diagonal corner zones: only live in 8-way mode, so 4-way play is
+   exactly as before. One corner touch sends both directions (Contra). */
+.dpad .diag{visibility:hidden;pointer-events:none;background:rgba(20,20,32,.55);
+ border-color:rgba(255,255,255,.22);color:var(--gold);font-size:15px}
+.dpad.dpad8 .diag{visibility:visible;pointer-events:auto}
+.dpad .ul{grid-column:1;grid-row:1}.dpad .ur{grid-column:3;grid-row:1}
+.dpad .dl{grid-column:1;grid-row:3}.dpad .dr{grid-column:3;grid-row:3}
+.sys .dpad-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--gold)}
 .face{display:grid;grid-template-columns:56px 56px;grid-template-rows:56px 56px;gap:6px;align-items:center;justify-items:center}
 .face button{width:56px;height:56px;border-radius:50%;background:rgba(90,20,60,.92);font-size:17px;font-weight:700}
 .face .only-b{grid-column:1;grid-row:2}.face .only-a{grid-column:2;grid-row:2}
@@ -330,7 +338,8 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     illustrations or typographic tiles — not screenshots and not the makers' artwork.
     Pocket Retro is a fan-made player and is not affiliated with Nintendo, Sega, SNK, or
     any console or arcade maker. Console names are used only to say which cartridges each room plays.</p>
-    <p><b>Privacy:</b> this page stores no information. It is fully static — no backend,
+    <p><b>Privacy:</b> this page stores no information beyond your D-pad 4/8-way
+    preference (one localStorage value, written only when you toggle it). It is fully static — no backend,
     no accounts, no analytics, no tracking, no session replay, and zero external
     requests: the emulators, art, and games are bundled in this repo and served from
     the same origin. A cartridge you drop in lives only in your browser's memory for
@@ -338,7 +347,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     </div>
    </details>
   </section>
-  <p class="credits-short"><b>Privacy:</b> this page stores nothing — no accounts, no tracking,
+  <p class="credits-short"><b>Privacy:</b> this page stores nothing but your D-pad 4/8-way preference — no accounts, no tracking,
   zero external requests. Fan-made player, not affiliated with any console maker.
   Full credits in <a href="https://github.com/ApoorvRusia/pocket-retro/blob/main/CREDITS.md">CREDITS.md</a>.</p>
 
@@ -348,6 +357,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
