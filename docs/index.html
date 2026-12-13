@@ -218,10 +218,9 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 #playCol:fullscreen .touch,.maximized .touch{margin-top:10px;width:100%}
 #playCol:fullscreen .shoulder,.maximized .shoulder{width:100%}
 @media(pointer:coarse){#playCol:fullscreen .touch,.maximized .touch{display:flex}}
-/* Bigger fullscreen picture on touch devices — NES and Game Boy rooms
-   first (same A/B pad as Pocket NES, where Apoorv approved this layout;
-   SNES/GBA/Genesis/Arcade have more buttons and get individual
-   treatment later, so their fullscreen is untouched). Portrait: TV
+/* Bigger fullscreen picture on touch devices — NES, Game Boy, and
+   SNES rooms (approved in Pocket NES, then scaled room by room;
+   GBA/Genesis/Arcade follow individually, fullscreen untouched). Portrait: TV
    edge-to-edge with a slim bezel, status line hidden, TV chrome
    compacted to one slim row of short labels (data-short, synced in
    app.js). Landscape: picture fills the height with D-pad left, A/B
@@ -229,139 +228,141 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    D-PAD toggle bottom-left. Aspect always kept (NES 4:3, Game Boy
    10:9) — no stretch, no crop, controls never overlay the game. */
 #playCol[data-room="nes"]{--arw:1.3333}
+#playCol[data-room="snes"]{--arw:1.3333}
 #playCol[data-room="gameboy"]{--arw:1.1111;--tv-top:76px}
 @media(pointer:coarse){
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .status,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .status,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .status{display:none}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .shoulder,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .shoulder,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .shoulder{display:none}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .status,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .status,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .status{display:none}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .shoulder,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .shoulder,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .shoulder{display:none}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv{
   border-width:2px;border-radius:10px;padding:6px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .screen,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .screen,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .screen{border-radius:6px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv-bar,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv-bar,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv-bar{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .screen,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .screen,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .screen{border-radius:6px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv-bar,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv-bar,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-bar{
   padding:6px 2px 0;flex-wrap:nowrap;justify-content:center}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv-bar>span:first-child,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv-bar>span:first-child,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv-bar>span:first-child,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv-bar>span:last-child,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv-bar>span:last-child,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv-bar>span:last-child{display:none}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv-btns,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv-btns,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv-btns{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv-bar>span:first-child,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv-bar>span:first-child,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-bar>span:first-child,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv-bar>span:last-child,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv-bar>span:last-child,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-bar>span:last-child{display:none}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv-btns,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv-btns,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-btns{
   flex-wrap:nowrap;gap:4px;justify-content:center}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv-btns button,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv-btns button,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv-btns button,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv-btns button,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-btns button{
   font-size:0;letter-spacing:0;padding:8px 7px;min-height:34px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv-btns button::after,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv-btns button::after,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button::after{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv-btns button::after,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv-btns button::after,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-btns button::after{
   content:attr(data-short);font-size:11px;letter-spacing:1px}
 }
 @media(pointer:coarse) and (orientation:portrait){
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]){padding:8px 0;overflow:hidden}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]){padding:8px 0;overflow:hidden}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv{
   width:min(100%,calc((100dvh - 307px)*var(--arw) + 16px));min-width:0}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .touch,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .touch{padding:0 14px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .touch,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch{padding:0 14px}
 }
 @media(pointer:coarse) and (orientation:landscape){
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]){
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]){
   display:grid;grid-template-columns:1fr auto 1fr;
   grid-template-rows:auto auto 1fr auto;row-gap:6px;
   grid-template-areas:"sel tv face" "start tv face" "dpad tv face" "toggle tv face";
   align-items:center;padding:4px;overflow:hidden}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv{
   grid-area:tv;min-width:0;
   width:min(calc((100dvh - 64px)*var(--arw) + 16px),calc(100vw - 330px))}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .touch,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .touch,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .touch{display:contents}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .sys,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .sys,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .sys{display:contents}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .dpad,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .dpad,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .dpad{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .touch,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .touch,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch{display:contents}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .sys,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .sys,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys{display:contents}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .dpad,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .dpad,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad{
   grid-area:dpad;justify-self:center;align-self:center}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .sys button,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .sys button,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .sys button{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .sys button,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .sys button,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys button{
   padding:6px 10px;font-size:10px;width:124px;justify-self:center}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .sys [data-btn="SELECT"],
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .sys [data-btn="SELECT"],
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .sys [data-btn="SELECT"]{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .sys [data-btn="SELECT"],
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .sys [data-btn="SELECT"],
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys [data-btn="SELECT"]{
   grid-area:sel;align-self:start;margin-top:4px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .sys [data-btn="START"],
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .sys [data-btn="START"],
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .sys [data-btn="START"]{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .sys [data-btn="START"],
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .sys [data-btn="START"],
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys [data-btn="START"]{
   grid-area:start;align-self:start}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .sys .dpad-toggle,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .sys .dpad-toggle,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .sys .dpad-toggle{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .sys .dpad-toggle,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .sys .dpad-toggle,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys .dpad-toggle{
   grid-area:toggle;align-self:end;margin-bottom:4px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .face,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .face,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .face{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .face,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .face,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face{
   grid-area:face;justify-self:center}
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .dpad,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .sys button,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .face,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .dpad,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .sys button,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .face{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .dpad,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .sys button,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .face,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys button,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face{
   touch-action:none;user-select:none;-webkit-user-select:none}
 }
 /* Bigger diagonal A/B cluster + halfway screen position — NES and
-   Game Boy rooms only (same A/B pad; approved by Apoorv in Pocket NES,
-   PR #15/#16 and #19/#20 there). SNES/GBA/Genesis/Arcade keep their
-   pads until their individual turns. A/B: B lower-left, A upper-right,
+   Game Boy rooms (same A/B pad; approved by Apoorv in Pocket NES,
+   PR #15/#16 and #19/#20 there); SNES joins via the override block
+   at the end (ABXY diamond). GBA/Genesis/Arcade keep their pads
+   until their individual turns. A/B: B lower-left, A upper-right,
    centers ~1.15 diameters apart along the diagonal so one thumb rolls
    between them and both can be held together; --ab-off is the x/y
    offset between centers (1.15/√2 ≈ 0.81 diameters). Portrait phones
    70px, landscape touch 86px (spare room on the right there). */
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face{--ab-d:80px;--ab-off:65px;
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face{--ab-d:80px;--ab-off:65px;
  position:relative;flex:none;display:block;
  width:calc(var(--ab-d) + var(--ab-off));height:calc(var(--ab-d) + var(--ab-off))}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button{position:absolute;
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face button{position:absolute;
  width:var(--ab-d);height:var(--ab-d);font-size:calc(var(--ab-d)*.3)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .only-b{left:0;bottom:0}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .only-a{right:0;top:0}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face .only-b{left:0;bottom:0}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face .only-a{right:0;top:0}
 /* Bridge hint in the gap between the faces: touch there presses A+B
    together (one-thumb hold-B + tap-A; Pocket NES PR #27/#28). Dim
    until the bridge is live. */
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .ab-bridge{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face .ab-bridge{
  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
  z-index:2;pointer-events:none;padding:2px 7px;border-radius:10px;
  border:1.5px solid rgba(255,255,255,.35);background:rgba(8,10,34,.55);
  color:rgba(255,255,255,.65);font-size:10px;font-weight:700;letter-spacing:1px}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .ab-bridge.active{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face .ab-bridge.active{
  border-color:var(--gold);color:var(--gold);
  background:rgba(140,0,18,.9);box-shadow:0 0 10px rgba(255,200,60,.55)}
 @media(max-width:640px){
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .face{--ab-d:70px;--ab-off:57px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face{--ab-d:70px;--ab-off:57px}
 }
 @media(pointer:coarse) and (orientation:landscape){
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .face{--ab-d:86px;--ab-off:70px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face{--ab-d:86px;--ab-off:70px}
 }
-/* Pentagon D-pad — NES and Game Boy rooms only (approved in Pocket
+/* Pentagon D-pad — NES, Game Boy, and SNES rooms (approved in Pocket
    NES, PR #25/#26 there): the original 3x3 button grid, except the
    four cardinal buttons stretch inward as pentagons meeting at the
    center point — full-size buttons, no dead center square, thumb
@@ -371,56 +372,56 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    Outer size matches the grid pad it replaces (156px, 132px phones).
    A/B slide-to-press (Pocket NES PR #23/#24) needs no extra CSS —
    the cluster tracking lives in app.js. */
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon{
  position:relative;display:block;width:156px;height:156px;flex:none;
  border-radius:18px;background:rgba(20,20,32,.85);
  border:3px solid rgba(255,255,255,.4);overflow:hidden;
  touch-action:none;user-select:none;-webkit-user-select:none}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button{
  position:absolute;inset:0;width:100%;height:100%;border:none;color:#fff;
  background:rgba(255,255,255,.06);pointer-events:none}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button span{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button span{
  position:absolute;transform:translate(-50%,-50%);font-size:17px;
  text-shadow:0 1px 4px rgba(0,0,0,.9)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .up{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .up{
  clip-path:polygon(33.333% 0,66.667% 0,66.667% 33.333%,50% 50%,33.333% 33.333%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .down{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .down{
  clip-path:polygon(33.333% 100%,66.667% 100%,66.667% 66.667%,50% 50%,33.333% 66.667%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .left{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .left{
  clip-path:polygon(0 33.333%,33.333% 33.333%,50% 50%,33.333% 66.667%,0 66.667%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .right{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .right{
  clip-path:polygon(100% 33.333%,66.667% 33.333%,50% 50%,66.667% 66.667%,100% 66.667%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .up span{left:50%;top:16.7%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .down span{left:50%;top:83.3%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .left span{left:16.7%;top:50%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .right span{left:83.3%;top:50%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .up span{left:50%;top:16.7%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .down span{left:50%;top:83.3%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .left span{left:16.7%;top:50%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .right span{left:83.3%;top:50%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .diag{
  visibility:hidden;background:rgba(255,255,255,.02);color:var(--gold)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag span{font-size:15px}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon.dpad8 .diag{visibility:visible}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ul{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .diag span{font-size:15px}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon.dpad8 .diag{visibility:visible}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .ul{
  clip-path:polygon(0 0,33.333% 0,33.333% 33.333%,0 33.333%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ur{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .ur{
  clip-path:polygon(66.667% 0,100% 0,100% 33.333%,66.667% 33.333%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dl{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .dl{
  clip-path:polygon(0 66.667%,33.333% 66.667%,33.333% 100%,0 100%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dr{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .dr{
  clip-path:polygon(66.667% 66.667%,100% 66.667%,100% 100%,66.667% 100%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ul span{left:16.7%;top:16.7%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .ur span{left:83.3%;top:16.7%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dr span{left:83.3%;top:83.3%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .dl span{left:16.7%;top:83.3%}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.pressed,
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.zone-active{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .ul span{left:16.7%;top:16.7%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .ur span{left:83.3%;top:16.7%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .dr span{left:83.3%;top:83.3%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .dl span{left:16.7%;top:83.3%}
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button.pressed,
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button.zone-active{
  background:var(--accent)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .pad-lines{
  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines path{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .pad-lines path{
  fill:none;stroke:rgba(255,255,255,.38);stroke-width:2}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines circle{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .pad-lines circle{
  fill:rgba(255,255,255,.55)}
 @media(max-width:640px){
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon{width:132px;height:132px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon{width:132px;height:132px}
 }
 @media(pointer:coarse) and (orientation:portrait){
  /* Screen pushed up about halfway toward the top in portrait
@@ -434,80 +435,80 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     (width-16)/--arw, capped by the width rule above; column extras
     are the 10px touch margin + 226px touch height (44px sys row +
     14px row gap + 168px pad). */
- #playCol:is([data-room="nes"],[data-room="gameboy"]):fullscreen .tv,
- #playCol:is([data-room="nes"],[data-room="gameboy"]):-webkit-full-screen .tv,
- #playCol.maximized:is([data-room="nes"],[data-room="gameboy"]) .tv{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):fullscreen .tv,
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]):-webkit-full-screen .tv,
+ #playCol.maximized:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv{
   --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 236px)/2 - var(--tv-top,92px)));
   margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
 }
 
-/* Button highlighter pop — NES and Game Boy rooms only (approved in
+/* Button highlighter pop — NES, Game Boy, and SNES rooms (approved in
    Pocket NES, PR #31/#32 there, after the brighter background):
    bright outlines + a static outer glow with a dark separation ring,
    so the controls stand off the vivid era art; pressed buttons flare
    gold (A/B yellow highlight Apoorv specifically liked). Static glow
    only — no pulsing, reduced-motion safe. Held rooms keep their
    button styling until their individual passes. */
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-btns button{
  background:#2e2e3a;border-color:#9a9ab2;
  box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 9px rgba(255,255,255,.28)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button:hover:not(:disabled),
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .tv-btns button:focus-visible{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-btns button:hover:not(:disabled),
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .tv-btns button:focus-visible{
  border-color:var(--gold);
  box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 13px rgba(255,211,42,.65)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button,
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .sys button{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face button,
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys button{
  background:rgba(20,20,32,.88);border-color:rgba(255,255,255,.9);
  box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 14px rgba(255,255,255,.4),
   inset 0 0 10px rgba(255,255,255,.14)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face button{
  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 78%,#fff),rgba(90,20,60,.94) 72%);
  border-color:rgba(255,225,228,.95);
  text-shadow:0 0 7px rgba(255,255,255,.65),0 1px 4px rgba(0,0,0,.85);
  box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px color-mix(in srgb,var(--accent) 70%,transparent),
   inset 0 0 14px rgba(255,255,255,.22)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face button:active,
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .sys button:active,
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .touch button.pressed{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face button:active,
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys button:active,
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch button.pressed{
  background:var(--accent);
  box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 22px rgba(255,211,42,.9),
   inset 0 0 12px rgba(255,255,255,.3)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon{
  background:rgba(20,20,32,.88);border-color:rgba(255,255,255,.9);
  box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 16px rgba(255,255,255,.4),
   inset 0 0 14px rgba(255,255,255,.1)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button{
  background:rgba(255,255,255,.09)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button span{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button span{
  text-shadow:0 0 6px rgba(255,255,255,.75),0 1px 4px rgba(0,0,0,.9)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .diag{
  background:rgba(255,211,42,.07)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .diag span{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .diag span{
  text-shadow:0 0 7px rgba(255,211,42,.9),0 1px 4px rgba(0,0,0,.9)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.pressed,
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.zone-active{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button.pressed,
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button.zone-active{
  background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 72%,#fff),var(--accent) 75%)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.pressed span,
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon button.zone-active span{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button.pressed span,
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon button.zone-active span{
  text-shadow:0 0 9px rgba(255,211,42,.95),0 1px 4px rgba(0,0,0,.9)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .pad-lines{
  filter:drop-shadow(0 0 3px rgba(255,255,255,.65))}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines path{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .pad-lines path{
  stroke:rgba(255,255,255,.85);stroke-width:2.5}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .dpad.pentagon .pad-lines circle{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .dpad.pentagon .pad-lines circle{
  fill:var(--gold)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .sys .dpad-toggle[aria-pressed="true"]{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .sys .dpad-toggle[aria-pressed="true"]{
  background:var(--accent);border-color:var(--gold);
  box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px rgba(255,211,42,.8),
   inset 0 0 10px rgba(255,255,255,.2)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .ab-bridge{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face .ab-bridge{
  border-color:rgba(255,255,255,.75);background:rgba(8,10,34,.72);
  color:rgba(255,255,255,.9);
  box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 10px rgba(255,255,255,.35)}
-#playCol:is([data-room="nes"],[data-room="gameboy"]) .face .ab-bridge.active{
+#playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .face .ab-bridge.active{
  border-color:var(--gold);color:var(--gold);background:rgba(140,0,18,.95);
  box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 16px rgba(255,200,60,.85)}
-/* Portrait big-controls layout — NES and Game Boy rooms only
+/* Portrait big-controls layout — NES, Game Boy, and SNES rooms
    (approved mockup in Pocket NES, PR #33/#34 there):
    SELECT/START/D-PAD-toggle move into one row above the play
    controls (in fullscreen that row sits in the gap under the
@@ -516,20 +517,78 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    Fluid caps keep narrow phones from overflowing. Landscape
    keeps its own split layout, untouched. */
 @media(pointer:coarse) and (orientation:portrait){
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch{flex-wrap:wrap;row-gap:14px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .sys{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch{flex-wrap:wrap;row-gap:14px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch .sys{
   order:-1;flex-direction:row;width:100%;gap:10px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .sys button{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch .sys button{
   flex:1;min-height:44px;padding:10px 6px;font-size:12px;
   letter-spacing:1px;white-space:nowrap}
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .dpad.pentagon{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch .dpad.pentagon{
   width:min(168px,44vw);height:min(168px,44vw)}
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .dpad.pentagon button span{font-size:21px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .dpad.pentagon .diag span{font-size:18px}
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .face{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch .dpad.pentagon button span{font-size:21px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch .dpad.pentagon .diag span{font-size:18px}
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch .face{
   --ab-d:min(92px,24vw);--ab-off:calc(var(--ab-d)*.815)}
- #playCol:is([data-room="nes"],[data-room="gameboy"]) .touch .face .ab-bridge{
+ #playCol:is([data-room="nes"],[data-room="gameboy"],[data-room="snes"]) .touch .face .ab-bridge{
   padding:5px 13px;border-radius:15px;font-size:13px;border-width:2px}
+}
+/* SNES room pass (approved mockup): same treatment as NES/Game Boy
+   — bigger fullscreen picture, halfway screen, pentagon pad, pop
+   glow — adapted to the SNES pad. ABXY diamond (X top, Y left,
+   A right, B bottom) with slide between all four and TWO bridges:
+   Y+B (run+jump) and A+B; X-Y/X-A slide-only. L/R ride in the
+   system row: portrait one row under the screen (L, SELECT, START,
+   R, toggle), landscape top corners. CRT position matches the NES
+   room exactly: same 4:3 picture, TV top 92px in portrait
+   fullscreen (the --tv-up override below accounts for the taller
+   diamond in the touch block). Status line: hidden in fullscreen
+   like NES, compact in the normal page. */
+#playCol[data-room="snes"] .shoulder{display:none}
+#playCol[data-room="snes"] .status{font-size:11.5px;min-height:16px;margin-top:6px;line-height:1.45}
+#playCol[data-room="snes"] .face{--fd:64px;--fx:calc(var(--fd)*.647);--fy:calc(var(--fd)*.838);
+ width:calc(var(--fd) + 2*var(--fx));height:calc(var(--fd) + 2*var(--fy))}
+#playCol[data-room="snes"] .face button{width:var(--fd);height:var(--fd);
+ font-size:calc(var(--fd)*.3)}
+#playCol[data-room="snes"] .face .face-x{left:var(--fx);top:0}
+#playCol[data-room="snes"] .face .face-y{left:0;top:var(--fy)}
+#playCol[data-room="snes"] .face .face-a{right:0;top:var(--fy)}
+#playCol[data-room="snes"] .face .face-b{left:var(--fx);bottom:0}
+#playCol[data-room="snes"] .face .face-x,
+#playCol[data-room="snes"] .face .face-y{
+ background:radial-gradient(circle at 35% 30%,#a78bca,rgba(74,52,110,.95) 72%);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px rgba(123,94,167,.75),
+  inset 0 0 14px rgba(255,255,255,.22)}
+#playCol[data-room="snes"] .face .bridge-yb{left:36%;top:65.5%}
+#playCol[data-room="snes"] .face .bridge-ab{left:64%;top:65.5%}
+@media(pointer:coarse) and (orientation:portrait){
+ #playCol[data-room="snes"] .touch .face{--fd:min(68px,17.5vw)}
+ #playCol[data-room="snes"] .touch .sys .shoulder-btn{flex:.65}
+ #playCol[data-room="snes"] .touch .sys [data-btn="SELECT"],
+ #playCol[data-room="snes"] .touch .sys [data-btn="START"]{flex:1.15}
+ #playCol[data-room="snes"] .touch .sys .dpad-toggle{flex:1.3;font-size:11px}
+ /* Touch block is 44px row + 14px gap + 182px diamond = 240px
+    (NES: 226px), so column extras are 250px, not 236px — with
+    this correction the TV lands at the same 92px top as NES. */
+ #playCol[data-room="snes"]:fullscreen .tv,
+ #playCol[data-room="snes"]:-webkit-full-screen .tv,
+ #playCol.maximized[data-room="snes"] .tv{
+  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 250px)/2 - 92px))}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ #playCol[data-room="snes"] .face{--fd:76px}
+ #playCol[data-room="snes"]:fullscreen,
+ #playCol[data-room="snes"]:-webkit-full-screen,
+ #playCol.maximized[data-room="snes"]{
+  grid-template-rows:auto auto auto 1fr auto;
+  grid-template-areas:"l tv r" "sel tv face" "start tv face" "dpad tv face" "toggle tv face"}
+ #playCol[data-room="snes"]:fullscreen .sys [data-btn="L"],
+ #playCol[data-room="snes"]:-webkit-full-screen .sys [data-btn="L"],
+ #playCol.maximized[data-room="snes"] .sys [data-btn="L"]{
+  grid-area:l;align-self:start;margin-top:4px}
+ #playCol[data-room="snes"]:fullscreen .sys [data-btn="R"],
+ #playCol[data-room="snes"]:-webkit-full-screen .sys [data-btn="R"],
+ #playCol.maximized[data-room="snes"] .sys [data-btn="R"]{
+  grid-area:r;align-self:start;margin-top:4px}
 }
 </style>
 </head>
@@ -672,6 +731,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>
