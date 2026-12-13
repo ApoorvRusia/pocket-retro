@@ -1073,14 +1073,29 @@ const AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters (landscape) */
 const AB_BRIDGE_R_PORTRAIT = 0.78; /* wider bridge with the bigger portrait
    cluster (Pocket NES PR #33/#34): pure center aim (other center 1.15d
    away) and a 30% roll (0.81d) still don't trigger; A joins from ~32% */
-const SNES_BRIDGE_R = 0.68; /* diamond centers sit ~1.06 diameters apart,
-   so a tighter radius keeps the same feel: pure center and a 30%
-   roll don't trigger, the second button joins from ~36% of the roll */
+const SNES_BRIDGE_R = 0.68; /* landscape diamond centers sit ~1.06
+   diameters apart, so a tighter radius keeps the same feel: pure
+   center and a 30% roll don't trigger, the second button joins
+   from ~36% of the roll */
+const SNES_BRIDGE_R_PORTRAIT = 0.75; /* portrait diamond expanded
+   toward the center (centers ~1.17 diameters apart): same feel —
+   pure center and 30% roll don't trigger, joins from ~36% */
+function snesBridgeR() {
+  return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
+    ? SNES_BRIDGE_R_PORTRAIT : SNES_BRIDGE_R;
+}
+function snesHitR() {
+  /* Expanded portrait diamond: wider single-button hit radius so
+     sliding across the breathing gap (e.g. X->A) never crosses a
+     dead spot at the midpoint. */
+  return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
+    ? 0.62 : 0.58;
+}
 function abBridgeR() {
   return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
     ? AB_BRIDGE_R_PORTRAIT : AB_BRIDGE_R;
 }
-function bindAbCluster(faceEl, bridgePairs, bridgeR) {
+function bindAbCluster(faceEl, bridgePairs, bridgeR, hitR) {
   const btnsAt = (x, y) => {
     const hits = [];
     let best = null, bestDist = Infinity;
@@ -1089,7 +1104,7 @@ function bindAbCluster(faceEl, bridgePairs, bridgeR) {
       const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
       const dist = Math.sqrt(dx * dx + dy * dy);
       if (dist <= r.width * bridgeR()) hits.push(el.getAttribute('data-btn'));
-      if (dist <= r.width * 0.58 && dist < bestDist) {
+      if (dist <= r.width * (hitR ? hitR() : 0.58) && dist < bestDist) {
         best = el.getAttribute('data-btn'); bestDist = dist;
       }
     });
@@ -1232,7 +1247,8 @@ function renderTouch(consoleId) {
     });
     bindPentagonPad(pad.querySelector('.dpad'));
     bindAbCluster(face, pairs,
-      consoleId === 'snes' ? () => SNES_BRIDGE_R : abBridgeR);
+      consoleId === 'snes' ? snesBridgeR : abBridgeR,
+      consoleId === 'snes' ? snesHitR : null);
     pad.querySelectorAll('.sys [data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
   } else {
     pad.querySelectorAll('[data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));

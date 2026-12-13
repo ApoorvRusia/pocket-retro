@@ -536,9 +536,11 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    — bigger fullscreen picture, halfway screen, pentagon pad, pop
    glow — adapted to the SNES pad. ABXY diamond (X top, Y left,
    A right, B bottom) with slide between all four and TWO bridges:
-   Y+B (run+jump) and A+B; X-Y/X-A slide-only. L/R ride in the
-   system row: portrait one row under the screen (L, SELECT, START,
-   R, toggle), landscape top corners. CRT position matches the NES
+   Y+B (run+jump) and A+B; X-Y/X-A slide-only. Portrait revision:
+   SELECT/START/toggle row just below the screen like NES, L/R in
+   the next row left/right aligned, diamond expanded toward the
+   center, D-pad stays 168px (no shrinking); landscape L/R top
+   corners, taller. CRT position matches the NES
    room exactly: same 4:3 picture, TV top 92px in portrait
    fullscreen (the --tv-up override below accounts for the taller
    diamond in the touch block). Status line: hidden in fullscreen
@@ -561,18 +563,33 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 #playCol[data-room="snes"] .face .bridge-yb{left:36%;top:65.5%}
 #playCol[data-room="snes"] .face .bridge-ab{left:64%;top:65.5%}
 @media(pointer:coarse) and (orientation:portrait){
- #playCol[data-room="snes"] .touch .face{--fd:min(68px,17.5vw)}
- #playCol[data-room="snes"] .touch .sys .shoulder-btn{flex:.65}
- #playCol[data-room="snes"] .touch .sys [data-btn="SELECT"],
- #playCol[data-room="snes"] .touch .sys [data-btn="START"]{flex:1.15}
- #playCol[data-room="snes"] .touch .sys .dpad-toggle{flex:1.3;font-size:11px}
- /* Touch block is 44px row + 14px gap + 182px diamond = 240px
-    (NES: 226px), so column extras are 250px, not 236px — with
-    this correction the TV lands at the same 92px top as NES. */
+ /* Layout revision (Apoorv's Pixel feedback, approved mockup, NO
+    shrinking — D-pad stays 168px): SELECT/START/D-PAD row just
+    below the screen like NES, L/R in the next row left/right
+    aligned with taller targets, and the ABXY diamond expanded
+    toward the center (72px faces, wider center spacing, gaps
+    between buttons) using the bottom art margin. */
+ #playCol[data-room="snes"] .touch{row-gap:10px}
+ #playCol[data-room="snes"] .touch .sys{flex-wrap:wrap;gap:8px 10px}
+ #playCol[data-room="snes"] .touch .sys button{min-height:40px}
+ #playCol[data-room="snes"] .touch .sys [data-btn="SELECT"]{order:1;flex:1 1 30%}
+ #playCol[data-room="snes"] .touch .sys [data-btn="START"]{order:2;flex:1 1 30%}
+ #playCol[data-room="snes"] .touch .sys .dpad-toggle{order:3;flex:1 1 30%;font-size:11px}
+ #playCol[data-room="snes"] .touch .sys .shoulder-btn{
+  order:4;flex:0 0 32%;min-height:44px;font-size:14px}
+ #playCol[data-room="snes"] .touch .sys [data-btn="R"]{order:5;margin-left:auto}
+ #playCol[data-room="snes"] .touch .face{
+  --fd:min(72px,18.5vw);--fx:calc(var(--fd)*.778);--fy:calc(var(--fd)*.875)}
+ #playCol[data-room="snes"] .touch .face .bridge-yb{left:34.8%;top:66.3%}
+ #playCol[data-room="snes"] .touch .face .bridge-ab{left:65.2%;top:66.3%}
+ /* Touch block is 92px sys rows (40 + 8 + 44) + 10px gap + 198px
+    diamond = 300px, so column extras are 310px — with this
+    correction the TV lands at the same 92px top as NES and the
+    SELECT row sits just below the screen like NES. */
  #playCol[data-room="snes"]:fullscreen .tv,
  #playCol[data-room="snes"]:-webkit-full-screen .tv,
  #playCol.maximized[data-room="snes"] .tv{
-  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 250px)/2 - 92px))}
+  --tv-up:max(0px,calc((100dvh - (min(calc((100vw - 16px)/var(--arw)),calc(100dvh - 307px)) + 64px) - 310px)/2 - 92px))}
 }
 @media(pointer:coarse) and (orientation:landscape){
  #playCol[data-room="snes"] .face{--fd:76px}
@@ -584,11 +601,13 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
  #playCol[data-room="snes"]:fullscreen .sys [data-btn="L"],
  #playCol[data-room="snes"]:-webkit-full-screen .sys [data-btn="L"],
  #playCol.maximized[data-room="snes"] .sys [data-btn="L"]{
-  grid-area:l;align-self:start;margin-top:4px}
+  grid-area:l;align-self:start;margin-top:4px;
+  min-height:54px;font-size:14px}
  #playCol[data-room="snes"]:fullscreen .sys [data-btn="R"],
  #playCol[data-room="snes"]:-webkit-full-screen .sys [data-btn="R"],
  #playCol.maximized[data-room="snes"] .sys [data-btn="R"]{
-  grid-area:r;align-self:start;margin-top:4px}
+  grid-area:r;align-self:start;margin-top:4px;
+  min-height:54px;font-size:14px}
 }
 </style>
 </head>
@@ -731,6 +750,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="app.js?v=9"></script>
 </body>
 </html>
