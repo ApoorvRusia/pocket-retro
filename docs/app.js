@@ -1818,6 +1818,9 @@ async function render() {
   $('shelfTitle').textContent = cfg.shelfTitle || ('★ THE ' + cfg.name + ' SHELF — FREE HOMEBREW');
   $('shelfSub').textContent = cfg.shelfSub;
   $('controlsHelp').innerHTML = cfg.help;
+  /* Desktop chips under the console: same per-console keys, minus
+     the touch chip (fine-pointer devices have no touch pad). */
+  $('kbdHints').innerHTML = cfg.help.replace(/<span><b>TOUCH<\/b>[^<]*<\/span>/, '');
   playCol.dataset.room = consoleId;
   screenEl.className = 'screen' + (consoleId === 'gba' ? ' gba' : consoleId === 'gameboy' ? ' gameboy' : consoleId === 'arcade' ? ' arcade' : '');
   if (changed || !$('shelf').children.length) {
