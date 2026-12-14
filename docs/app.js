@@ -29,7 +29,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phoneScreen = window.matchMedia('(max-width: 640px)');
 /* Versioned asset URL: a stale/partial cached copy of the animated
    art on a phone must not stick — bump with app.js cache-bust. */
-const BG_V = '?v=18';
+const BG_V = '?v=19';
 const bgUrl = (key) => 'assets/backgrounds/' + key + '.webp' + BG_V;
 let bgRoom = null, bgToken = 0;
 let bgReady = Promise.resolve(false);
@@ -1555,10 +1555,10 @@ function renderTouch(consoleId) {
   const cfg = TOUCH[consoleId];
   const shoulderRow = $('shoulderRow');
   shoulderRow.innerHTML = '';
-  /* SNES: L/R ride in the system row (L, SELECT, START, R, toggle)
-     so portrait keeps one row under the screen and landscape puts
-     them at the top corners; other shoulder rooms keep the strip. */
-  const sysShoulders = consoleId === 'snes';
+  /* SNES/GBA: L/R ride in the system row (SELECT, START, toggle,
+     then L/R below in portrait; top corners in landscape) so the
+     SELECT row hugs the screen with a moat above the shoulders. */
+  const sysShoulders = consoleId === 'snes' || consoleId === 'gba';
   if (!sysShoulders) cfg.shoulders.forEach((b) => {
     const btn = document.createElement('button');
     btn.type = 'button'; btn.textContent = b; btn.setAttribute('aria-label', b + ' button');
@@ -1567,9 +1567,9 @@ function renderTouch(consoleId) {
     shoulderRow.appendChild(btn);
   });
   const pad = $('touchPad');
-  /* NES/Game Boy/SNES: pentagon pad (cardinals meeting at the
+  /* NES/Game Boy/SNES/GBA/TurboGrafx/Atari: pentagon pad (cardinals meeting at the
      center, corner diagonals in 8-way) + face slide-to-press. */
-  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'turbografx' || consoleId === 'atari';
+  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'gba' || consoleId === 'turbografx' || consoleId === 'atari';
   dpadPointers.clear();
   abPointers.clear();
   pad.innerHTML =
