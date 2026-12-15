@@ -29,7 +29,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phoneScreen = window.matchMedia('(max-width: 640px)');
 /* Versioned asset URL: a stale/partial cached copy of the animated
    art on a phone must not stick — bump with app.js cache-bust. */
-const BG_V = '?v=19';
+const BG_V = '?v=20';
 const bgUrl = (key) => 'assets/backgrounds/' + key + '.webp' + BG_V;
 let bgRoom = null, bgToken = 0;
 let bgReady = Promise.resolve(false);
