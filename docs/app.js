@@ -229,18 +229,14 @@ const NES_GAMES = [
     meta:'Puzzle platformer · 1P · Shiru / Denis Grachev — free from the maker, then drop it in',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'NES version by Shiru, design by Denis Grachev, music by Kulor. Freeware without a redistribution grant, so not hosted here.' },
-  { type:'link', title:'Böbl', img:'assets/previews/bobl.webp', color:'#2ed573',
+  { type:'link', title:'Böbl', chip:'NAME YOUR PRICE', img:'assets/previews/bobl.webp', color:'#2ed573',
     meta:'Bubble platformer · 1P · Morphcat — free from the maker (needs a desktop emulator)',
     url:'https://morphcatgames.itch.io/bobl',
     credit:'by Morphcat Games. Free (name-your-price), no redistribution grant. Needs mapper 69 (FME-7), unsupported by this NES emulator — use Mesen or FCEUX.' },
-  { type:'link', title:'Spacegulls', img:'assets/previews/spacegulls.webp', color:'#eccc68',
+  { type:'link', title:'Spacegulls', chip:'NAME YOUR PRICE', img:'assets/previews/spacegulls.webp', color:'#eccc68',
     meta:'Arcade action · 1–2P · Morphcat — free from the maker, then drop it in',
     url:'https://morphcatgames.itch.io/spacegulls',
     credit:'by Morphcat Games. Free (name-your-price), no redistribution grant, so not hosted here — drop the .nes in and it plays.' },
-  { type:'link', title:'Micro Mages', img:'assets/previews/micro-mages.webp', color:'#ff6b81',
-    meta:'Co-op platformer · 1–4P · Morphcat — paid game, worth it',
-    url:'https://morphcatgames.itch.io/micromages',
-    credit:'by Morphcat Games. Paid game (no free demo), so not hosted here — buy it from the maker and drop the .nes in.' },
 ];
 
 const SNES_GAMES = [
@@ -256,10 +252,6 @@ const SNES_GAMES = [
     meta:'Platformer · 1P · Dr. Ludos — from the maker, then drop it in',
     url:'https://drludos.itch.io/the-last-super',
     credit:'by Dr. Ludos, made for the SNES 30th birthday. Get the ROM from the maker; not re-hosted here.' },
-  { type:'link', title:'Yo-Yo Shuriken', tile:'YO-YO\nSHURIKEN', color:'#ff6b81',
-    meta:'Arcade action · 1–2P · Dr. Ludos — paid ROM, worth it',
-    url:'https://drludos.itch.io/yo-yo-shuriken',
-    credit:'by Dr. Ludos. Paid game (also on cartridge) — buy the ROM from the maker and drop the .sfc in.' },
 ];
 
 const GBA_GAMES = [
@@ -308,7 +300,7 @@ const GAMEBOY_GAMES = [
   { type:'play', title:'Big2Small', img:'assets/previews/big2small.png', rom:'roms/big2small.gb', color:'#0f380f',
     meta:'Size-shifting puzzle, GB + Color · 1P · Matthew D. Steele', url:'https://mdsteele.games/big2small/',
     credit:'by Matthew D. Steele (mdsteele). GPL-3.0-or-later — hosted unmodified under that license; source: github.com/mdsteele/big2small, license text in roms/licenses/big2small-LICENSE.txt. Author\u2019s own release build (v1.0.0).' },
-  { type:'link', title:'Deadeus', tile:'DEADEUS', color:'#306230',
+  { type:'link', title:'Deadeus', chip:'NAME YOUR PRICE', tile:'DEADEUS', color:'#306230',
     meta:'Horror adventure, 11 endings · 1P · -IZMA- — pay-what-you-want from the maker, then drop it in',
     url:'https://izma.itch.io/deadeus',
     credit:'by -IZMA-, music by Stuart Busby. Pay-what-you-want from the maker; no redistribution license stated, so not hosted here — drop the .gb in above and it plays.' },
@@ -357,11 +349,11 @@ const GENESIS_GAMES = [
   { type:'play', title:'GENBand', img:'assets/previews/genband.png', rom:'roms/genband.bin', color:'#ff4757',
     meta:'Rhythm game, 10 songs · 1–2P · by Xalcker', url:'https://github.com/Xalcker/GENBand',
     credit:'by Xalcker. GPL-2.0-or-later — hosted unmodified under that license; source: github.com/Xalcker/GENBand, license text in roms/licenses/genband-LICENSE.txt. Author’s own release build (v0.5.0); menus in Spanish.' },
-  { type:'link', title:'Old Towers', tile:'OLD\nTOWERS', color:'#2ed573',
+  { type:'link', title:'Old Towers', chip:'NAME YOUR PRICE', tile:'OLD\nTOWERS', color:'#2ed573',
     meta:'Trap-filled tower explorer · 1P · RetroSouls — free from the maker, then drop it in',
     url:'https://retrosouls.itch.io/old-towers',
     credit:'by RetroSouls (Denis Grachev). Free (name-your-price) ROM from the maker; no redistribution license stated, so not hosted here — drop the file in above and it plays.' },
-  { type:'link', title:'Yazzie', tile:'YAZZIE', color:'#ffd32a',
+  { type:'link', title:'Yazzie', chip:'NAME YOUR PRICE', tile:'YAZZIE', color:'#ffd32a',
     meta:'Gold-seeker platformer · 1P · RetroSouls — free from the maker, then drop it in',
     url:'https://retrosouls.itch.io/yazzie16bit',
     credit:'by RetroSouls. Free (name-your-price) ROM from the maker; no redistribution license stated, so not hosted here — drop the file in above and it plays.' },
@@ -415,18 +407,14 @@ const TURBOGRAFX_GAMES = [
     meta:'Festive Defender-style shooter · 1P · Aetherbyte — free from the maker, then drop it in',
     url:'https://www.aetherbyte.com/aetherbyte-santatlantean_for_pc-engine_and_turbografx-16.html',
     credit:'by Aetherbyte (coding and music by Andrew Darovich, artwork by Paul Weller). Free to download from the maker; no redistribution license stated, so not hosted here — unzip the .pce and drop it in above.' },
-  { type:'link', title:'Reflectron', tile:'REFLECTRON', color:'#00e5ff',
+  { type:'link', title:'Reflectron', chip:'NAME YOUR PRICE', tile:'REFLECTRON', color:'#00e5ff',
     meta:'Laser-rebound high-score arcade · 1P · Aetherbyte — free from the maker, then drop it in',
     url:'https://aetherbyte.itch.io/reflectron',
     credit:'by Aetherbyte Studios. Free (name-your-price) from the maker; no redistribution license stated, so not hosted here — drop the .pce in above and it plays.' },
-  { type:'link', title:'Nantettatte Engine', tile:'NANTETTATTE\nENGINE', color:'#ffd32a',
+  { type:'link', title:'Nantettatte Engine', chip:'NAME YOUR PRICE', tile:'NANTETTATTE\nENGINE', color:'#ffd32a',
     meta:'PC Engine tribute shooter · 1P · Aetherbyte — free from the maker, then drop it in',
     url:'https://aetherbyte.itch.io/nantettatte-engine',
     credit:'by Aetherbyte Studios, made for the PC Engine 30th anniversary. Free (name-your-price) from the maker; no redistribution license stated, so not hosted here — drop the .pce in above and it plays.' },
-  { type:'link', title:'Atlantean', tile:'ATLANTEAN', color:'#4b7bec',
-    meta:'Underwater Defender-style shooter · 1P · Aetherbyte — paid HuCard ROM, worth it',
-    url:'https://aetherbyte.itch.io/atlantean',
-    credit:'by Aetherbyte Studios — the first new HuCard release in 20 years when it landed in 2014. Paid game, so not hosted here — buy the ROM from the maker and drop the .pce in above.' },
   { type:'link', title:'Shmoop & Sk1b: Yarn Patrol', tile:'YARN\nPATROL', color:'#ff6b81',
     meta:'Cute shoot-’em-up · 1P · damijin — free from the maker, then drop it in',
     url:'https://damijin.itch.io/yarn-patrol',
@@ -462,11 +450,251 @@ const ATARI_GAMES = [
     credit:'by D Cooper Dalrymple. LGPL-3.0 — free from the maker’s releases; not hosted here so the exact source stays with the maker. Download the NTSC .bin there, then drop it in above (inside this room, .bin plays as Atari).' },
 ];
 
+/* BUY & DROP IN shelf (2026-12-15): top paid homebrew picks per room —
+   legitimately buyable digital ROMs from their makers only. Nothing
+   here is hosted or sold by this page; each card links to the maker,
+   and the buyer drops the file in above. Prices checked 2026-12-15
+   in the maker's native currency; sales fluctuate. Previews are the
+   makers' own cover/screenshot art, resized and bundled same-origin
+   (see CREDITS.md) — never hotlinked. */
+const PAID_GAMES = {
+  nes: [
+    { type:'link', paid:true, title:'Micro Mages', img:'assets/previews/micro-mages.webp', color:'#ff6b81', price:'$9.99',
+      meta:'Co-op platformer · 1–4P · Morphcat Games — mapper 0, ideal drop-in',
+      url:'https://morphcatgames.itch.io/micromages',
+      credit:'by Morphcat Games. Paid game, so not hosted here — buy it from the maker and drop the .nes in. Mapper 0 (NROM), which this room plays.' },
+    { type:'link', paid:true, title:'Alwa\'s Awakening: The 8-Bit Edition', img:'assets/previews/alwas-awakening.webp', color:'#2ed573', price:'$9.99',
+      meta:'Metroidvania platformer · 1P · Elden Pixels — buy the 8-Bit Edition ROM, not the PC version',
+      url:'https://eldenpixels.itch.io/alwas-awakening-the-8-bit-edition',
+      credit:'by Elden Pixels, NES port by Brad Smith. Paid game, so not hosted here — buy the 8-Bit Edition (mapper 2) from the maker and drop the .nes in. The PC version of the same name has no ROM.' },
+    { type:'link', paid:true, title:'Project Blue', img:'assets/previews/project-blue.webp', color:'#4b7bec', price:'$10.00',
+      meta:'Action platformer · 1P · toggleswitch — English + Japanese ROMs included',
+      url:'https://toggleswitch.itch.io/projectblue',
+      credit:'by toggleswitch and FrankenGraphics. Paid game, so not hosted here — buy it from the maker and drop the .nes in.' },
+    { type:'link', paid:true, title:'Witch n\' Wiz', img:'assets/previews/witch-n-wiz.webp', color:'#a55eea', price:'$9.99',
+      meta:'Puzzle adventure · 1P · Matt Hughson',
+      url:'https://mhughson.itch.io/witch-n-wiz',
+      credit:'by Matt Hughson. Paid game, so not hosted here — buy it from the maker and drop the .nes in.' },
+    { type:'link', paid:true, title:'Lizard', img:'assets/previews/lizard.webp', color:'#7bed9f', price:'$10.00',
+      meta:'Action-adventure platformer · 1P · Brad Smith — ROM + Steam key',
+      url:'https://rainwarrior.itch.io/lizard',
+      credit:'by Brad Smith (rainwarrior). Paid game, so not hosted here — buy it from the maker and drop the .nes in.' },
+    { type:'link', paid:true, title:'Battle Kid: Fortress of Peril', img:'assets/previews/battle-kid.webp', color:'#ff4757', price:'$10.00',
+      meta:'Hardcore platformer · 1P · Sivak Games — ROM + manual PDF',
+      url:'https://8bitlegit.itch.io/battle-kid-fortress-of-peril',
+      credit:'by Sivak Games. Paid game, so not hosted here — buy it from the maker and drop the .nes in.' },
+    { type:'link', paid:true, title:'Trophy', img:'assets/previews/trophy.webp', color:'#ffa502', price:'$10.00',
+      meta:'Mega Man-style action, 9 levels · 1P · Gradual Games — MMC3',
+      url:'https://6502collective.itch.io/trophy',
+      credit:'by Gradual Games. Paid game, so not hosted here — buy it from the maker and drop the .nes in. MMC3 (mapper 4), which this room plays.' },
+    { type:'link', paid:true, title:'Twin Dragons', img:'assets/previews/twin-dragons.webp', color:'#eccc68', price:'$9.00',
+      meta:'Platformer · 1P · Broke Studio — two switchable dragons',
+      url:'https://broke-studio.itch.io/twin-dragons',
+      credit:'by Broke Studio. Paid game, so not hosted here — buy it from the maker and drop the .nes in.' },
+    { type:'link', paid:true, title:'Orebody: Binder\'s Tale', img:'assets/previews/orebody.webp', color:'#70a1ff', price:'$9.99',
+      meta:'Platform shooter · 1P · Orebody Inc. — unzip, then drop the .nes in',
+      url:'https://orebodyinc.itch.io/orebody-binders-tale',
+      credit:'by Orebody Inc. Paid game, so not hosted here — buy it from the maker, unzip it, and drop the .nes in.' },
+    { type:'link', paid:true, title:'Nebs \'n Debs', img:'assets/previews/nebs-n-debs.webp', color:'#ff9f43', price:'$9.99',
+      meta:'Run-jump-dash platformer · 1P · Dullahan Software',
+      url:'https://dullahan-software.itch.io/nebs-n-debs',
+      credit:'by Dullahan Software. Paid game, so not hosted here — buy it from the maker and drop the .nes in.' },
+    { type:'link', paid:true, title:'Eyra, the Crow Maiden', img:'assets/previews/eyra-nes.webp', color:'#a55eea', price:'$10.00',
+      meta:'Sword-and-sorcery action platformer · 1P · Second Dimension — pick the NES ROM option',
+      url:'https://www.second-dimension.com/store/eyra-the-crow-maiden',
+      credit:'by Second Dimension. Paid game, so not hosted here — buy the NES ROM option from the maker and drop the .nes in.' },
+    { type:'link', paid:true, title:'NEScape!', img:'assets/previews/nescape.webp', color:'#2ed573', price:'$10.00',
+      meta:'Escape-room adventure · 1P · KHAN Games — optional mouse won\'t work on touch',
+      url:'https://khangames.itch.io/nescape',
+      credit:'by KHAN Games. Paid game, so not hosted here — buy it from the maker and drop the .nes in. Its optional SNES-mouse support does not work on touch here.' },
+  ],
+  snes: [
+    { type:'link', paid:true, title:'Yo-Yo Shuriken', img:'assets/previews/yo-yo-shuriken-snes.webp', color:'#ff6b81', price:'$5.00',
+      meta:'Arcade action · 1–2P · Dr. Ludos — the paid SNES ROM pick; drop the .sfc in',
+      url:'https://drludos.itch.io/yo-yo-shuriken',
+      credit:'by Dr. Ludos. Paid game (also on cartridge), so not hosted here — buy the ROM from the maker and drop the .sfc in.' },
+  ],
+  gameboy: [
+    { type:'link', paid:true, title:'Infinity', img:'assets/previews/infinity-gbc.webp', color:'#4b7bec', price:'$22.99',
+      meta:'Tactical RPG, ~15 hours · 1P · Affinix / Incube8 — Game Boy Color',
+      url:'https://incube8games.com/products/infinity-gbc-digital-edition',
+      credit:'by Affinix, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gbc in.' },
+    { type:'link', paid:true, title:'The Machine', img:'assets/previews/the-machine.webp', color:'#9bbc0f', price:'$14.99',
+      meta:'Non-linear adventure · 1P · Ben Jelter / Incube8 — drop the .gbc, not the .pocket',
+      url:'https://incube8games.com/products/the-machine-gbc-digital-edition',
+      credit:'by Ben Jelter, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gbc in (the .gb forces monochrome; ignore the .pocket file).' },
+    { type:'link', paid:true, title:'Zephyr\'s Pass', img:'assets/previews/zephyrs-pass.webp', color:'#70a1ff', price:'$13.99',
+      meta:'Zelda-like action-adventure · 1P · Providential Innovations / Incube8',
+      url:'https://incube8games.com/products/zephyrs-pass-gbc-digital-edition',
+      credit:'by Providential Innovations, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gbc in.' },
+    { type:'link', paid:true, title:'Metamorphosis Collection', img:'assets/previews/metamorphosis-collection.webp', color:'#306230', price:'$13.99',
+      meta:'Horror anthology, 3 games in 1 ROM · 1P · Ben Jelter / Incube8',
+      url:'https://incube8games.com/products/metamorphosis-collection-gbc-digital-edition',
+      credit:'by Ben Jelter, digital edition by Incube8. Paid games, so not hosted here — buy the digital edition from Incube8 and drop the single .gbc in.' },
+    { type:'link', paid:true, title:'The Mayor of Sanctuary', img:'assets/previews/mayor-of-sanctuary.webp', color:'#2ed573', price:'$12.99',
+      meta:'Exploration adventure · 1P · Nara Makes Games / Incube8',
+      url:'https://incube8games.com/products/the-mayor-of-sanctuary-gbc-digital-edition',
+      credit:'by Nara Makes Games, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gbc in.' },
+    { type:'link', paid:true, title:'UNEARTHED', img:'assets/previews/unearthed.webp', color:'#eccc68', price:'$12.00',
+      meta:'Sci-fi puzzle adventure · 1P · Ben Jelter + Gumpy Function',
+      url:'https://benjelter.itch.io/unearthed',
+      credit:'by Ben Jelter and Gumpy Function. Paid game, so not hosted here — buy it from the maker and drop the colour ROM in.' },
+    { type:'link', paid:true, title:'Hermano', img:'assets/previews/hermano.webp', color:'#ff6b81', price:'€9.99',
+      meta:'Multi-scrolling platformer · 1P · Pat Morita Team — ROM + manual PDF',
+      url:'https://patmorita.itch.io/hermano-game-boy',
+      credit:'by Pat Morita Team. Paid game, so not hosted here — buy it from the maker and drop the .gb in.' },
+    { type:'link', paid:true, title:'Dango Dash', img:'assets/previews/dango-dash.webp', color:'#ff9f43', price:'$8.99',
+      meta:'Platformer-adventure · 1P · Rebusmind / Incube8',
+      url:'https://incube8games.com/products/dango-dash-gbc-digital-edition',
+      credit:'by Rebusmind, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gbc in.' },
+    { type:'link', paid:true, title:'Wing Warriors', img:'assets/previews/wing-warriors.webp', color:'#00e5ff', price:'$6.99',
+      meta:'Shoot-\'em-up, 6 stages · 1P · Fran Matsusaka / Incube8',
+      url:'https://incube8games.com/collections/digital-editions/products/wing-warriors-gbc-digital-edition',
+      credit:'by Fran Matsusaka, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gbc in.' },
+    { type:'link', paid:true, title:'My Friendly Little Island', img:'assets/previews/my-friendly-little-island.webp', color:'#7bed9f', price:'$3.00',
+      meta:'Cozy adventure-platformer · 1P · playinstinct — Deluxe ROM',
+      url:'https://playinstinct.itch.io/my-friendly-little-island',
+      credit:'by playinstinct. Paid Deluxe ROM, so not hosted here — buy it from the maker and drop the .gb in.' },
+  ],
+  gba: [
+    { type:'link', paid:true, title:'Goodboy Galaxy', img:'assets/previews/goodboy-galaxy.webp', color:'#4b7bec', price:'$20.00',
+      meta:'Exploration platformer · 1P · exelotl — full game; free demo is on the PLAY FREE tab',
+      url:'https://goodboygalaxy.itch.io/goodboy-galaxy-gba',
+      credit:'by Rik Nicol (exelotl) and team. Paid game, so not hosted here — buy the full .gba ROM from the maker and drop it in. A free Chapter Zero demo is linked on the PLAY FREE tab.' },
+    { type:'link', paid:true, title:'Xeno Crisis', img:'assets/previews/xeno-crisis-gba.webp', color:'#ff4757', price:'£17.99',
+      meta:'Twin-stick arena shooter · 1–2P · Bitmap Bureau — GBA ROM download',
+      url:'https://shop.bitmapbureau.com/products/xeno-crisis-gba-rom-download',
+      credit:'by Bitmap Bureau. Paid game, so not hosted here — buy the GBA ROM download from the maker and drop the .gba in.' },
+    { type:'link', paid:true, title:'Inky and the Alien Aquarium', img:'assets/previews/inky-alien-aquarium.webp', color:'#00e5ff', price:'$12.00',
+      meta:'Block-pushing puzzle · 1P · Pocket Pulp',
+      url:'https://pocket-pulp.itch.io/inky-and-the-alien-aquarium',
+      credit:'by Pocket Pulp. Paid game, so not hosted here — buy it from the maker and drop the .gba in.' },
+    { type:'link', paid:true, title:'Discrete Orange', img:'assets/previews/discrete-orange.webp', color:'#ff9f43', price:'$12.99',
+      meta:'Turn-based puzzle-platformer, 20 levels · 1P · Tardigrade / Incube8',
+      url:'https://incube8games.com/products/discrete-orange-gba-digital-edition',
+      credit:'by Tardigrade, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gba in.' },
+    { type:'link', paid:true, title:'Kien', img:'assets/previews/kien.webp', color:'#a55eea', price:'$9.99',
+      meta:'Action-platformer / RPG, 23 levels · 1P · AgeOfGames / Incube8 — the lost GBA game',
+      url:'https://incube8games.com/products/kien-gba-digital-edition',
+      credit:'by AgeOfGames, digital edition by Incube8. Paid game, so not hosted here — buy the digital edition from Incube8 and drop the .gba in.' },
+  ],
+  genesis: [
+    { type:'link', paid:true, title:'Xeno Crisis', img:'assets/previews/xeno-crisis-genesis.webp', color:'#ff4757', price:'£17.99',
+      meta:'Twin-stick arena shooter · 1–2P · Bitmap Bureau — buy this ROM SKU; Steam/GOG copies have no Genesis ROM',
+      url:'https://shop.bitmapbureau.com/collections/mega-drive/products/xeno-crisis-sega-mega-drive-genesis-rom-download',
+      credit:'by Bitmap Bureau. Paid game, so not hosted here — buy the Mega Drive / Genesis ROM download from the maker and drop it in. The Steam/GOG versions do not include the Genesis ROM.' },
+    { type:'link', paid:true, title:'Tanglewood', img:'assets/previews/tanglewood.webp', color:'#2ed573', price:'$17.99',
+      meta:'Cinematic puzzle-platformer · 1P · Big Evil Corporation — Mega Drive ROM is in the GOG Goodies',
+      url:'https://www.gog.com/en/game/tanglewoodr',
+      credit:'by Big Evil Corporation. Paid game, so not hosted here — buy it on GOG, take the DRM-free Mega Drive ROM from the Goodies, and drop it in.' },
+    { type:'link', paid:true, title:'Demons of Asteborg', img:'assets/previews/demons-of-asteborg.webp', color:'#a55eea', price:'€17.99',
+      meta:'Action-platformer / metroidvania · 1P · Neofid Studios — needs the maker\'s BlastEm patch for this room\'s engine',
+      url:'https://neofid-studios.com/products/demons-of-asteborg-rom-file',
+      credit:'by Neofid Studios. Paid game, so not hosted here — buy the ROM from the maker and drop it in.' },
+    { type:'link', paid:true, title:'Astebros', img:'assets/previews/astebros.webp', color:'#ff9f43', price:'€17.99',
+      meta:'Roguelite platformer · 1–2P co-op · Neofid Studios — needs the maker\'s BlastEm patch',
+      url:'https://neofid-studios.com/products/pre-order-astebros-rom-file',
+      credit:'by Neofid Studios. Paid game, so not hosted here — buy the ROM file from the maker and drop it in.' },
+    { type:'link', paid:true, title:'Arkagis Revolution', img:'assets/previews/arkagis-revolution.webp', color:'#00e5ff', price:'$9.99',
+      meta:'Top-down shooter with Mode-7 rotation · 1P · Sik — free trial ROM on the maker\'s site',
+      url:'https://arkagis.itch.io/arkagis-revolution',
+      credit:'by Sik (Arkagis). Paid game, so not hosted here — buy it from the maker and drop the ROM in; a free trial ROM there tests the drop-in first.' },
+    { type:'link', paid:true, title:'The Curse of Illmoore Bay', img:'assets/previews/curse-of-illmoore-bay.webp', color:'#70a1ff', price:'$20.00',
+      meta:'Adventure-platformer · 1P · Second Dimension — pick the Genesis ROM package',
+      url:'https://seconddimensionllc.itch.io/the-curse-of-illmoore-bay',
+      credit:'by Second Dimension. Paid game, so not hosted here — buy the Genesis ROM package from the maker and drop it in.' },
+    { type:'link', paid:true, title:'The Cursed Legacy', img:'assets/previews/cursed-legacy.webp', color:'#eccc68', price:'$9.99',
+      meta:'Action / platform / shmup, 6 stages · 1P · GGS / Broke Studio',
+      url:'https://broke-studio.itch.io/the-cursed-legacy',
+      credit:'by GGS, published by Broke Studio. Paid game, so not hosted here — buy it from the maker and drop the Genesis ROM in.' },
+    { type:'link', paid:true, title:'Alice Sisters', img:'assets/previews/alice-sisters.webp', color:'#ff6b81', price:'$12.00',
+      meta:'Puzzle-platformer · 1–2P co-op · OrionSoft — bundle includes the Genesis ROM; unzip first',
+      url:'https://orionsoft.itch.io/alice-sisters',
+      credit:'by OrionSoft. Paid game, so not hosted here — buy the bundle from the maker, unzip the Genesis ROM, and drop it in.' },
+    { type:'link', paid:true, title:'Mega Slow Mole', img:'assets/previews/mega-slow-mole.webp', color:'#9bbc0f', price:'$12.00',
+      meta:'Precision platformer · 1P · SlowMoleStudio — free demo ROM on the maker page',
+      url:'https://slowmolestudio.itch.io/mega-slow-mole',
+      credit:'by SlowMoleStudio. Paid game, so not hosted here — buy it from the maker and drop the ROM in; the free demo ROM there tests the drop-in first.' },
+  ],
+  turbografx: [
+    { type:'link', paid:true, title:'Atlantean', img:'assets/previews/atlantean.webp', color:'#4b7bec', price:'$10.00',
+      meta:'Underwater Defender-style shooter · 1P · Aetherbyte — the first new HuCard in 20 years (2014)',
+      url:'https://aetherbyte.itch.io/atlantean',
+      credit:'by Aetherbyte Studios — the first new HuCard release in 20 years when it landed in 2014. Paid game, so not hosted here — buy the ROM from the maker and drop the .pce in above.' },
+    { type:'link', paid:true, title:'Strife Sisters', img:'assets/previews/strife-sisters.webp', color:'#ff6b81', price:'$10.00',
+      meta:'Strategy RPG, 15 maps · 1P · Laconic Software — 1MB HuCard, right at this room\'s ceiling',
+      url:'https://laconic-software.itch.io/strife-sisters',
+      credit:'by Laconic Software. Paid game, so not hosted here — buy it from the maker and drop the .pce in. At exactly 1MB it sits at this room\'s HuCard ceiling.' },
+  ],
+  atari: [
+    { type:'link', paid:true, title:'Lady Bug', img:'assets/previews/lady-bug.webp', color:'#ff4757', price:'$10.00',
+      meta:'Maze chase, 99 levels · 1P · Champ Games — the 2006 original; Lady Bug Arcade will NOT run here',
+      url:'https://champ.games/store/ols/products/rom-lady-bug',
+      credit:'by Champ Games. Paid game, so not hosted here — buy the ROM from Champ Games and drop it in. This is the 2006 original (16K), which the maker lists for Javatari; the later Lady Bug Arcade uses CDFJ bankswitching and will not run in this room.' },
+    { type:'link', paid:true, title:'Squish \'Em Deluxe', img:'assets/previews/squish-em-deluxe.webp', color:'#2ed573', price:'$10.00',
+      meta:'Climbing action · 1P · Bob Montgomery / Champ Games — maker lists Javatari',
+      url:'https://champ.games/store/ols/products/rom-squish-em-deluxe',
+      credit:'by Bob Montgomery, via Champ Games. Paid game, so not hosted here — buy the ROM from Champ Games and drop it in. 8K F8 bankswitching, listed by the maker for Javatari.' },
+    { type:'link', paid:true, title:'Juno First', img:'assets/previews/juno-first.webp', color:'#00e5ff', price:'$10.00',
+      meta:'Vertical pseudo-3D shooter · 1P · Chris Walton / Champ Games — 32K F4',
+      url:'https://champ.games/store/ols/products/rom-juno-first',
+      credit:'by Chris Walton, via Champ Games. Paid game, so not hosted here — buy the ROM from Champ Games and drop it in. 32K F4 bankswitching, a format this room\'s engine supports.' },
+    { type:'link', paid:true, title:'Star Castle Arcade', img:'assets/previews/star-castle-arcade.webp', color:'#eccc68', price:'$10.00',
+      meta:'Arcade shooter · 1P · Walton & Jentzsch / Champ Games — 32K FA2',
+      url:'https://champ.games/store/ols/products/rom-star-castle-arcade',
+      credit:'by Chris Walton and Thomas Jentzsch, via Champ Games. Paid game, so not hosted here — buy the ROM from Champ Games and drop it in. 32K FA2 bankswitching, a format this room\'s engine supports.' },
+    { type:'link', paid:true, title:'Bobby Is Home', img:'assets/previews/bobby-is-home.webp', color:'#ffa502', price:'$4.99',
+      meta:'Platform/action · 1P · hammersdev — free demo on the maker page',
+      url:'https://hammersdev.itch.io/bobby-is-home',
+      credit:'by hammersdev. Paid game, so not hosted here — buy it from the maker and drop the ROM in. 32K F4, no DPC+ needed; the free demo tests the drop-in first.' },
+    { type:'link', paid:true, title:'Fate of a Bait', img:'assets/previews/fate-of-a-bait.webp', color:'#70a1ff', price:'$4.99',
+      meta:'Fishing/survival action, 9 stages · 1P · hammersdev — you are the worm',
+      url:'https://hammersdev.itch.io/fate-of-a-bait',
+      credit:'by hammersdev. Paid game, so not hosted here — buy it from the maker and drop the ROM in. 32K F4 bankswitching.' },
+    { type:'link', paid:true, title:'Minigun Miner', img:'assets/previews/minigun-miner.webp', color:'#ff9f43', price:'$4.99',
+      meta:'Recoil-digging action · 1P · Dr. Ludos — 32K SuperChip',
+      url:'https://drludos.itch.io/minigun-miner',
+      credit:'by Dr. Ludos. Paid game, so not hosted here — buy it from the maker and drop the ROM in. 32K SuperChip format.' },
+    { type:'link', paid:true, title:'Mission ARK', img:'assets/previews/mission-ark.webp', color:'#a55eea', price:'$7.99',
+      meta:'Platformer/exploration · 1P · artefacto games — 32KB',
+      url:'https://artefacto.itch.io/mission-ark',
+      credit:'by artefacto games. Paid game, so not hosted here — buy it from the maker and drop the ROM in. 32KB; the bankswitching scheme is not stated on the maker page, so if it will not boot, that is why — this room has no DPC+/CDF support.' },
+    { type:'link', paid:true, title:'Harry Peril', img:'assets/previews/harry-peril.webp', color:'#2ed573', price:'$7.99',
+      meta:'Adventure platformer, 4 worlds · 1P · artefacto games — 32KB',
+      url:'https://artefacto.itch.io/harry-peril',
+      credit:'by artefacto games. Paid game, so not hosted here — buy it from the maker and drop the ROM in. 32KB; the bankswitching scheme is not stated on the maker page, so if it will not boot, that is why — this room has no DPC+/CDF support.' },
+    { type:'link', paid:true, title:'Alpha Fighter', img:'assets/previews/alpha-fighter.webp', color:'#ff6b81', price:'$3.99',
+      meta:'Vertical arcade shooter · 1P · artefacto games — 16KB',
+      url:'https://artefacto.itch.io/alpha-fighter',
+      credit:'by artefacto games. Paid game, so not hosted here — buy it from the maker and drop the ROM in. 16KB; the bankswitching scheme is not stated on the maker page, so if it will not boot, that is why — this room has no DPC+/CDF support.' },
+  ],
+  arcade: [
+    { type:'link', paid:true, title:'Xeno Crisis (Neo Geo)', img:'assets/previews/xeno-crisis-neogeo.webp', color:'#ff4757', price:'£17.99',
+      meta:'Twin-stick arena shooter · 1–2P · Bitmap Bureau — needs your own neogeo.zip BIOS dropped in with it',
+      url:'https://shop.bitmapbureau.com/collections/neo-geo-mvs/products/xeno-crisis-neo-geo-aes-mvs-rom-download',
+      credit:'by Bitmap Bureau. Paid game, so not hosted here — buy the Neo Geo ROM download from the maker, keep the set filename, and drop it in together with your own neogeo.zip BIOS.' },
+    { type:'link', paid:true, title:'Cyborg Force', img:'assets/previews/cyborg-force.webp', color:'#00e5ff', price:'$9.97+',
+      meta:'Run-and-gun · 1–2P co-op · Neo Byte Force — maker lists FBNeo support; needs neogeo.zip BIOS',
+      url:'https://ozzyouzo.itch.io/cyborg-force',
+      credit:'by Neo Byte Force. Paid game, so not hosted here — buy it from the maker, extract the Neo Geo set (keep its filename), and drop it in together with your own neogeo.zip BIOS.' },
+    { type:'link', paid:true, title:'Captain Barrel', img:'assets/previews/captain-barrel.webp', color:'#ffa502', price:'$9.97+',
+      meta:'Single-screen puzzle/platform · 1–2P · Neo Byte Force — needs neogeo.zip BIOS',
+      url:'https://ozzyouzo.itch.io/captain-barrel',
+      credit:'by Neo Byte Force. Paid game, so not hosted here — buy it from the maker, extract the Neo Geo set (keep its filename), and drop it in together with your own neogeo.zip BIOS.' },
+    { type:'link', paid:true, title:'Yo-Yo Shuriken (Neo Geo)', img:'assets/previews/yo-yo-shuriken-neogeo.webp', color:'#ff6b81', price:'$6.99',
+      meta:'Arcade action · 1–2P · Dr. Ludos — needs your own neogeo.zip BIOS dropped in with it',
+      url:'https://drludos.itch.io/yo-yo-shuriken-neo-geo',
+      credit:'by Dr. Ludos. Paid game, so not hosted here — buy the Neo Geo version from the maker, keep the set filename, and drop it in together with your own neogeo.zip BIOS.' },
+  ],
+};
+
 const CONSOLES = {
   nes: {
     name:'NES', title:'NES ROOM', accent:'#e60012', exts:['nes'], accept:'.nes',
     dropTitle:'🎮 Got your own cartridge? Drop your .nes here',
-    shelfSub:'Games marked PLAY run right here. Games marked GET IT are free or paid from their makers but can’t be re-hosted here — grab the .nes from the maker, then drop it in above.',
+    freeSub:'These run right here in your browser — tap a PLAY card and play, nothing to download. GET IT cards are free or name-your-price from their makers: grab the .nes there, then drop it in above.',
+    buySub:'Top picks from their makers — buy the .nes there, then drop it in above and it plays here. Mapper 30 (NESmaker) and mapper 69 ROMs won\'t run in this room; if a maker offers a mapper-2 build, drop that file. Prices checked Dec 2026 — the maker\'s page has the final word.',
+    paid:PAID_GAMES.nes,
     games:NES_GAMES, channel:'CH 3 · 4:3 · CRT',
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + F/G</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .nes file.',
@@ -474,7 +702,10 @@ const CONSOLES = {
   snes: {
     name:'SNES', title:'SNES ROOM', accent:'#4b7bec', exts:['sfc','smc'], accept:'.sfc,.smc',
     dropTitle:'🎮 Got your own cartridge? Drop your .sfc here',
-    shelfSub:'This room starts bring-your-own: grab a homebrew ROM from its maker below, then drop the .sfc in above and it plays. Enhancement chips (Super FX, SA-1, DSP…) are emulated — no extra files needed.',
+    freeSub:'This room is bring-your-own: these are free from their makers — grab the .sfc there, then drop it in above and it plays. Enhancement chips (Super FX, SA-1, DSP…) are emulated, no extra files needed.',
+    buySub:'Paid SNES ROMs are genuinely scarce — one clean pick here, no padding. Buy the .sfc from its maker, drop it in above, and it plays. The free maker row below is where this room shines. Prices checked Dec 2026.',
+    paid:PAID_GAMES.snes,
+    thinBuy:true,
     games:SNES_GAMES, channel:'CH 3 · 4:3 · 16-BIT',
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z / X</b> Y / B</span><span><b>A / S</b> X / A</span><span><b>Q / W</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Drop in your own .sfc cartridge, or get a homebrew game from its maker below.',
@@ -482,7 +713,9 @@ const CONSOLES = {
   gameboy: {
     name:'GAME BOY', title:'GAME BOY ROOM', accent:'#9bbc0f', exts:['gb','gbc'], accept:'.gb,.gbc',
     dropTitle:'🎮 Got your own cartridge? Drop your .gb / .gbc here',
-    shelfSub:'Six games play right here — four shades of green, plus Game Boy Color titles in full color. Games marked GET IT come from their makers — grab the file there, then drop it in above.',
+    freeSub:'Six games play right here — four shades of green, plus Game Boy Color titles in full color. GET IT cards are free or pay-what-you-want from their makers: grab the file there, then drop it in above.',
+    buySub:'Top picks from their makers — mostly Incube8 Digital Editions (ROM + manual + cover art). Buy there, drop the .gb / .gbc in above, and it plays here. Prices checked Dec 2026 — the maker\'s page has the final word.',
+    paid:PAID_GAMES.gameboy,
     games:GAMEBOY_GAMES, channel:'HANDHELD · 10:9 · LCD',
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .gb / .gbc file.',
@@ -490,7 +723,10 @@ const CONSOLES = {
   gba: {
     name:'GBA', title:'GBA ROOM', accent:'#9147ff', exts:['gba'], accept:'.gba',
     dropTitle:'🎮 Got your own cartridge? Drop your .gba here',
-    shelfSub:'Four games play right here. Games marked GET IT come from their makers — grab the file there, then drop it in above. Game Boy (.gb) and Game Boy Color (.gbc) cartridges have their own room now.',
+    freeSub:'Four games play right here. GET IT cards are free from their makers — grab the .gba there, then drop it in above. Game Boy (.gb) and Game Boy Color (.gbc) cartridges have their own room.',
+    buySub:'The famous GBA homebrew is mostly free, so this paid shelf is short and honest — five picks, no padding. Buy the .gba from its maker, drop it in above, and it plays. Prices checked Dec 2026.',
+    paid:PAID_GAMES.gba,
+    thinBuy:true,
     games:GBA_GAMES, channel:'HANDHELD · 3:2 · LCD',
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>A / S</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .gba file.',
@@ -498,7 +734,9 @@ const CONSOLES = {
   genesis: {
     name:'GENESIS', title:'GENESIS ROOM', accent:'#00c853', exts:['md','gen','smd','bin'], accept:'.md,.gen,.smd,.bin',
     dropTitle:'🎮 Got your own cartridge? Drop your .md here',
-    shelfSub:'Ten open-source games play right here. Games marked GET IT are free from their makers but can’t be re-hosted here — grab the ROM there, then drop it in above. Mega Drive cartridges from any region play; the 6-button pad is emulated.',
+    freeSub:'Ten open-source games play right here. GET IT cards are free (name-your-price) from their makers — grab the ROM there, then drop it in above. Mega Drive cartridges from any region play; the 6-button pad is emulated.',
+    buySub:'Top picks from their makers — buy the ROM there, unzip it if it arrives zipped, then drop it in above and it plays here. Prices checked Dec 2026 in native currency — the maker\'s page has the final word.',
+    paid:PAID_GAMES.genesis,
     games:GENESIS_GAMES, channel:'CH 3 · 4:3 · 16-BIT',
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>A / S / D</b> A / B / C</span><span><b>Q / W / E</b> X / Y / Z</span><span><b>F</b> MODE</span><span><b>ENTER</b> START</span><span><b>P</b> PAUSE</span><span><b>P2:</b> SECOND GAMEPAD</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .md / .gen / .smd / .bin cartridge.',
@@ -507,7 +745,10 @@ const CONSOLES = {
     name:'TURBOGRAFX', title:'TURBOGRAFX ROOM', accent:'#ff7b1c', exts:['pce'], accept:'.pce',
     dropTitle:'🎮 Got your own HuCard? Drop your .pce here',
     dropSub:'or tap to browse — add a fan patch (.ips · .bps · .ups) with it and we patch locally. HuCard games only: CD-ROM² / TurboGrafx-CD games need a System Card and disc image, which this room does not play. It never leaves your browser',
-    shelfSub:'One mini HuCard plays right here — written for this room. Games marked GET IT are free or paid from their makers but can’t be re-hosted here — grab the .pce there, then drop it in above. HuCard only: CD games (System Card + disc) are not supported in this room.',
+    freeSub:'One mini HuCard plays right here — written for this room. GET IT cards are free or name-your-price from their makers: grab the .pce there, then drop it in above. HuCard only: CD games are not supported in this room.',
+    buySub:'Only two paid HuCard ROMs are legitimately on sale — thin is the honest count here. Buy the .pce from its maker, drop it in above, and it plays. HuCards up to 1MB only; CD games don\'t play in this room. Prices checked Dec 2026.',
+    paid:PAID_GAMES.turbografx,
+    thinBuy:true,
     games:TURBOGRAFX_GAMES, channel:'CH 3 · 4:3 · HUCARD',
     help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> II BUTTON</span><span><b>X</b> I BUTTON</span><span><b>ENTER</b> RUN</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .pce HuCard. CD games are not supported here — HuCards only.',
@@ -516,7 +757,9 @@ const CONSOLES = {
     name:'ATARI 2600', title:'ATARI 2600 ROOM', accent:'#e67e22', exts:['a26','bin'], accept:'.a26,.bin',
     dropTitle:'🎮 Got your own cartridge? Drop your .a26 here',
     dropSub:'or tap to browse — .a26 routes here from the lobby too; a .bin dropped inside this room plays as Atari (in the lobby .bin stays ambiguous, so it never auto-routes). Add a fan patch (.ips · .bps · .ups) with it and we patch locally. Joystick games only: paddle-dial games need a controller this room does not emulate. It never leaves your browser',
-    shelfSub:'Six homebrew games play right here — MIT and CC0 licensed, hosted with their license texts. Games marked GET IT come from their makers — grab the file there, then drop it in above. The console switches are real: SELECT picks the game variation, RESET starts it, DIFF flips the P1 difficulty switch. Paddle-only games will not play properly here — there is no paddle dial in this room.',
+    freeSub:'Six homebrew games play right here — MIT and CC0 licensed, hosted with their license texts. GET IT cards are free from their makers: grab the file there, then drop it in above. Joystick only — paddle-dial games need a controller this room doesn\'t emulate.',
+    buySub:'Top picks from their makers — buy the ROM there, then drop it in above. This room\'s engine has no DPC+/CDF bankswitching, so most modern Champ Games flagships won\'t run here; these picks use formats it supports, and cards say where that\'s unconfirmed. Prices checked Dec 2026.',
+    paid:PAID_GAMES.atari,
     games:ATARI_GAMES, channel:'CH 3 · 4:3 · WOODGRAIN',
     help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>X / SPACE</b> FIRE</span><span><b>ENTER</b> RESET SWITCH</span><span><b>SHIFT</b> SELECT SWITCH</span><span><b>F4</b> DIFFICULTY P1</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + G</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .a26 cartridge (a .bin dropped in this room plays as Atari). Most games start with the RESET switch or FIRE.',
@@ -525,8 +768,10 @@ const CONSOLES = {
     name:'ARCADE', title:'ARCADE ROOM', accent:'#ff0080', exts:['zip','7z'], accept:'.zip,.7z',
     dropTitle:'🕹️ Got your own arcade set? Drop the .zip here',
     dropSub:'keep the set’s original filename (e.g. robby.zip) — that name tells the cabinet which game it is. Neo Geo sets also need your own neogeo.zip BIOS: drop both together. Nothing is uploaded or stored',
-    shelfTitle:'★ THE ARCADE SHELF — FREE FROM MAMEDEV',
-    shelfSub:'This room is bring-your-own: no arcade ROMs or BIOS files are hosted here. The classics below were released by their makers for free, non-commercial use — grab the .zip from MAMEdev, keep its original filename, then drop it in above and coin up. Your own sets from boards you own work the same way.',
+    freeSub:'This room is bring-your-own: no arcade ROMs or BIOS files are hosted here. These classics were released by their makers for free, non-commercial use — grab the .zip from MAMEdev, keep its original filename, then drop it in above and coin up.',
+    buySub:'No classic arcade ROMs are legitimately sold as files, so this shelf is original Neo Geo homebrew only. Every pick needs your own neogeo.zip BIOS dropped in with the game, set filename kept. Prices checked Dec 2026.',
+    paid:PAID_GAMES.arcade,
+    thinBuy:true,
     games:ARCADE_GAMES, channel:'CABINET · COIN-OP · CRT',
     help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>Z X C V</b> BUTTONS 1–4</span><span><b>5</b> COIN</span><span><b>1</b> START</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> CONNECT BEFORE COIN-UP · SELECT+START PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Drop in your own arcade set (.zip, original filename kept) — or grab a free classic from the shelf below. Neo Geo sets: drop your neogeo.zip BIOS in with the game.',
@@ -680,7 +925,10 @@ function loadNes(bytes, title) {
   }
   const mapper = (bytes[6] >> 4) | (bytes[7] & 0xf0);
   if (!NES_MAPPERS.includes(mapper)) {
-    setStatus('"' + title + '" uses mapper ' + mapper + ', which this browser emulator does not support yet — it would boot to a black screen, so I have not loaded it. Try a desktop emulator like Mesen instead.', true);
+    setStatus('"' + title + '" uses mapper ' + mapper + ', which this browser emulator does not support yet — it would boot to a black screen, so I have not loaded it.' +
+      (mapper === 30 || mapper === 69
+        ? ' Mapper ' + mapper + ' is the usual culprit (NESmaker / FME-7): if the maker offers a mapper-2 build, drop that file instead, or use a desktop emulator like Mesen.'
+        : ' Try a desktop emulator like Mesen instead.'), true);
     return false;
   }
   ensureAudio();
@@ -1253,45 +1501,81 @@ document.addEventListener('drop', (e) => {
   if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
 });
 
-/* ---------- shelf + credits ---------- */
+/* ---------- shelf + credits ----------
+   Two tabs per room: PLAY FREE (default — hosted games plus free /
+   pay-what-you-want maker links, honestly chipped) and BUY & DROP IN
+   (only truly paid maker picks, price-chipped). Thin paid rooms
+   (SNES, GBA, TurboGrafx, Arcade) pair the BUY tab with a clearly
+   labelled FREE / PWYW row repeating that room's free maker links —
+   never counted in the BUY count, never padded with cart-only or
+   beta filler. Tab choice is not stored; every room opens on
+   PLAY FREE. */
+let shelfTab = 'free';
+function shelfCard(consoleId, g) {
+  let card;
+  if (g.type === 'play') {
+    card = document.createElement('button');
+    card.type = 'button';
+    card.addEventListener('click', () => loadShelfGame(consoleId, g, card));
+  } else {
+    card = document.createElement('a');
+    card.href = g.url; card.target = '_blank'; card.rel = 'noopener';
+  }
+  card.className = 'card';
+  card.style.setProperty('--c', g.color);
+  const chip = g.paid ? g.price : (g.type === 'link' ? (g.chip || 'FREE') : null);
+  const art = g.img
+    ? '<img class="card-img" alt="" loading="lazy" width="256" height="192">'
+    : '<span class="card-tile"></span>';
+  card.innerHTML = art +
+    '<span class="card-title"></span><span class="card-meta"></span>' +
+    (chip ? '<span class="price-chip"></span>' : '') +
+    '<span class="badge' + (g.type === 'play' ? '' : ' link') + '">' +
+    (g.type === 'play' ? '▶ PLAY' : 'GET IT ↗') + '</span>';
+  if (g.img) {
+    const img = card.querySelector('.card-img');
+    img.src = g.img;
+    img.alt = g.title + (g.type === 'play' ? ' gameplay screenshot'
+      : g.paid ? ' cover art from the maker' : ' original illustration (not a screenshot)');
+  } else {
+    const tile = card.querySelector('.card-tile');
+    tile.textContent = g.tile;
+    tile.style.background = 'linear-gradient(150deg,' + g.color + ',#141736)';
+    tile.style.whiteSpace = 'pre-line';
+  }
+  if (chip) card.querySelector('.price-chip').textContent = chip;
+  card.querySelector('.card-title').textContent = g.title;
+  card.querySelector('.card-meta').textContent = g.meta;
+  return card;
+}
 function renderShelf(consoleId) {
   const cfg = CONSOLES[consoleId];
   const shelf = $('shelf');
+  const freeRow = $('freeRow'), freeShelf = $('freeShelf');
   shelf.innerHTML = '';
-  cfg.games.forEach((g) => {
-    let card;
-    if (g.type === 'play') {
-      card = document.createElement('button');
-      card.type = 'button';
-      card.addEventListener('click', () => loadShelfGame(consoleId, g, card));
-    } else {
-      card = document.createElement('a');
-      card.href = g.url; card.target = '_blank'; card.rel = 'noopener';
-    }
-    card.className = 'card';
-    card.style.setProperty('--c', g.color);
-    const art = g.img
-      ? '<img class="card-img" alt="" loading="lazy" width="256" height="192">'
-      : '<span class="card-tile"></span>';
-    card.innerHTML = art +
-      '<span class="card-title"></span><span class="card-meta"></span>' +
-      '<span class="badge' + (g.type === 'play' ? '' : ' link') + '">' +
-      (g.type === 'play' ? '▶ PLAY' : 'GET IT ↗') + '</span>';
-    if (g.img) {
-      const img = card.querySelector('.card-img');
-      img.src = g.img;
-      img.alt = g.title + (g.type === 'play' ? ' gameplay screenshot' : ' original illustration (not a screenshot)');
-    } else {
-      const tile = card.querySelector('.card-tile');
-      tile.textContent = g.tile;
-      tile.style.background = 'linear-gradient(150deg,' + g.color + ',#141736)';
-      tile.style.whiteSpace = 'pre-line';
-    }
-    card.querySelector('.card-title').textContent = g.title;
-    card.querySelector('.card-meta').textContent = g.meta;
-    shelf.appendChild(card);
-  });
+  freeShelf.innerHTML = '';
+  const buy = shelfTab === 'buy';
+  $('tabFree').classList.toggle('active', !buy);
+  $('tabBuy').classList.toggle('active', buy);
+  $('tabFree').setAttribute('aria-selected', String(!buy));
+  $('tabBuy').setAttribute('aria-selected', String(buy));
+  $('tabFreeCount').textContent = cfg.games.length;
+  $('tabBuyCount').textContent = cfg.paid.length;
+  $('shelfSub').textContent = buy ? cfg.buySub : cfg.freeSub;
+  (buy ? cfg.paid : cfg.games).forEach((g) => shelf.appendChild(shelfCard(consoleId, g)));
+  const showFreeRow = buy && cfg.thinBuy;
+  freeRow.hidden = !showFreeRow;
+  if (showFreeRow) {
+    cfg.games.filter((g) => g.type === 'link')
+      .forEach((g) => freeShelf.appendChild(shelfCard(consoleId, g)));
+  }
 }
+$('tabFree').addEventListener('click', () => {
+  if (shelfTab !== 'free' && currentConsole) { shelfTab = 'free'; renderShelf(currentConsole); }
+});
+$('tabBuy').addEventListener('click', () => {
+  if (shelfTab !== 'buy' && currentConsole) { shelfTab = 'buy'; renderShelf(currentConsole); }
+});
 function renderCredits() {
   const list = $('creditList');
   list.innerHTML = '';
@@ -1300,7 +1584,7 @@ function renderCredits() {
     h.textContent = cfg.name;
     list.appendChild(h);
     const ul = document.createElement('ul');
-    cfg.games.forEach((g) => {
+    cfg.games.concat(cfg.paid).forEach((g) => {
       const li = document.createElement('li');
       const b = document.createElement('b');
       b.textContent = g.title;
@@ -1308,7 +1592,7 @@ function renderCredits() {
       li.appendChild(document.createTextNode(' — ' + g.credit + ' '));
       const a = document.createElement('a');
       a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = g.linkLabel || (g.type === 'play' ? 'Maker’s page ↗' : 'Get it from the maker ↗');
+      a.textContent = g.linkLabel || (g.type === 'play' ? 'Maker’s page ↗' : g.paid ? 'Buy it from the maker (' + g.price + ') ↗' : 'Get it from the maker ↗');
       li.appendChild(a);
       ul.appendChild(li);
     });
@@ -2002,7 +2286,7 @@ function padPress(btn, down, player) {
 let padFocusEl = null;
 function padFocusables() {
   if (!currentConsole) return Array.from(document.querySelectorAll('#lobbyView .door'));
-  return Array.from(document.querySelectorAll('#shelf .card'));
+  return Array.from(document.querySelectorAll('#shelfTabs .shelf-tab, #shelf .card, #freeShelf .card'));
 }
 function setPadFocus(el) {
   if (padFocusEl) padFocusEl.classList.remove('pad-focus');
@@ -2237,8 +2521,7 @@ async function render() {
   if (cfg.dropSub) $('roomDropSub').textContent = cfg.dropSub;
   else $('roomDropSub').textContent = 'or tap to browse — add a fan patch (.ips · .bps · .ups) with it and we patch locally. It never leaves your browser';
   $('roomFile').accept = cfg.accept + (consoleId === 'arcade' ? '' : ',.ips,.bps,.ups');
-  $('shelfTitle').textContent = cfg.shelfTitle || ('★ THE ' + cfg.name + ' SHELF — FREE HOMEBREW');
-  $('shelfSub').textContent = cfg.shelfSub;
+  $('shelfTitle').textContent = '★ THE SHELF';
   $('controlsHelp').innerHTML = cfg.help;
   /* Desktop chips under the console: same per-console keys, minus
      the touch chip (fine-pointer devices have no touch pad). */
@@ -2246,6 +2529,7 @@ async function render() {
   playCol.dataset.room = consoleId;
   screenEl.className = 'screen' + (consoleId === 'gba' ? ' gba' : consoleId === 'gameboy' ? ' gameboy' : consoleId === 'arcade' ? ' arcade' : '');
   if (changed || !$('shelf').children.length) {
+    shelfTab = 'free';
     renderShelf(consoleId);
     renderTouch(consoleId);
     splash.hidden = false;
