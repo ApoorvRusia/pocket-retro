@@ -83,7 +83,7 @@ and it plays. Full per-game credits, licenses, and sources are in
 | ⛶ **Big screen** | Full-screen and theater modes — the room's era artwork stays behind the TV in full screen, touch pad stays reachable. In every room, touch full screen goes edge-to-edge in portrait with the screen riding halfway up (same CRT position in NES, SNES, GBA, Genesis, and Arcade), Select/Start and the D-pad toggle in a row hugging the screen at a fixed 10px gap on any phone height, a clear gap (SNES/GBA: then the L/R row), then oversized play controls below, and fills the height in landscape (D-pad left, face buttons right, SELECT/START — Mode/Start on Genesis, COIN/START on Arcade — top-left clear of the pad, SNES/GBA L/R at the top corners) |
 | 🔊 **Sound** | Original chip audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — memory only, gone when you close it (not in the TurboGrafx room yet — its engine has no save-state support, so the buttons are disabled there rather than faked) |
-| ⏸️ **Pause & reset** | From the TV bar, like a real console |
+| ⏸️ **Pause & reset** | From the TV bar, like a real console — the power and channel labels sit on one centered front-panel strip under the screen, with the pause, reset, sound, save, load, theater, and full-screen buttons centered in rows below it |
 
 ## Privacy by design
 
