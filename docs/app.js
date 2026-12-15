@@ -104,6 +104,89 @@ for (const mq of [reducedMotion, phoneScreen]) {
   }
 }
 
+/* Animated lobby tiles: the door's small static tile frame paints
+   first (CSS), then a tile-sized animated WebP swaps in only while
+   that door is on screen. Scrolling it away (or entering a room,
+   which hides the lobby) removes the animated source, so off-screen
+   doors cost no decode. Reduced motion never fetches the animated
+   file, and only the current orientation's set is ever requested:
+   portrait posters on phones, landscape tiles on wider screens. */
+const doorEls = Array.from(document.querySelectorAll('#lobbyView .door'));
+const visibleDoors = new Set();
+function doorAnimUrl(door) {
+  return 'assets/tiles/' + door.dataset.room +
+    (phoneScreen.matches ? '-phone' : '') + '-anim.webp?v=26';
+}
+function pauseDoorArt(door) {
+  door._artToken = (door._artToken || 0) + 1;
+  const img = door.querySelector('.door-art');
+  img.classList.remove('playing');
+  img.removeAttribute('src');
+  door.dataset.art = reducedMotion.matches ? 'static' : 'paused';
+}
+function playDoorArt(door) {
+  if (reducedMotion.matches || document.hidden || lobbyView.hidden ||
+      !visibleDoors.has(door)) {
+    pauseDoorArt(door);
+    return;
+  }
+  const img = door.querySelector('.door-art');
+  const url = doorAnimUrl(door);
+  if (img.classList.contains('playing') && img.src.endsWith(url)) return;
+  const token = (door._artToken = (door._artToken || 0) + 1);
+  door.dataset.art = 'loading';
+  const probe = new Image();
+  probe.onload = () => {
+    (probe.decode ? probe.decode().catch(() => {}) : Promise.resolve())
+      .then(() => {
+        if (token !== door._artToken || !visibleDoors.has(door) ||
+            reducedMotion.matches || document.hidden || lobbyView.hidden) return;
+        img.src = url;
+        img.classList.add('playing');
+        door.dataset.art = 'playing';
+      });
+  };
+  probe.onerror = () => {
+    if (token === door._artToken) door.dataset.art = 'static';
+  };
+  probe.src = url;
+}
+function refreshDoorArt() {
+  for (const door of doorEls) {
+    if (visibleDoors.has(door)) playDoorArt(door);
+    else pauseDoorArt(door);
+  }
+}
+if ('IntersectionObserver' in window) {
+  const doorObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        visibleDoors.add(entry.target);
+        playDoorArt(entry.target);
+      } else {
+        visibleDoors.delete(entry.target);
+        pauseDoorArt(entry.target);
+      }
+    }
+  }, { rootMargin: '240px 0px', threshold: 0.01 });
+  for (const door of doorEls) {
+    door.dataset.art = reducedMotion.matches ? 'static' : 'paused';
+    doorObserver.observe(door);
+  }
+} else {
+  for (const door of doorEls) visibleDoors.add(door);
+  refreshDoorArt();
+}
+for (const mq of [reducedMotion, phoneScreen]) {
+  if (mq.addEventListener) {
+    mq.addEventListener('change', () => {
+      for (const door of doorEls) pauseDoorArt(door);
+      refreshDoorArt();
+    });
+  }
+}
+document.addEventListener('visibilitychange', refreshDoorArt);
+
 const NES_GAMES = [
   { type:'play', title:'Super Tilt Bro', img:'assets/previews/super-tilt-bro.png', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
     meta:'Versus platform fighter · 1–2P · by sgadrat', url:'https://sgadrat.itch.io/super-tilt-bro',
