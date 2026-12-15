@@ -959,7 +959,7 @@ async function loadBytes(consoleId, bytes, title, note, opts) {
     snes: 'Arrows = D-pad, Z/X = Y/B, A/S = X/A, Q/W = L/R, Enter = Start.',
     gameboy: 'Arrows = D-pad, Z = B, X = A, Enter = Start, Shift = Select.',
     gba: 'Arrows = D-pad, Z = B, X = A, A/S = L/R, Enter = Start.',
-    genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, Enter = Start.',
+    genesis: 'Arrows = D-pad, A/S/D = A/B/C, Q/W/E = X/Y/Z, F = Mode, Enter = Start.',
     turbografx: 'Arrows = D-pad, Z = II, X = I, Enter = Run, Shift = Select. No save states in this room yet.',
     atari: 'Arrows = joystick, X/Space = fire, Enter = RESET switch, Shift = SELECT switch, F4 = difficulty. Many games start with RESET or FIRE.',
     arcade: window.matchMedia('(pointer: coarse)').matches
@@ -1259,7 +1259,8 @@ const TOUCH = {
   gameboy: { shoulders: [], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   gba:  { shoulders: ['L', 'R'], sys: ['SELECT', 'START'], face: [['B', 'only-b'], ['A', 'only-a']] },
   genesis: { shoulders: [], sys: ['MODE', 'START'], faceClass: 'face6',
-    face: [['X', ''], ['Y', ''], ['Z', ''], ['A', ''], ['B', ''], ['C', '']] },
+    face: [['X', 'face-x'], ['Y', 'face-y'], ['Z', 'face-z'],
+           ['A', 'face-a'], ['B', 'face-b'], ['C', 'face-c']] },
   arcade: { shoulders: [], sys: ['COIN', 'START'],
     face: [['A', ''], ['B', ''], ['C', ''], ['D', '']] },
   /* TurboGrafx pad: SELECT + RUN (the START slot shows RUN), II/I in
@@ -1482,6 +1483,11 @@ function snesHitR() {
   return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
     ? 0.62 : 0.58;
 }
+const GENESIS_BRIDGE_R = 0.65; /* 6-button centers sit ~1.04 diameters
+   apart along the slant, so a tighter radius keeps the same feel:
+   pure center aim and a 30% roll don't trigger, the second button
+   joins from ~38% of the roll between A-B / B-C */
+function genesisBridgeR() { return GENESIS_BRIDGE_R; }
 function abBridgeR() {
   return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
     ? AB_BRIDGE_R_PORTRAIT : AB_BRIDGE_R;
@@ -1567,9 +1573,9 @@ function renderTouch(consoleId) {
     shoulderRow.appendChild(btn);
   });
   const pad = $('touchPad');
-  /* NES/Game Boy/SNES/GBA/TurboGrafx/Atari: pentagon pad (cardinals meeting at the
+  /* NES/Game Boy/SNES/GBA/TurboGrafx/Atari/Genesis: pentagon pad (cardinals meeting at the
      center, corner diagonals in 8-way) + face slide-to-press. */
-  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'gba' || consoleId === 'turbografx' || consoleId === 'atari';
+  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'gba' || consoleId === 'turbografx' || consoleId === 'atari' || consoleId === 'genesis';
   dpadPointers.clear();
   abPointers.clear();
   pad.innerHTML =
@@ -1631,6 +1637,7 @@ function renderTouch(consoleId) {
     /* Bridge hints in the gaps between the faces: A+B everywhere;
        SNES also gets Y+B (run+jump). X-Y/X-A stay slide-only. */
     const pairs = consoleId === 'snes' ? [['Y', 'B'], ['A', 'B']]
+      : consoleId === 'genesis' ? [['A', 'B'], ['B', 'C']]
       : consoleId === 'turbografx' ? [['I', 'II']]
       : consoleId === 'atari' ? [] : [['A', 'B']];
     pairs.forEach((pair) => {
@@ -1643,7 +1650,8 @@ function renderTouch(consoleId) {
     });
     bindPentagonPad(pad.querySelector('.dpad'));
     bindAbCluster(face, pairs,
-      consoleId === 'snes' ? snesBridgeR : abBridgeR,
+      consoleId === 'snes' ? snesBridgeR
+      : consoleId === 'genesis' ? genesisBridgeR : abBridgeR,
       consoleId === 'snes' ? snesHitR : null);
     pad.querySelectorAll('.sys [data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
   } else {
