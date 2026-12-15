@@ -897,6 +897,16 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
  body.intro-playing #roomView .shoulder,body.intro-playing #roomView .panel,
  body.lobby-fade #lobbyView{animation:none}
 }
+
+/* Gamepad toast + menu focus (TV play) */
+#padToast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:90;
+ background:rgba(10,12,28,.92);color:#fff;border:2px solid var(--gold,#ffd32a);border-radius:999px;
+ padding:10px 20px;font-weight:800;letter-spacing:.4px;font-size:15px;opacity:0;pointer-events:none;
+ transition:opacity .25s,transform .25s;max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+#padToast.show{opacity:1;transform:translate(-50%,0)}
+.pad-focus{outline:3px solid var(--gold,#ffd32a)!important;outline-offset:3px;
+ box-shadow:0 0 0 6px rgba(255,211,42,.25),0 18px 44px rgba(0,0,0,.55)!important}
+@media(prefers-reduced-motion:reduce){#padToast{transition:none}}
 </style>
 </head>
 <body>
@@ -1053,6 +1063,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=21"></script>
+<script type="module" src="app.js?v=22"></script>
 </body>
 </html>

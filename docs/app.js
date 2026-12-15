@@ -385,7 +385,7 @@ const CONSOLES = {
     dropTitle:'🎮 Got your own cartridge? Drop your .nes here',
     shelfSub:'Games marked PLAY run right here. Games marked GET IT are free or paid from their makers but can’t be re-hosted here — grab the .nes from the maker, then drop it in above.',
     games:NES_GAMES, channel:'CH 3 · 4:3 · CRT',
-    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + F/G</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + F/G</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .nes file.',
   },
   snes: {
@@ -393,7 +393,7 @@ const CONSOLES = {
     dropTitle:'🎮 Got your own cartridge? Drop your .sfc here',
     shelfSub:'This room starts bring-your-own: grab a homebrew ROM from its maker below, then drop the .sfc in above and it plays. Enhancement chips (Super FX, SA-1, DSP…) are emulated — no extra files needed.',
     games:SNES_GAMES, channel:'CH 3 · 4:3 · 16-BIT',
-    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z / X</b> Y / B</span><span><b>A / S</b> X / A</span><span><b>Q / W</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z / X</b> Y / B</span><span><b>A / S</b> X / A</span><span><b>Q / W</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Drop in your own .sfc cartridge, or get a homebrew game from its maker below.',
   },
   gameboy: {
@@ -401,7 +401,7 @@ const CONSOLES = {
     dropTitle:'🎮 Got your own cartridge? Drop your .gb / .gbc here',
     shelfSub:'Six games play right here — four shades of green, plus Game Boy Color titles in full color. Games marked GET IT come from their makers — grab the file there, then drop it in above.',
     games:GAMEBOY_GAMES, channel:'HANDHELD · 10:9 · LCD',
-    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .gb / .gbc file.',
   },
   gba: {
@@ -409,7 +409,7 @@ const CONSOLES = {
     dropTitle:'🎮 Got your own cartridge? Drop your .gba here',
     shelfSub:'Four games play right here. Games marked GET IT come from their makers — grab the file there, then drop it in above. Game Boy (.gb) and Game Boy Color (.gbc) cartridges have their own room now.',
     games:GBA_GAMES, channel:'HANDHELD · 3:2 · LCD',
-    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>A / S</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span><span><b>A / S</b> L / R</span><span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .gba file.',
   },
   genesis: {
@@ -417,7 +417,7 @@ const CONSOLES = {
     dropTitle:'🎮 Got your own cartridge? Drop your .md here',
     shelfSub:'Ten open-source games play right here. Games marked GET IT are free from their makers but can’t be re-hosted here — grab the ROM there, then drop it in above. Mega Drive cartridges from any region play; the 6-button pad is emulated.',
     games:GENESIS_GAMES, channel:'CH 3 · 4:3 · 16-BIT',
-    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>A / S / D</b> A / B / C</span><span><b>Q / W / E</b> X / Y / Z</span><span><b>F</b> MODE</span><span><b>ENTER</b> START</span><span><b>P</b> PAUSE</span><span><b>P2:</b> GAMEPAD</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>A / S / D</b> A / B / C</span><span><b>Q / W / E</b> X / Y / Z</span><span><b>F</b> MODE</span><span><b>ENTER</b> START</span><span><b>P</b> PAUSE</span><span><b>P2:</b> SECOND GAMEPAD</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .md / .gen / .smd / .bin cartridge.',
   },
   turbografx: {
@@ -426,7 +426,7 @@ const CONSOLES = {
     dropSub:'or tap to browse — add a fan patch (.ips · .bps · .ups) with it and we patch locally. HuCard games only: CD-ROM² / TurboGrafx-CD games need a System Card and disc image, which this room does not play. It never leaves your browser',
     shelfSub:'One mini HuCard plays right here — written for this room. Games marked GET IT are free or paid from their makers but can’t be re-hosted here — grab the .pce there, then drop it in above. HuCard only: CD games (System Card + disc) are not supported in this room.',
     games:TURBOGRAFX_GAMES, channel:'CH 3 · 4:3 · HUCARD',
-    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> II BUTTON</span><span><b>X</b> I BUTTON</span><span><b>ENTER</b> RUN</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> II BUTTON</span><span><b>X</b> I BUTTON</span><span><b>ENTER</b> RUN</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .pce HuCard. CD games are not supported here — HuCards only.',
   },
   atari: {
@@ -435,7 +435,7 @@ const CONSOLES = {
     dropSub:'or tap to browse — .a26 routes here from the lobby too; a .bin dropped inside this room plays as Atari (in the lobby .bin stays ambiguous, so it never auto-routes). Add a fan patch (.ips · .bps · .ups) with it and we patch locally. Joystick games only: paddle-dial games need a controller this room does not emulate. It never leaves your browser',
     shelfSub:'Six homebrew games play right here — MIT and CC0 licensed, hosted with their license texts. Games marked GET IT come from their makers — grab the file there, then drop it in above. The console switches are real: SELECT picks the game variation, RESET starts it, DIFF flips the P1 difficulty switch. Paddle-only games will not play properly here — there is no paddle dial in this room.',
     games:ATARI_GAMES, channel:'CH 3 · 4:3 · WOODGRAIN',
-    help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>X / SPACE</b> FIRE</span><span><b>ENTER</b> RESET SWITCH</span><span><b>SHIFT</b> SELECT SWITCH</span><span><b>F4</b> DIFFICULTY P1</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + G</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>X / SPACE</b> FIRE</span><span><b>ENTER</b> RESET SWITCH</span><span><b>SHIFT</b> SELECT SWITCH</span><span><b>F4</b> DIFFICULTY P1</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + G</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Pick a game from the shelf, or drop in your own .a26 cartridge (a .bin dropped in this room plays as Atari). Most games start with the RESET switch or FIRE.',
   },
   arcade: {
@@ -445,7 +445,7 @@ const CONSOLES = {
     shelfTitle:'★ THE ARCADE SHELF — FREE FROM MAMEDEV',
     shelfSub:'This room is bring-your-own: no arcade ROMs or BIOS files are hosted here. The classics below were released by their makers for free, non-commercial use — grab the .zip from MAMEdev, keep its original filename, then drop it in above and coin up. Your own sets from boards you own work the same way.',
     games:ARCADE_GAMES, channel:'CABINET · COIN-OP · CRT',
-    help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>Z X C V</b> BUTTONS 1–4</span><span><b>5</b> COIN</span><span><b>1</b> START</span><span><b>P</b> PAUSE</span><span><b>GAMEPAD</b> P1 IF CONNECTED AT START</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
+    help:'<span><b>← ↑ ↓ →</b> JOYSTICK</span><span><b>Z X C V</b> BUTTONS 1–4</span><span><b>5</b> COIN</span><span><b>1</b> START</span><span><b>P</b> PAUSE</span><span><b>🎮 GAMEPAD</b> CONNECT BEFORE COIN-UP · SELECT+START PAUSE</span><span><b>🎮 GAMEPAD</b> D-PAD + A/B · SELECT+START PAUSE</span><span><b>TOUCH</b> ON-SCREEN PAD</span>',
     ready:'Drop in your own arcade set (.zip, original filename kept) — or grab a free classic from the shelf below. Neo Geo sets: drop your neogeo.zip BIOS in with the game.',
     pickText:'INSERT COIN',
   },
@@ -1325,8 +1325,10 @@ function touchSet(btn, down) {
     touchHeld[part] = n;
     if (down && n === 1) touchPress(part, true);
     if (!down && n === 0) touchPress(part, false);
-    const el = document.querySelector('#touchPad .dpad [data-btn="' + part + '"]');
-    if (el) el.classList.toggle('pressed', n > 0);
+    /* Light the on-screen button too — touch, keyboard-path, and
+       gamepad presses all show on the pad. */
+    document.querySelectorAll('#touchPad [data-btn="' + part + '"]')
+      .forEach((el) => el.classList.toggle('pressed', n > 0));
   });
 }
 function bindTouch(el, btn) {
@@ -1846,6 +1848,205 @@ btnTheater.addEventListener('click', () => {
   btnTheater.textContent = on ? '⤢ SHELF' : '⤢ THEATER';
   btnTheater.blur();
 });
+
+/* ---------- gamepad polish (TV play) ----------
+   One layer for every room, standard Gamepad API mapping (Xbox /
+   Switch Pro / 8BitDo): 0=A 1=B 2=X 3=Y 4=LB 5=RB 8=Select
+   9=Start 12-15=D-pad, left stick with a deadzone. Note: the
+   standard mapping is positional, so on a Switch Pro pad the
+   printed A/B labels sit swapped versus these indices — the
+   bottom button always confirms in menus.
+   NES / SNES / Game Boy / GBA / TurboGrafx / Atari engines have no
+   native pad reading, so this layer drives them through the same
+   press paths as touch and keyboard (player 2 on NES and Atari,
+   the rooms whose engines expose a second pad here). Genesis
+   (BlastEm) and Arcade (FBNeo) read real pads natively through
+   SDL with sensible defaults, so this layer leaves their gameplay
+   input alone — no double presses — and only adds the toast,
+   menu navigation, and system combos there. SNES / GBA / Game Boy
+   / TurboGrafx are single-pad in this build, honestly: a second
+   controller still navigates menus but does not drive player 2.
+   Combos (hold Select): +Start pause, +LB mute, +RB reset,
+   +B back to lobby. Menu mode (lobby, or a room with no game
+   loaded): D-pad/stick moves a visible focus over doors and
+   shelf cards, A launches, B goes back. */
+const PAD_MAP = {
+  nes:       { A:[0], B:[1], SELECT:[8], START:[9] },
+  gameboy:   { A:[0], B:[1], SELECT:[8], START:[9] },
+  snes:      { A:[0], B:[1], X:[2], Y:[3], L:[4], R:[5], SELECT:[8], START:[9] },
+  gba:       { A:[0], B:[1], L:[4], R:[5], SELECT:[8], START:[9] },
+  turbografx:{ I:[0], II:[1], SELECT:[8], START:[9] },
+  atari:     { FIRE:[0,1], SELECT:[8], START:[9], DIFF:[3] },
+  /* genesis + arcade: native engine pad reading, see above */
+};
+const PAD_P2_ROOMS = { nes:true, atari:true };
+const PAD_DEADZONE = 0.35;
+const padToast = document.createElement('div');
+padToast.id = 'padToast';
+padToast.setAttribute('role', 'status');
+document.body.appendChild(padToast);
+let padToastTimer = null;
+function showPadToast(msg) {
+  padToast.textContent = msg;
+  padToast.classList.add('show');
+  clearTimeout(padToastTimer);
+  padToastTimer = setTimeout(() => padToast.classList.remove('show'), 3200);
+}
+function padName(id) {
+  return String(id || 'Gamepad').replace(/\s*\(.*\)\s*$/, '').trim() || 'Gamepad';
+}
+function realPads() {
+  if (!navigator.getGamepads) return [];
+  return Array.from(navigator.getGamepads() || [])
+    .filter((p) => p && p.connected && p.id !== 'Pocket Retro touch pad')
+    .sort((a, b) => a.index - b.index);
+}
+function padPress(btn, down, player) {
+  if (!currentConsole) return;
+  if (player === 2) {
+    if (currentConsole === 'nes') { ensureAudio(); nesPress(btn, down, 2); }
+    else if (currentConsole === 'atari') {
+      const p2 = { UP:'P2UP', DOWN:'P2DOWN', LEFT:'P2LEFT', RIGHT:'P2RIGHT', FIRE:'P2FIRE' }[btn];
+      if (p2) atariPress(p2, down);
+    }
+    return;
+  }
+  /* Player 1 rides the touch path: same routing, same pressed
+     visuals on the on-screen pad. */
+  touchSet(btn, down);
+}
+/* Menu navigation */
+let padFocusEl = null;
+function padFocusables() {
+  if (!currentConsole) return Array.from(document.querySelectorAll('#lobbyView .door'));
+  return Array.from(document.querySelectorAll('#shelf .card'));
+}
+function setPadFocus(el) {
+  if (padFocusEl) padFocusEl.classList.remove('pad-focus');
+  padFocusEl = el || null;
+  if (padFocusEl) {
+    padFocusEl.classList.add('pad-focus');
+    padFocusEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+function padNav(dir) {
+  const items = padFocusables().filter((el) => el.offsetParent !== null);
+  if (!items.length) return;
+  if (!padFocusEl || !items.includes(padFocusEl)) { setPadFocus(items[0]); return; }
+  const r = padFocusEl.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let best = null, bestScore = Infinity;
+  items.forEach((el) => {
+    if (el === padFocusEl) return;
+    const q = el.getBoundingClientRect();
+    const dx = (q.left + q.width / 2) - cx, dy = (q.top + q.height / 2) - cy;
+    const along = dir === 'RIGHT' ? dx : dir === 'LEFT' ? -dx : dir === 'DOWN' ? dy : -dy;
+    if (along <= 4) return;
+    const across = (dir === 'LEFT' || dir === 'RIGHT') ? Math.abs(dy) : Math.abs(dx);
+    const score = along + across * 2;
+    if (score < bestScore) { bestScore = score; best = el; }
+  });
+  if (best) setPadFocus(best);
+}
+function padMenuMode() { return !currentConsole || !currentTitle; }
+/* Per-pad previous state for edge detection + nav repeat. */
+const padState = new Map(); /* index -> {buttons:Set, dirs:Set, navAt, navDir} */
+let padRaf = null;
+function padDirs(pad) {
+  const dirs = new Set();
+  const b = pad.buttons || [];
+  if (b[12] && b[12].pressed) dirs.add('UP');
+  if (b[13] && b[13].pressed) dirs.add('DOWN');
+  if (b[14] && b[14].pressed) dirs.add('LEFT');
+  if (b[15] && b[15].pressed) dirs.add('RIGHT');
+  const ax = (pad.axes && pad.axes[0]) || 0, ay = (pad.axes && pad.axes[1]) || 0;
+  if (ax < -PAD_DEADZONE) dirs.add('LEFT');
+  if (ax > PAD_DEADZONE) dirs.add('RIGHT');
+  if (ay < -PAD_DEADZONE) dirs.add('UP');
+  if (ay > PAD_DEADZONE) dirs.add('DOWN');
+  return dirs;
+}
+function padPoll() {
+  const pads = realPads();
+  const seen = new Set();
+  pads.forEach((pad, order) => {
+    seen.add(pad.index);
+    const player = order + 1;
+    let st = padState.get(pad.index);
+    if (!st) { st = { buttons:new Set(), dirs:new Set(), navAt:0, navDir:null }; padState.set(pad.index, st); }
+    const pressed = new Set();
+    (pad.buttons || []).forEach((btn, i) => { if (btn && btn.pressed) pressed.add(i); });
+    const dirs = padDirs(pad);
+    const menu = padMenuMode();
+    const selectHeld = pressed.has(8);
+    /* System combos: Select + Start/LB/RB/B. The combo button is
+       swallowed so it never reaches the game. */
+    const combo = (i) => selectHeld && pressed.has(i) && !st.buttons.has(i);
+    let swallowed = new Set();
+    if (currentTitle && combo(9)) { togglePause(); swallowed.add(9); }
+    if (currentTitle && combo(4)) { btnMute.click(); swallowed.add(4); }
+    if (currentTitle && combo(5)) { btnReset.click(); swallowed.add(5); }
+    if (currentConsole && combo(1)) { swallowed.add(1); setPadFocus(null); location.hash = '#/'; }
+    if (menu) {
+      /* Navigation with key-repeat feel: first step, then repeat. */
+      const dir = ['UP','DOWN','LEFT','RIGHT'].find((d) => dirs.has(d));
+      const now = performance.now();
+      if (dir && (dir !== st.navDir || now - st.navAt > (st.navRepeat ? 160 : 420))) {
+        padNav(dir);
+        st.navAt = now; st.navRepeat = dir === st.navDir;
+      }
+      if (!dir) st.navRepeat = false;
+      st.navDir = dir || null;
+      if (pressed.has(0) && !st.buttons.has(0) && padFocusEl) padFocusEl.click();
+      if (pressed.has(1) && !st.buttons.has(1) && currentConsole && !selectHeld) {
+        setPadFocus(null); location.hash = '#/';
+      }
+    } else if (currentConsole && PAD_MAP[currentConsole] &&
+               (player === 1 || PAD_P2_ROOMS[currentConsole])) {
+      const map = PAD_MAP[currentConsole];
+      Object.keys(map).forEach((btn) => {
+        const down = map[btn].some((i) => pressed.has(i) && !swallowed.has(i));
+        const was = map[btn].some((i) => st.buttons.has(i));
+        if (down !== was) padPress(btn, down, player);
+      });
+      ['UP','DOWN','LEFT','RIGHT'].forEach((d) => {
+        if (dirs.has(d) !== st.dirs.has(d)) padPress(d, dirs.has(d), player);
+      });
+    }
+    st.buttons = pressed;
+    st.dirs = dirs;
+  });
+  /* Release anything held by a pad that vanished mid-press. */
+  Array.from(padState.keys()).forEach((idx) => {
+    if (seen.has(idx)) return;
+    const st = padState.get(idx);
+    if (currentConsole && PAD_MAP[currentConsole]) {
+      Object.keys(PAD_MAP[currentConsole]).forEach((btn) => {
+        if (PAD_MAP[currentConsole][btn].some((i) => st.buttons.has(i))) padPress(btn, false, 1);
+      });
+      st.dirs.forEach((d) => padPress(d, false, 1));
+    }
+    padState.delete(idx);
+  });
+  if (!pads.length && padRaf) { clearInterval(padRaf); padRaf = null; }
+}
+/* Interval, not rAF: keeps polling steady on TV browsers and
+   while the intro/fullscreen transitions run. */
+function padStartPolling() { if (!padRaf) padRaf = setInterval(padPoll, 16); }
+window.addEventListener('gamepadconnected', (e) => {
+  if (!e.gamepad || e.gamepad.id === 'Pocket Retro touch pad') return;
+  const pads = realPads();
+  const player = pads.findIndex((p) => p.index === e.gamepad.index) + 1;
+  showPadToast('🎮 ' + padName(e.gamepad.id) + ' connected' +
+    (player > 0 ? ' — Player ' + player : '') +
+    (padMenuMode() ? ' · D-pad + A to pick' : ''));
+  padStartPolling();
+});
+window.addEventListener('gamepaddisconnected', (e) => {
+  if (!e.gamepad || e.gamepad.id === 'Pocket Retro touch pad') return;
+  showPadToast('🎮 ' + padName(e.gamepad.id) + ' disconnected');
+});
+if (realPads().length) padStartPolling();
 
 /* ---------- room-entry intro (all rooms) ----------
    Entering a room: its era art full-bleed, room name pops in the
