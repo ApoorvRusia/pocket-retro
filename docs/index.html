@@ -64,23 +64,32 @@ h1 .accent{color:var(--gold)}
 /* Lobby doors hybrid (owner pick): desktop era-art tiles (room art
    crop, gradient, name/count/desc/enter overlay, floating like the
    shelf cards); phones get tall poster cards (see phone block at
-   the end of this style). Static frames only, screen-size-aware:
-   landscape art on wide screens, portrait art on phones — the
-   non-matching media query's art is never fetched. */
-.door{background-size:cover;background-position:center 72%;
+   the end of this style). A small static tile frame paints first;
+   app.js then swaps in a tile-sized animated WebP only while the
+   door is on screen (never under reduced motion), screen-size-
+   aware: landscape art on wide screens, portrait art on phones —
+   the non-matching orientation is never fetched. */
+.door{overflow:hidden;isolation:isolate;background-size:cover;background-position:center 72%;
  text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.95)}
+.door>.door-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ object-position:center 72%;z-index:0;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.door-art.playing{opacity:1}
+.door::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(4,6,28,.05) 30%,var(--door-shade,rgba(4,6,28,.9)) 88%)}
+.door>*{position:relative;z-index:2}
+.door>.count{position:absolute;z-index:3}
 .door .count{position:absolute;top:14px;right:14px;font-size:10px;font-weight:800;
  letter-spacing:2px;color:var(--gold);background:rgba(0,0,0,.62);
  border:1.5px solid rgba(255,211,42,.55);border-radius:999px;padding:5px 10px}
 .door .era{color:var(--gold);align-self:flex-start;background:rgba(0,0,0,.5);border-radius:999px;padding:3px 9px}
-.door.nes{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(40,0,6,.88) 88%),url("assets/backgrounds/nes.webp?v=25");border-color:rgba(230,0,18,.65)}
-.door.gameboy{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(8,32,8,.9) 88%),url("assets/backgrounds/gameboy.webp?v=25");border-color:rgba(155,188,15,.6)}
-.door.snes{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(10,16,64,.9) 88%),url("assets/backgrounds/snes.webp?v=25");border-color:rgba(75,123,236,.65)}
-.door.gba{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(34,10,78,.9) 88%),url("assets/backgrounds/gba.webp?v=25");border-color:rgba(145,71,255,.65)}
-.door.genesis{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(0,34,18,.92) 88%),url("assets/backgrounds/genesis.webp?v=25");border-color:rgba(0,200,100,.55)}
-.door.arcade{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(43,0,84,.92) 88%),url("assets/backgrounds/arcade.webp?v=25");border-color:rgba(0,229,255,.65);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 18px rgba(255,0,128,.35)}
-.door.turbografx{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(80,26,0,.9) 88%),url("assets/backgrounds/turbografx.webp?v=25");border-color:rgba(255,123,28,.65)}
-.door.atari{background-image:linear-gradient(180deg,rgba(4,6,28,.05) 30%,rgba(42,20,5,.92) 88%),url("assets/backgrounds/atari.webp?v=25");border-color:rgba(255,211,42,.55)}
+.door.nes{--door-shade:rgba(40,0,6,.88);background-image:url("assets/tiles/nes.webp?v=26");border-color:rgba(230,0,18,.65)}
+.door.gameboy{--door-shade:rgba(8,32,8,.9);background-image:url("assets/tiles/gameboy.webp?v=26");border-color:rgba(155,188,15,.6)}
+.door.snes{--door-shade:rgba(10,16,64,.9);background-image:url("assets/tiles/snes.webp?v=26");border-color:rgba(75,123,236,.65)}
+.door.gba{--door-shade:rgba(34,10,78,.9);background-image:url("assets/tiles/gba.webp?v=26");border-color:rgba(145,71,255,.65)}
+.door.genesis{--door-shade:rgba(0,34,18,.92);background-image:url("assets/tiles/genesis.webp?v=26");border-color:rgba(0,200,100,.55)}
+.door.arcade{--door-shade:rgba(43,0,84,.92);background-image:url("assets/tiles/arcade.webp?v=26");border-color:rgba(0,229,255,.65);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 18px rgba(255,0,128,.35)}
+.door.turbografx{--door-shade:rgba(80,26,0,.9);background-image:url("assets/tiles/turbografx.webp?v=26");border-color:rgba(255,123,28,.65)}
+.door.atari{--door-shade:rgba(42,20,5,.92);background-image:url("assets/tiles/atari.webp?v=26");border-color:rgba(255,211,42,.55)}
 /* 8 doors, tidy grid: three across on desktop (last row two),
    poster cards two-wide on phones. */
 .door.gameboy .era{color:#cfe08a}
@@ -111,7 +120,7 @@ h1 .accent{color:var(--gold)}
 .game-name{font-size:clamp(24px,5vw,42px);letter-spacing:3px;text-shadow:3px 3px 0 var(--accent)}
 .press{color:var(--gold);letter-spacing:4px;font-size:15px;animation:blink 1.1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.press{animation:none}.card,.door{transition:none}}
+@media(prefers-reduced-motion:reduce){.press{animation:none}.card,.door,.door-art{transition:none}}
 /* CRT front panel: the power/channel labels sit on one centered
    inset strip under the screen, with the TV buttons centered in
    rows below it (one row on desktop, wrapping on phones). Touch
@@ -939,14 +948,16 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
  .door.turbografx .name,.door.atari .name{font-size:20px}
  .door .era{font-size:9px;letter-spacing:2px}
  .door .count{top:10px;right:10px;font-size:9px;padding:4px 8px}
- .door.nes{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(40,0,6,.9) 92%),url("assets/backgrounds/nes-phone.webp?v=25");background-position:center}
- .door.gameboy{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(8,32,8,.92) 92%),url("assets/backgrounds/gameboy-phone.webp?v=25");background-position:center}
- .door.snes{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(10,16,64,.92) 92%),url("assets/backgrounds/snes-phone.webp?v=25");background-position:center}
- .door.gba{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(34,10,78,.92) 92%),url("assets/backgrounds/gba-phone.webp?v=25");background-position:center}
- .door.genesis{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(0,34,18,.94) 92%),url("assets/backgrounds/genesis-phone.webp?v=25");background-position:center}
- .door.arcade{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(43,0,84,.94) 92%),url("assets/backgrounds/arcade-phone.webp?v=25");background-position:center}
- .door.turbografx{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(80,26,0,.92) 92%),url("assets/backgrounds/turbografx-phone.webp?v=25");background-position:center}
- .door.atari{background-image:linear-gradient(180deg,rgba(4,6,28,.02) 42%,rgba(42,20,5,.94) 92%),url("assets/backgrounds/atari-phone.webp?v=25");background-position:center}
+ .door-art{object-position:center}
+ .door::after{background:linear-gradient(180deg,rgba(4,6,28,.02) 42%,var(--door-shade,rgba(4,6,28,.92)) 92%)}
+ .door.nes{--door-shade:rgba(40,0,6,.9);background-image:url("assets/tiles/nes-phone.webp?v=26");background-position:center}
+ .door.gameboy{--door-shade:rgba(8,32,8,.92);background-image:url("assets/tiles/gameboy-phone.webp?v=26");background-position:center}
+ .door.snes{--door-shade:rgba(10,16,64,.92);background-image:url("assets/tiles/snes-phone.webp?v=26");background-position:center}
+ .door.gba{--door-shade:rgba(34,10,78,.92);background-image:url("assets/tiles/gba-phone.webp?v=26");background-position:center}
+ .door.genesis{--door-shade:rgba(0,34,18,.94);background-image:url("assets/tiles/genesis-phone.webp?v=26");background-position:center}
+ .door.arcade{--door-shade:rgba(43,0,84,.94);background-image:url("assets/tiles/arcade-phone.webp?v=26");background-position:center}
+ .door.turbografx{--door-shade:rgba(80,26,0,.92);background-image:url("assets/tiles/turbografx-phone.webp?v=26");background-position:center}
+ .door.atari{--door-shade:rgba(42,20,5,.94);background-image:url("assets/tiles/atari-phone.webp?v=26");background-position:center}
 }
 </style>
 </head>
@@ -975,49 +986,57 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
       <p class="status" id="lobbyStatus" role="status">Pick a console door, or drop a cartridge and we'll walk you to the right room.</p>
     </div>
     <div class="doors">
-      <a class="door nes" href="#/nes">
+      <a class="door nes" href="#/nes" data-room="nes">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">11 PLAYABLE</span>
         <span class="era">1983 · 8-BIT</span><span class="name">NES</span>
         <span class="desc">The 8-bit room. 11 homebrew games play right here, 5 more from their makers.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
-      <a class="door gameboy" href="#/gameboy">
+      <a class="door gameboy" href="#/gameboy" data-room="gameboy">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">6 PLAYABLE</span>
         <span class="era">1989 · MONOCHROME</span><span class="name">GAME BOY</span>
         <span class="desc">The four-shades-of-green room, Color titles included. 6 games play right here, 4 more from their makers.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
-      <a class="door snes" href="#/snes">
+      <a class="door snes" href="#/snes" data-room="snes">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">BRING YOUR OWN</span>
         <span class="era">1990 · 16-BIT</span><span class="name">SNES</span>
         <span class="desc">The 16-bit room. Bring your own .sfc cartridge, or grab homebrew from its makers.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
-      <a class="door gba" href="#/gba">
+      <a class="door gba" href="#/gba" data-room="gba">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">4 PLAYABLE</span>
         <span class="era">2001 · HANDHELD</span><span class="name">GBA</span>
         <span class="desc">The Game Boy Advance room. 4 games play right here, 3 more from their makers.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
-      <a class="door genesis" href="#/genesis">
+      <a class="door genesis" href="#/genesis" data-room="genesis">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">10 PLAYABLE</span>
         <span class="era">1988 · 16-BIT</span><span class="name">GENESIS</span>
         <span class="desc">The Mega Drive room. 10 open-source games play right here, 2 more from their makers.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
-      <a class="door arcade" href="#/arcade">
+      <a class="door arcade" href="#/arcade" data-room="arcade">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">BRING YOUR SET</span>
         <span class="era">NEON · COIN-OP</span><span class="name">ARCADE</span>
         <span class="desc">The coin-op room. Bring your own arcade set (.zip) — coin up and play. Classics released free by their makers are linked on the shelf.</span>
         <span class="enter">INSERT COIN →</span>
       </a>
-      <a class="door turbografx" href="#/turbografx">
+      <a class="door turbografx" href="#/turbografx" data-room="turbografx">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">1 PLAYABLE</span>
         <span class="era">1987 · HUCARD</span><span class="name">TURBOGRAFX</span>
         <span class="desc">The PC Engine room. A mini HuCard written for this room plays right here, 5 more from their makers. HuCards only; CD games need a System Card and disc, so they stay out.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
-      <a class="door atari" href="#/atari">
+      <a class="door atari" href="#/atari" data-room="atari">
+        <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">6 PLAYABLE</span>
         <span class="era">1977 · WOODGRAIN</span><span class="name">ATARI 2600</span>
         <span class="desc">The woodgrain room — new door, completing the lobby. 6 homebrew games play right here, 2 more from their makers. Joystick and console switches; paddle-only games need a dial this room doesn't have.</span>
@@ -1111,6 +1130,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=25"></script>
+<script type="module" src="app.js?v=26"></script>
 </body>
 </html>
