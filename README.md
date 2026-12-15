@@ -24,8 +24,7 @@ Drop your ROM and its patch (`.ips` / `.bps` / `.ups`) together — in either
 order, or one after the other — and the arcade patches it locally in the
 tab, checksums and all, then plays it. It never leaves your browser.
 
-<details>
-<summary><b>📸 See it in action — the lobby and all eight rooms</b></summary>
+## 📸 See it in action — the lobby and all eight rooms
 
 ![Pocket Retro composite sheet on a phone: the arcade lobby, then the NES, SNES, Game Boy, GBA, Genesis, TurboGrafx, Atari 2600, and Arcade rooms in full screen with their era artwork and touch controls — pentagon D-pads, diagonal A/B clusters, SNES and GBA L/R shoulders, the Genesis 6-button pad, and the Arcade neon A/B/C/D diamond — plus the floating game shelf, a room-entry intro, and the eight console doors](docs/assets/readme-composite-sheet.jpg)
 
@@ -35,18 +34,13 @@ the floating shelf cards over the era art, and the door grid. Every room
 shares the same touch standard — pentagon D-pad, big slide-across buttons,
 Select/Start hugging the screen — shaped per console.*
 
-</details>
-
-<details>
-<summary><b>📸 See it in action — every room's entry intro</b></summary>
+## 📸 See it in action — every room's entry intro
 
 ![Pocket Retro room-entry intros for all eight rooms: NES, SNES, GBA, Genesis, Game Boy, Arcade, TurboGrafx, and Atari 2600, each with its era artwork full-bleed and room name in its accent color](docs/assets/readme-room-intros-sheet.jpg)
 
 *Entering any of the eight rooms gives its era artwork a full-bleed moment —
 the room name pops in its accent color, INSERT COIN blinks, then the TV
 and controls settle in.*
-
-</details>
 
 ## The rooms
 
