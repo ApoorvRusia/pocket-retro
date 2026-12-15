@@ -8,6 +8,16 @@ clearly permit redistribution. Everything else is a link card to the maker's
 own page: download it there, drop the file onto the page, and it plays in
 your browser. Nothing a visitor drops in is uploaded or stored anywhere.
 
+Each room's shelf has two tabs. **PLAY FREE** is the default: games hosted
+here plus free / pay-what-you-want maker links, chipped honestly. **BUY &
+DROP IN** lists only truly paid picks — top homebrew ROMs legitimately on
+sale from their makers. Nothing on that tab is hosted or sold by this page;
+the card links to the maker's own store and the buyer drops the file in.
+Thin paid rooms (SNES, GBA, TurboGrafx, Arcade) pair the BUY tab with a
+clearly labelled free / pay-what-you-want row that is never counted as paid.
+Prices below were checked on 2026-12-15 in each maker's native currency;
+sales fluctuate and the maker's page has the final word.
+
 ## NES room — hosted here (play in-page)
 
 ### Super Tilt Bro — Sylvain Gadrat (sgadrat) and contributors
@@ -538,6 +548,108 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
   auto-routes).
 - Maker's page: https://github.com/relic-se/vcs-spider
 
+## BUY & DROP IN shelves — paid picks (not hosted, not sold here)
+
+53 picks. Preview art on these cards is each maker's own cover or
+screenshot art, resized to 512×384 and bundled same-origin in
+`docs/assets/previews/` so the page makes zero external requests —
+credited here and on the page; makers, open an issue and I'll swap or
+remove yours. Compatibility notes that matter (NES mapper 30/69,
+Atari DPC+/CDF bankswitching, Neo Geo `neogeo.zip` BIOS, HuCard 1MB
+ceiling) are on the cards themselves.
+
+### NES — 12 paid picks
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Micro Mages | $9.99 | https://morphcatgames.itch.io/micromages |
+| Alwa's Awakening: The 8-Bit Edition | $9.99 | https://eldenpixels.itch.io/alwas-awakening-the-8-bit-edition |
+| Project Blue | $10.00 | https://toggleswitch.itch.io/projectblue |
+| Witch n' Wiz | $9.99 | https://mhughson.itch.io/witch-n-wiz |
+| Lizard | $10.00 | https://rainwarrior.itch.io/lizard |
+| Battle Kid: Fortress of Peril | $10.00 | https://8bitlegit.itch.io/battle-kid-fortress-of-peril |
+| Trophy | $10.00 | https://6502collective.itch.io/trophy |
+| Twin Dragons | $9.00 | https://broke-studio.itch.io/twin-dragons |
+| Orebody: Binder's Tale | $9.99 | https://orebodyinc.itch.io/orebody-binders-tale |
+| Nebs 'n Debs | $9.99 | https://dullahan-software.itch.io/nebs-n-debs |
+| Eyra, the Crow Maiden | $10.00 | https://www.second-dimension.com/store/eyra-the-crow-maiden |
+| NEScape! | $10.00 | https://khangames.itch.io/nescape |
+
+### SNES — 1 paid pick
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Yo-Yo Shuriken | $5.00 | https://drludos.itch.io/yo-yo-shuriken |
+
+### Game Boy / Game Boy Color — 10 paid picks
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Infinity | $22.99 | https://incube8games.com/products/infinity-gbc-digital-edition |
+| The Machine | $14.99 | https://incube8games.com/products/the-machine-gbc-digital-edition |
+| Zephyr's Pass | $13.99 | https://incube8games.com/products/zephyrs-pass-gbc-digital-edition |
+| Metamorphosis Collection | $13.99 | https://incube8games.com/products/metamorphosis-collection-gbc-digital-edition |
+| The Mayor of Sanctuary | $12.99 | https://incube8games.com/products/the-mayor-of-sanctuary-gbc-digital-edition |
+| UNEARTHED | $12.00 | https://benjelter.itch.io/unearthed |
+| Hermano | €9.99 | https://patmorita.itch.io/hermano-game-boy |
+| Dango Dash | $8.99 | https://incube8games.com/products/dango-dash-gbc-digital-edition |
+| Wing Warriors | $6.99 | https://incube8games.com/collections/digital-editions/products/wing-warriors-gbc-digital-edition |
+| My Friendly Little Island | $3.00 | https://playinstinct.itch.io/my-friendly-little-island |
+
+### GBA — 5 paid picks
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Goodboy Galaxy | $20.00 | https://goodboygalaxy.itch.io/goodboy-galaxy-gba |
+| Xeno Crisis | £17.99 | https://shop.bitmapbureau.com/products/xeno-crisis-gba-rom-download |
+| Inky and the Alien Aquarium | $12.00 | https://pocket-pulp.itch.io/inky-and-the-alien-aquarium |
+| Discrete Orange | $12.99 | https://incube8games.com/products/discrete-orange-gba-digital-edition |
+| Kien | $9.99 | https://incube8games.com/products/kien-gba-digital-edition |
+
+### Genesis / Mega Drive — 9 paid picks
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Xeno Crisis | £17.99 | https://shop.bitmapbureau.com/collections/mega-drive/products/xeno-crisis-sega-mega-drive-genesis-rom-download |
+| Tanglewood | $17.99 | https://www.gog.com/en/game/tanglewoodr |
+| Demons of Asteborg | €17.99 | https://neofid-studios.com/products/demons-of-asteborg-rom-file |
+| Astebros | €17.99 | https://neofid-studios.com/products/pre-order-astebros-rom-file |
+| Arkagis Revolution | $9.99 | https://arkagis.itch.io/arkagis-revolution |
+| The Curse of Illmoore Bay | $20.00 | https://seconddimensionllc.itch.io/the-curse-of-illmoore-bay |
+| The Cursed Legacy | $9.99 | https://broke-studio.itch.io/the-cursed-legacy |
+| Alice Sisters | $12.00 | https://orionsoft.itch.io/alice-sisters |
+| Mega Slow Mole | $12.00 | https://slowmolestudio.itch.io/mega-slow-mole |
+
+### TurboGrafx-16 / PC Engine — 2 paid picks
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Atlantean | $10.00 | https://aetherbyte.itch.io/atlantean |
+| Strife Sisters | $10.00 | https://laconic-software.itch.io/strife-sisters |
+
+### Atari 2600 — 10 paid picks
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Lady Bug | $10.00 | https://champ.games/store/ols/products/rom-lady-bug |
+| Squish 'Em Deluxe | $10.00 | https://champ.games/store/ols/products/rom-squish-em-deluxe |
+| Juno First | $10.00 | https://champ.games/store/ols/products/rom-juno-first |
+| Star Castle Arcade | $10.00 | https://champ.games/store/ols/products/rom-star-castle-arcade |
+| Bobby Is Home | $4.99 | https://hammersdev.itch.io/bobby-is-home |
+| Fate of a Bait | $4.99 | https://hammersdev.itch.io/fate-of-a-bait |
+| Minigun Miner | $4.99 | https://drludos.itch.io/minigun-miner |
+| Mission ARK | $7.99 | https://artefacto.itch.io/mission-ark |
+| Harry Peril | $7.99 | https://artefacto.itch.io/harry-peril |
+| Alpha Fighter | $3.99 | https://artefacto.itch.io/alpha-fighter |
+
+### Arcade (Neo Geo homebrew) — 4 paid picks
+
+| Game | Price (checked 2026-12-15) | Buy from the maker |
+|---|---|---|
+| Xeno Crisis (Neo Geo) | £17.99 | https://shop.bitmapbureau.com/collections/neo-geo-mvs/products/xeno-crisis-neo-geo-aes-mvs-rom-download |
+| Cyborg Force | $9.97+ | https://ozzyouzo.itch.io/cyborg-force |
+| Captain Barrel | $9.97+ | https://ozzyouzo.itch.io/captain-barrel |
+| Yo-Yo Shuriken (Neo Geo) | $6.99 | https://drludos.itch.io/yo-yo-shuriken-neo-geo |
 ## Emulators and art
 
 - **JSNES 3.1.0** (NES) by Ben Firshman and contributors, Apache License
@@ -639,9 +751,12 @@ BIOS is hosted here, and nothing dropped in is uploaded or stored.
 - Shelf preview images (`docs/assets/previews/`):
   - Playable games: real gameplay screenshots captured by running the
     bundled ROMs in their emulators — same licenses as the games.
-  - NES link cards: original pixel-art illustrations created for this
+  - BUY & DROP IN cards: the makers' own cover or screenshot art,
+    resized to 512×384 WebP and bundled same-origin (never hotlinked),
+    credited in the BUY & DROP IN section above.
+  - Free NES link cards: original pixel-art illustrations created for this
     arcade, evoking each game's genre. Not screenshots, not makers' art.
-  - Game Boy/SNES/GBA/Genesis/Arcade/TurboGrafx/Atari link cards: typographic tiles created for this arcade.
+  - Other free link cards: typographic tiles created for this arcade.
     Not screenshots, not makers' art.
 
 - The in-browser patcher (`docs/patcher.js`) is an original implementation
