@@ -1261,8 +1261,10 @@ const TOUCH = {
   genesis: { shoulders: [], sys: ['MODE', 'START'], faceClass: 'face6',
     face: [['X', 'face-x'], ['Y', 'face-y'], ['Z', 'face-z'],
            ['A', 'face-a'], ['B', 'face-b'], ['C', 'face-c']] },
-  arcade: { shoulders: [], sys: ['COIN', 'START'],
-    face: [['A', ''], ['B', ''], ['C', ''], ['D', '']] },
+  /* Arcade pad: COIN + START, A/B/C/D neon diamond (A left, B
+     bottom, C right, D top) — same pentagon pad + slide cluster. */
+  arcade: { shoulders: [], sys: ['COIN', 'START'], faceClass: 'face4',
+    face: [['A', 'face-a'], ['B', 'face-b'], ['C', 'face-c'], ['D', 'face-d']] },
   /* TurboGrafx pad: SELECT + RUN (the START slot shows RUN), II/I in
      the B/A spots — same pentagon pad + slide cluster as NES. */
   turbografx: { shoulders: [], sys: [['SELECT', 'SELECT'], ['START', 'RUN']],
@@ -1573,9 +1575,9 @@ function renderTouch(consoleId) {
     shoulderRow.appendChild(btn);
   });
   const pad = $('touchPad');
-  /* NES/Game Boy/SNES/GBA/TurboGrafx/Atari/Genesis: pentagon pad (cardinals meeting at the
+  /* Every room: pentagon pad (cardinals meeting at the
      center, corner diagonals in 8-way) + face slide-to-press. */
-  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'gba' || consoleId === 'turbografx' || consoleId === 'atari' || consoleId === 'genesis';
+  const pentagon = consoleId === 'nes' || consoleId === 'gameboy' || consoleId === 'snes' || consoleId === 'gba' || consoleId === 'turbografx' || consoleId === 'atari' || consoleId === 'genesis' || consoleId === 'arcade';
   dpadPointers.clear();
   abPointers.clear();
   pad.innerHTML =
@@ -1637,7 +1639,7 @@ function renderTouch(consoleId) {
     /* Bridge hints in the gaps between the faces: A+B everywhere;
        SNES also gets Y+B (run+jump). X-Y/X-A stay slide-only. */
     const pairs = consoleId === 'snes' ? [['Y', 'B'], ['A', 'B']]
-      : consoleId === 'genesis' ? [['A', 'B'], ['B', 'C']]
+      : consoleId === 'genesis' || consoleId === 'arcade' ? [['A', 'B'], ['B', 'C']]
       : consoleId === 'turbografx' ? [['I', 'II']]
       : consoleId === 'atari' ? [] : [['A', 'B']];
     pairs.forEach((pair) => {
@@ -1650,9 +1652,9 @@ function renderTouch(consoleId) {
     });
     bindPentagonPad(pad.querySelector('.dpad'));
     bindAbCluster(face, pairs,
-      consoleId === 'snes' ? snesBridgeR
+      consoleId === 'snes' || consoleId === 'arcade' ? snesBridgeR
       : consoleId === 'genesis' ? genesisBridgeR : abBridgeR,
-      consoleId === 'snes' ? snesHitR : null);
+      consoleId === 'snes' || consoleId === 'arcade' ? snesHitR : null);
     pad.querySelectorAll('.sys [data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
   } else {
     pad.querySelectorAll('[data-btn]').forEach((el) => bindTouch(el, el.dataset.btn));
