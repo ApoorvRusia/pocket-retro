@@ -66,14 +66,14 @@ function setBackground(room) {
     if (introImg) introImg.src = bgUrl(useKey);
   };
   bgReady = (async () => {
-    /* Rooms (intro rooms): paint the fast static frame first so
-       the intro never plays over a blank page on a cold cache,
-       then swap the animated art in when it has decoded. The
-       animated download starts only after the static frame is
-       in, so the two never compete for bandwidth on a slow
+    /* Intro views (lobby + rooms): paint the fast static frame
+       first so the intro never plays over a blank page on a cold
+       cache, then swap the animated art in when it has decoded.
+       The animated download starts only after the static frame
+       is in, so the two never compete for bandwidth on a slow
        connection; if the animated file fails, the static frame
        simply stays. */
-    if (anim && room !== 'lobby') {
+    if (anim) {
       if (await loadBg(staticKey)) {
         if (token === bgToken) {
           applyBg(staticKey);
@@ -2131,12 +2131,13 @@ window.addEventListener('gamepaddisconnected', (e) => {
 });
 if (realPads().length) padStartPolling();
 
-/* ---------- room-entry intro (all rooms) ----------
-   Entering a room: its era art full-bleed, room name pops in the
-   room's accent, INSERT COIN blinks, then TV/controls settle
-   (1.25s). Tap anywhere skips; reduced motion never sees it; a
-   drop-routed entry with a game loading skips it so the game is
-   ready immediately. The lobby gets no intro. */
+/* ---------- entry intro (lobby first load + all rooms) ----------
+   Entering: era art full-bleed, name pops in the accent color,
+   INSERT COIN blinks, then the content settles (1.25s). Tap
+   anywhere skips; reduced motion never sees it; a drop-routed
+   entry with a game loading skips it so the game is ready
+   immediately. The lobby plays it on first load only — coming
+   back from a room is a quick fade, never a replay. */
 const roomIntro = $('roomIntro');
 let introTimer = null, introDoneTimer = null, introSeq = 0;
 function finishIntro() {
@@ -2166,7 +2167,8 @@ async function playRoomIntro(consoleId) {
   ]);
   if (seq !== introSeq || reducedMotion.matches) return;
   if (document.body.dataset.view !== consoleId) return;
-  $('introName').textContent = CONSOLES[consoleId].title;
+  $('introName').textContent = consoleId === 'lobby'
+    ? 'POCKET RETRO' : CONSOLES[consoleId].title;
   /* Never show another room's art: if this room's art failed to
      load entirely, the intro plays name-only over the solid
      backdrop instead of a stale image or a broken-image icon. */
@@ -2193,8 +2195,11 @@ function routeFromHash() {
   const m = location.hash.match(/^#\/(nes|gameboy|snes|gba|genesis|turbografx|atari|arcade)\/?$/);
   return m ? m[1] : null;
 }
+let firstRender = true;
 async function render() {
   const consoleId = routeFromHash();
+  const isFirstLoad = firstRender;
+  firstRender = false;
   if (!consoleId) {
     const fromRoom = !!currentConsole;
     finishIntro();
@@ -2208,6 +2213,9 @@ async function render() {
     document.documentElement.style.setProperty('--accent', '#e60012');
     $('siteTitle').innerHTML = 'POCKET <span class="accent">RETRO</span>';
     document.title = 'Pocket Retro — retro homebrew arcade in your browser';
+    /* Lobby intro on first load only; returning from a room (or
+       a drop-routed entry) never replays it. */
+    if (isFirstLoad && !pendingFile) playRoomIntro('lobby');
     return;
   }
   const changed = currentConsole !== consoleId;

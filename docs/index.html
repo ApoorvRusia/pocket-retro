@@ -865,18 +865,32 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   grid-area:diff;align-self:start}
 }
 
-/* Room-entry intro (all rooms — NES prototype approved 2026-12-13,
-   then rolled out): entering a room gives its era art a full-bleed
-   moment — room name pops in the room's accent, INSERT COIN blinks
-   — then the TV and controls settle in. 1.25s, tap anywhere to
-   skip, never under reduced motion. The overlay reuses the asset
-   already loaded for the page background, so it costs no extra
-   download. Because the intro is the art moment, every room header
-   is compact and its art window shorter, so the TV arrives sooner;
-   the lobby keeps the full hero and gets no intro. */
+/* Entry intro (all rooms — NES prototype approved 2026-12-13,
+   then rolled out; lobby added 2026-12-15): entering gives the
+   era art a full-bleed moment — name pops in the accent color,
+   INSERT COIN blinks — then the content settles in. 1.25s, tap
+   anywhere to skip, never under reduced motion. The overlay
+   reuses the asset already loaded for the page background, so it
+   costs no extra download. The lobby plays it on first load
+   only (returning from a room is a quick fade, no replay).
+   Because the intro is the art moment, headers stay compact and
+   art windows short, so the TV — or the lobby doors — arrive
+   sooner instead of after a tall hero gap. */
 body[data-view]:not([data-view="lobby"]) header{padding:8px 0 0}
 body[data-view]:not([data-view="lobby"]) h1{font-size:clamp(34px,7vw,52px);margin:6px 0 0}
 body[data-view]:not([data-view="lobby"]) .tag{display:none}
+/* Compact lobby hero: title/tagline tighter, slim art window,
+   drop bar and doors sooner. */
+body[data-view="lobby"] header{padding:10px 0 2px}
+body[data-view="lobby"] h1{font-size:clamp(40px,7.5vw,68px);margin:6px 0 4px}
+body[data-view="lobby"] .tag{font-size:14px;line-height:1.45}
+body[data-view="lobby"] .lobby-drop{margin-top:14px}
+body[data-view="lobby"] .doors{margin-top:16px}
+@media(max-width:640px){
+ body[data-view="lobby"] header{padding:12px 0 2px}
+ body[data-view="lobby"] .art-window{height:clamp(30px,5.5vh,52px)}
+ body[data-view="lobby"] .lobby-drop{margin-top:10px}
+}
 /* Lobby row sits close under the title (the gap read as dead air
    on phones) — the intro already gave the art its full-bleed
    moment, so the room art window is just a slim strip and the TV
@@ -913,6 +927,9 @@ body[data-view]:not([data-view="lobby"]) .backbar{margin-top:12px}
 body.intro-playing #roomView .tv{animation:introTv .55s .68s cubic-bezier(.2,1.2,.3,1) both}
 body.intro-playing #roomView .touch,body.intro-playing #roomView .shoulder,
 body.intro-playing #roomView .panel{animation:introSettle .5s .82s ease both}
+body.intro-playing header{animation:introTv .55s .68s cubic-bezier(.2,1.2,.3,1) both}
+body.intro-playing #lobbyView .lobby-drop,
+body.intro-playing #lobbyView .doors{animation:introSettle .5s .82s ease both}
 @keyframes introTv{from{opacity:0;transform:scale(.96) translateY(18px)}
  to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes introSettle{from{opacity:0;transform:translateY(14px)}
@@ -923,6 +940,8 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
  .room-intro{display:none!important}
  body.intro-playing #roomView .tv,body.intro-playing #roomView .touch,
  body.intro-playing #roomView .shoulder,body.intro-playing #roomView .panel,
+ body.intro-playing header,body.intro-playing #lobbyView .lobby-drop,
+ body.intro-playing #lobbyView .doors,
  body.lobby-fade #lobbyView{animation:none}
 }
 
@@ -1130,6 +1149,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=26"></script>
+<script type="module" src="app.js?v=27"></script>
 </body>
 </html>
