@@ -29,7 +29,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phoneScreen = window.matchMedia('(max-width: 640px)');
 /* Versioned asset URL: a stale/partial cached copy of the animated
    art on a phone must not stick — bump with app.js cache-bust. */
-const BG_V = '?v=20';
+const BG_V = '?v=21';
 const bgUrl = (key) => 'assets/backgrounds/' + key + '.webp' + BG_V;
 let bgRoom = null, bgToken = 0;
 let bgReady = Promise.resolve(false);
@@ -115,7 +115,7 @@ const doorEls = Array.from(document.querySelectorAll('#lobbyView .door'));
 const visibleDoors = new Set();
 function doorAnimUrl(door) {
   return 'assets/tiles/' + door.dataset.room +
-    (phoneScreen.matches ? '-phone' : '') + '-anim.webp?v=26';
+    (phoneScreen.matches ? '-phone' : '') + '-anim.webp?v=27';
 }
 function pauseDoorArt(door) {
   door._artToken = (door._artToken || 0) + 1;
