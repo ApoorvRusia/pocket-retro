@@ -145,7 +145,15 @@ h1 .accent{color:var(--gold)}
  box-shadow:0 10px 26px rgba(0,0,0,.42);
  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:460px){.shelf{grid-template-columns:1fr}}
+/* Phone shelf column (variant B, approved 2026-12-15): the whole
+   shelf panel — drop pill, heading, sub, cards — narrows to an
+   85% centered column so the tiles float thinner with era art
+   showing on both sides instead of stretching edge to edge.
+   Desktop keeps the two-column shelf in its side column. */
+@media(max-width:460px){
+ .shelf{grid-template-columns:1fr}
+ .panel{width:85%;margin-left:auto;margin-right:auto}
+}
 /* Preview art runs full-bleed to the card's top/left/right edges
    (no inner black frame, 2026-12-13) — overflow clips its top
    corners to the card's 14px radius; only the title/meta below
@@ -1069,6 +1077,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=23"></script>
+<script type="module" src="app.js?v=24"></script>
 </body>
 </html>
