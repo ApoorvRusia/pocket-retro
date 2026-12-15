@@ -188,6 +188,9 @@ for (const mq of [reducedMotion, phoneScreen]) {
 document.addEventListener('visibilitychange', refreshDoorArt);
 
 const NES_GAMES = [
+  { type:'play', title:'Pippa & the Last Lighthouse', img:'assets/previews/pippa-and-the-last-lighthouse.png', rom:'roms/pippa-and-the-last-lighthouse.nes', color:'#f6b93b',
+    meta:'Ember-carrying platformer · 1P · by Apoorv Rusia', url:'https://github.com/ApoorvRusia/nes-demakes',
+    credit:'by Apoorv Rusia — an original NES homebrew made for this shelf. Pippa, a tiny fox in an oversized yellow raincoat, carries the last ember up the cliff and across the causeway to relight the lighthouse and its outer beacon: 25 single-screen rooms, lantern checkpoints, rain, wind, ice, fog and tide. Controls: D-pad run, A jump / wall-jump, B dash, hold Down to shelter the ember (and brake on ice), Select hint, Start pause. Mapper 0; no save — one sitting.' },
   { type:'play', title:'Super Tilt Bro', img:'assets/previews/super-tilt-bro.png', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
     meta:'Versus platform fighter · 1–2P · by sgadrat', url:'https://sgadrat.itch.io/super-tilt-bro',
     credit:'by Sylvain Gadrat (sgadrat) and contributors. WTFPL — redistribution explicitly permitted; no-network UNROM build compiled from the official source.' },

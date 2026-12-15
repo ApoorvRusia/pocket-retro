@@ -119,6 +119,15 @@ sales fluctuate and the maker's page has the final word.
 - File: `docs/roms/ghosts-and-graves.nes` (mapper 3 / CNROM, battery SRAM)
   sha256 `3073ba7e0a80538a9260d7f41741dd338b8583d8f4207d62316f7684c1096619`
 
+### Pippa & the Last Lighthouse — Apoorv Rusia
+- Original NES homebrew by the shelf's owner, made for Pocket Retro;
+  original IP only. Source in the private `ApoorvRusia/nes-demakes`
+  repo (games/02-pippa-lighthouse).
+- Controls: D-pad run, A jump / wall-jump, B dash, hold Down to shelter
+  the ember (and brake on ice), Select hint, Start pause.
+- File: `docs/roms/pippa-and-the-last-lighthouse.nes` (mapper 0)
+  sha256 `52d463c3fb62f08671aaba831cf50e571273f8b353b084c5ce602daf88681e3f`
+
 ## NES room — link cards (not hosted here)
 
 ### Blade Buster — High Level Challenge
