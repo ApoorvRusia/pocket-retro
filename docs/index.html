@@ -193,6 +193,34 @@ h1 .accent{color:var(--gold)}
 .badge{position:absolute;top:10px;right:10px;box-shadow:0 2px 6px rgba(0,0,0,.6);background:var(--gold);color:#111;font-size:10px;
  padding:2px 6px;letter-spacing:1px;font-weight:700}
 .badge.link{background:#70a1ff;color:#08102e}
+/* Shelf tabs (2026-12-15): floating pill switch under the shelf
+   heading — PLAY FREE (default, gold when active) / BUY & DROP IN,
+   counts on both. Lives inside the shelf panel, so the phone 85%
+   centered column carries it too. */
+.shelf-tabs{display:flex;gap:6px;padding:6px;margin-bottom:10px;
+ background:rgba(8,10,34,.5);border:2px solid rgba(255,255,255,.26);
+ border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.42);
+ -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.shelf-tab{flex:1;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:1.5px;
+ color:var(--ink);background:transparent;border:0;border-radius:999px;
+ padding:9px 6px;cursor:pointer;white-space:nowrap}
+.shelf-tab .tab-count{opacity:.75;font-weight:400}
+.shelf-tab.active{background:var(--gold);color:#111;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.shelf-tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:460px){.shelf-tab{font-size:11.5px;letter-spacing:1px;padding:9px 2px}}
+/* Price / FREE chip, top-left over the card art (GET IT badge stays
+   top-right): dark pill, gold edge — readable over any preview. */
+.price-chip{position:absolute;top:10px;left:10px;z-index:1;
+ background:rgba(4,6,20,.82);color:var(--gold);border:1.5px solid var(--gold);
+ border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;
+ letter-spacing:1px;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+/* Thin-room FREE row heading on the BUY tab: same floating pill as
+   the shelf heading, clearly not part of the paid count. */
+.shelf-section{font-size:12px;letter-spacing:2.5px;color:var(--gold);
+ background:rgba(8,10,34,.5);border:2px solid rgba(255,255,255,.26);
+ border-radius:12px;padding:10px 14px;margin:16px 0 12px;line-height:1.6;
+ box-shadow:0 10px 26px rgba(0,0,0,.42);
+ -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .drop{margin-bottom:16px;border:3px dashed rgba(255,255,255,.45);padding:12px;text-align:center;
  color:var(--dim);font-size:13px;letter-spacing:1px;line-height:1.55;cursor:pointer;background:rgba(0,0,0,.35)}
 .drop span{display:block;font-size:12px}
@@ -1009,56 +1037,56 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">11 PLAYABLE</span>
         <span class="era">1983 · 8-BIT</span><span class="name">NES</span>
-        <span class="desc">The 8-bit room. 11 homebrew games play right here, 5 more from their makers.</span>
+        <span class="desc">The 8-bit room. 11 homebrew games play right here, 4 free from their makers, 12 top paid picks to buy &amp; drop in.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
       <a class="door gameboy" href="#/gameboy" data-room="gameboy">
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">6 PLAYABLE</span>
         <span class="era">1989 · MONOCHROME</span><span class="name">GAME BOY</span>
-        <span class="desc">The four-shades-of-green room, Color titles included. 6 games play right here, 4 more from their makers.</span>
+        <span class="desc">The four-shades-of-green room, Color titles included. 6 games play right here, 4 free from their makers, 10 top paid picks to buy &amp; drop in.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
       <a class="door snes" href="#/snes" data-room="snes">
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">BRING YOUR OWN</span>
         <span class="era">1990 · 16-BIT</span><span class="name">SNES</span>
-        <span class="desc">The 16-bit room. Bring your own .sfc cartridge, or grab homebrew from its makers.</span>
+        <span class="desc">The 16-bit room. Bring your own .sfc cartridge — 3 free homebrew picks from their makers, plus the one clean paid ROM.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
       <a class="door gba" href="#/gba" data-room="gba">
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">4 PLAYABLE</span>
         <span class="era">2001 · HANDHELD</span><span class="name">GBA</span>
-        <span class="desc">The Game Boy Advance room. 4 games play right here, 3 more from their makers.</span>
+        <span class="desc">The Game Boy Advance room. 4 games play right here, 3 free from their makers, 5 top paid picks to buy &amp; drop in.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
       <a class="door genesis" href="#/genesis" data-room="genesis">
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">10 PLAYABLE</span>
         <span class="era">1988 · 16-BIT</span><span class="name">GENESIS</span>
-        <span class="desc">The Mega Drive room. 10 open-source games play right here, 2 more from their makers.</span>
+        <span class="desc">The Mega Drive room. 10 open-source games play right here, 2 free from their makers, 9 top paid picks to buy &amp; drop in.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
       <a class="door arcade" href="#/arcade" data-room="arcade">
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">BRING YOUR SET</span>
         <span class="era">NEON · COIN-OP</span><span class="name">ARCADE</span>
-        <span class="desc">The coin-op room. Bring your own arcade set (.zip) — coin up and play. Classics released free by their makers are linked on the shelf.</span>
+        <span class="desc">The coin-op room. Bring your own arcade set (.zip) — coin up and play. 8 classics released free by their makers, plus 4 paid Neo Geo homebrew picks to buy &amp; drop in.</span>
         <span class="enter">INSERT COIN →</span>
       </a>
       <a class="door turbografx" href="#/turbografx" data-room="turbografx">
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">1 PLAYABLE</span>
         <span class="era">1987 · HUCARD</span><span class="name">TURBOGRAFX</span>
-        <span class="desc">The PC Engine room. A mini HuCard written for this room plays right here, 5 more from their makers. HuCards only; CD games need a System Card and disc, so they stay out.</span>
+        <span class="desc">The PC Engine room. A mini HuCard written for this room plays right here, 4 free from their makers, 2 paid picks to buy &amp; drop in. HuCards only; CD games need a System Card and disc, so they stay out.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
       <a class="door atari" href="#/atari" data-room="atari">
         <img class="door-art" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="count">6 PLAYABLE</span>
         <span class="era">1977 · WOODGRAIN</span><span class="name">ATARI 2600</span>
-        <span class="desc">The woodgrain room — new door, completing the lobby. 6 homebrew games play right here, 2 more from their makers. Joystick and console switches; paddle-only games need a dial this room doesn't have.</span>
+        <span class="desc">The woodgrain room — new door, completing the lobby. 6 homebrew games play right here, 2 free from their makers, 10 top paid picks to buy &amp; drop in. Joystick and console switches; paddle-only games need a dial this room doesn't have.</span>
         <span class="enter">ENTER ROOM →</span>
       </a>
     </div>
@@ -1104,9 +1132,17 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
           <span id="roomDropSub">or tap to browse — add a fan patch (.ips · .bps · .ups) with it and we patch locally. It never leaves your browser</span>
         </div>
         <input type="file" id="roomFile" multiple hidden>
-        <h2 id="shelfTitle">★ THE SHELF — FREE HOMEBREW</h2>
+        <h2 id="shelfTitle">★ THE SHELF</h2>
+        <div class="shelf-tabs" id="shelfTabs" role="tablist" aria-label="Shelf tabs">
+          <button type="button" class="shelf-tab active" id="tabFree" role="tab" aria-selected="true">▶ PLAY FREE · <span class="tab-count" id="tabFreeCount"></span></button>
+          <button type="button" class="shelf-tab" id="tabBuy" role="tab" aria-selected="false">BUY &amp; DROP IN · <span class="tab-count" id="tabBuyCount"></span></button>
+        </div>
         <p class="sub" id="shelfSub"></p>
         <div class="shelf" id="shelf"></div>
+        <div id="freeRow" hidden>
+          <h3 class="shelf-section">★ ALSO FREE / PAY-WHAT-YOU-WANT FROM THE MAKERS — NOT COUNTED ABOVE</h3>
+          <div class="shelf" id="freeShelf"></div>
+        </div>
       </div>
     </div>
     <div class="controls" id="controlsHelp"></div>
@@ -1126,8 +1162,12 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
     <p id="engineCredits"></p>
     <p>Background art is original generated pixel art created for this arcade —
     an era-themed hero lineup per room, no franchise characters. Shelf previews for games that play here are real screenshots
-    captured from the bundled ROMs; previews for maker-link games are original
-    illustrations or typographic tiles — not screenshots and not the makers' artwork.
+    captured from the bundled ROMs; previews for BUY &amp; DROP IN picks are the
+    makers' own cover or screenshot art, resized and bundled here so the page
+    makes no external requests (makers: open an issue and I'll swap or remove
+    yours); other maker-link previews are original illustrations or
+    typographic tiles. Paid games are never hosted or sold here — every BUY
+    card links to the maker's own store, and you drop the file in yourself.
     Pocket Retro is a fan-made player and is not affiliated with Nintendo, Sega, SNK, NEC, Konami, Atari, or
     any console or arcade maker. Console names are used only to say which cartridges each room plays.</p>
     <p><b>Privacy:</b> this page stores no information beyond your D-pad 4/8-way
@@ -1149,6 +1189,6 @@ body.lobby-fade #lobbyView{animation:lobbyFade .3s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes/jsnes.min.js"></script>
-<script type="module" src="app.js?v=27"></script>
+<script type="module" src="app.js?v=28"></script>
 </body>
 </html>
